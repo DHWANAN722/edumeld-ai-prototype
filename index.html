@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B4BDB">
+<title>EduMeld AI · One connected school platform (Prototype)</title>
+<meta name="description" content="EduMeld AI clickable pitch prototype: unified school platform with recorded classroom lessons, AI summaries, Smart Absence Recovery and an AI navigation assistant. Fictional sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322B8CF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 22c0-6 3-10 7-10s7 4 7 10' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#5B4BDB; --brand-2:#7C5CFF; --brand-3:#22B8CF; --brand-soft:#EEEBFF; --ink:#141633; --ink-2:#4A4F6A; --ink-3:#8A8FA8;
+  --bg:#F5F6FB; --card:#FFFFFF; --line:#E6E8F2; --ok:#1BA97A; --ok-soft:#E3F7EF; --warn:#E89B1C; --warn-soft:#FFF4DF; --bad:#E0475B; --bad-soft:#FDE8EB;
+  --r:16px; --r-sm:10px; --shadow:0 1px 2px rgba(20,22,51,.04),0 8px 24px rgba(20,22,51,.06); --shadow-lg:0 24px 64px rgba(20,22,51,.18);
+  --sb:248px; --font:Inter,"SF Pro Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit} input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand);text-decoration:none}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:15px;height:15px}.ic.lg{width:22px;height:22px}
+
+/* ---------- Splash ---------- */
+.splash{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#0F1030;color:#fff;position:relative;overflow:hidden}
+.splash:before{content:"";position:absolute;inset:-30%;background:radial-gradient(40% 40% at 20% 30%,rgba(124,92,255,.55),transparent 70%),radial-gradient(35% 35% at 70% 70%,rgba(34,184,207,.35),transparent 70%),radial-gradient(30% 30% at 85% 15%,rgba(255,122,182,.25),transparent 70%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+.splash-l{position:relative;padding:56px 64px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.splash-r{position:relative;padding:56px 64px 56px 0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));display:grid;place-items:center;box-shadow:0 6px 18px rgba(124,92,255,.45)}
+.logo-mark svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
+.splash h1{font-size:52px;line-height:1.05;margin:0;letter-spacing:-1.5px;font-weight:800}
+.splash h1 span{background:linear-gradient(90deg,#B7A8FF,#7FE3F0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash p.lead{font-size:17px;color:#C9CAE8;max-width:520px;margin:0}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#E4E4FF}
+.role-card{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);text-align:left;transition:.2s;color:#fff}
+.role-card:hover{background:rgba(255,255,255,.13);transform:translateX(-4px);border-color:rgba(255,255,255,.3)}
+.role-card .av{width:46px;height:46px;font-size:16px}
+.role-card b{display:block;font-size:15.5px} .role-card small{color:#B9BAD8;font-size:12.5px}
+.role-card .go{margin-left:auto;opacity:.6}
+.splash-r h3{margin:0 0 4px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#A9AAD0;font-weight:700}
+.splash-foot{font-size:12px;color:#8E8FB5}
+
+/* ---------- Shell ---------- */
+.app{display:grid;grid-template-columns:var(--sb) 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:6px;z-index:30}
+.sidebar .logo{padding:4px 8px 16px;color:var(--ink)}
+.sb-school{margin:0 4px 10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:12px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.sb-school b{display:block;color:var(--ink);font-size:12.5px}
+.sb-label{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-3);padding:12px 12px 4px}
+.nav-btn{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--ink-2);font-weight:550;width:100%;text-align:left;transition:.15s;position:relative}
+.nav-btn:hover{background:var(--bg);color:var(--ink)}
+.nav-btn.active{background:var(--brand-soft);color:var(--brand)}
+.nav-btn.active:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--brand)}
+.nav-btn .badge{margin-left:auto}
+.sb-ai{margin-top:auto;padding:14px;border-radius:14px;background:linear-gradient(135deg,#5B4BDB,#7C5CFF 60%,#22B8CF);color:#fff;font-size:12.5px}
+.sb-ai b{font-size:13.5px;display:flex;gap:6px;align-items:center} .sb-ai p{margin:6px 0 10px;opacity:.9}
+.sb-ai button{background:rgba(255,255,255,.2);padding:7px 10px;border-radius:8px;font-weight:600;width:100%}
+.sb-ai button:hover{background:rgba(255,255,255,.3)}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 28px;background:rgba(245,246,251,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+.topbar.scrolled{border-color:var(--line)}
+.menu-btn{display:none;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.searchbar{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink-3);text-align:left;transition:.15s;box-shadow:0 1px 2px rgba(20,22,51,.03)}
+.searchbar:hover{border-color:#C9C3FF;box-shadow:0 0 0 4px rgba(91,75,219,.08)}
+.searchbar span{flex:1}
+kbd{font:600 11px/1 var(--font);padding:4px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);position:relative;color:var(--ink-2)}
+.icon-btn:hover{color:var(--ink)}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:2px solid #fff}
+.role-switch{position:relative}
+.role-btn{display:flex;align-items:center;gap:10px;padding:5px 10px 5px 5px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.role-btn b{display:block;font-size:13px;line-height:1.2;text-align:left}.role-btn small{display:block;color:var(--ink-3);font-size:11.5px;text-align:left}
+.dropdown{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;min-width:270px;display:none;z-index:60}
+.dropdown.open{display:block;animation:pop .15s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.dd-item{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;width:100%;text-align:left}
+.dd-item:hover{background:var(--bg)} .dd-item.cur{background:var(--brand-soft)}
+.dd-item small{display:block;color:var(--ink-3);font-size:12px}
+.dd-head{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);padding:8px 10px 4px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:#fff;flex:none}
+.av.sm{width:28px;height:28px;font-size:11px}
+.content{padding:8px 28px 28px;flex:1;max-width:1360px;width:100%}
+.page{animation:fadeUp .35s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.foot{padding:18px 28px 26px;color:var(--ink-3);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin:0 28px}
+.foot a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line)}
+
+/* ---------- Generic UI ---------- */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:10px 0 20px;flex-wrap:wrap}
+.ph h1{margin:0;font-size:26px;letter-spacing:-.6px;font-weight:800}
+.ph p{margin:4px 0 0;color:var(--ink-2)}
+.crumb{font-size:12.5px;color:var(--ink-3);display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.crumb button{color:var(--ink-3)} .crumb button:hover{color:var(--brand)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.2px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-h .sub{color:var(--ink-3);font-size:12.5px}
+.link{color:var(--brand);font-weight:600;font-size:13px;display:inline-flex;gap:4px;align-items:center}
+.link:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font-weight:650;transition:.15s;white-space:nowrap}
+.btn-p{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(91,75,219,.3)} .btn-p:hover{background:#4C3DC9}
+.btn-s{background:#fff;border:1px solid var(--line);color:var(--ink)} .btn-s:hover{border-color:#C9C3FF;color:var(--brand)}
+.btn-g{background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--brand-3));color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.b-brand{background:var(--brand-soft);color:var(--brand)}.b-ok{background:var(--ok-soft);color:#0F7E59}.b-warn{background:var(--warn-soft);color:#A8680A}.b-bad{background:var(--bad-soft);color:#B92E43}.b-grey{background:#EFF0F6;color:var(--ink-2)}.b-ai{background:linear-gradient(90deg,#EEEBFF,#E0F7FA);color:#4C3DC9}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--ink-3)} .small{font-size:12.5px}
+.kpi{display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.kpi .lbl{color:var(--ink-2);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.kpi .val{font-size:28px;font-weight:800;letter-spacing:-.8px}
+.kpi .delta{font-size:12px;font-weight:650}
+.kpi .kic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.bar{height:8px;border-radius:99px;background:#EEF0F7;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);min-width:0}
+.row:last-child{border-bottom:0}
+.row.click{cursor:pointer;border-radius:10px;padding-left:8px;padding-right:8px;margin:0 -8px}
+.row.click:hover{background:var(--bg)}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .t small{color:var(--ink-3);font-size:12.5px}
+.sic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:17px}
+.hero{background:linear-gradient(120deg,#1B1A4B 0%,#3B2D9E 55%,#2496B5 120%);color:#fff;border:0;position:relative;overflow:hidden;padding:26px 28px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+.hero h2{margin:0 0 6px;font-size:24px;letter-spacing:-.5px}
+.hero p{margin:0;color:#D6D5F5;max-width:640px}
+.hero .btn-s{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.hero .btn-s:hover{background:rgba(255,255,255,.22)}
+.hero-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-stats{display:flex;gap:26px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:22px}.hero-stats div small{color:#C8C7EE}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table tr:last-child td{border-bottom:0}
+.table tr.click:hover td{background:var(--bg);cursor:pointer}
+.tbl-wrap{overflow-x:auto;margin:0 -20px -20px;padding:0 8px 8px}
+.empty{padding:30px;text-align:center;color:var(--ink-3)}
+.input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;outline:none;transition:.15s}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(91,75,219,.12)}
+label.f{display:block;font-weight:600;font-size:12.5px;margin:0 0 6px;color:var(--ink-2)}
+.field{margin-bottom:14px}
+.seg{display:inline-flex;background:#EBECF4;border-radius:10px;padding:3px}
+.seg button{padding:6px 12px;border-radius:8px;font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hl{animation:hl 2.2s ease-out}
+@keyframes hl{0%,30%{box-shadow:0 0 0 4px rgba(124,92,255,.45)}100%{box-shadow:var(--shadow)}}
+
+/* timetable */
+.tt{display:grid;grid-template-columns:86px repeat(5,minmax(120px,1fr));gap:6px;min-width:760px}
+.tt-h{font-weight:700;font-size:12.5px;color:var(--ink-2);padding:6px 8px;text-align:center}
+.tt-h.today{color:var(--brand)}
+.tt-time{font-size:11.5px;color:var(--ink-3);padding:10px 4px;text-align:right}
+.tt-cell{border-radius:10px;padding:9px 10px;font-size:12.5px;min-height:56px;border:1px solid transparent;cursor:pointer;transition:.15s}
+.tt-cell:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tt-cell b{display:block;font-size:12.8px}.tt-cell small{opacity:.75}
+.tt-cell.now{outline:2px solid var(--brand);outline-offset:1px}
+.tt-cell.missed{background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(224,71,91,.08) 8px 16px)}
+.tt-break{grid-column:2/-1;text-align:center;font-size:11.5px;color:var(--ink-3);background:repeating-linear-gradient(90deg,#F0F1F7 0 10px,#F7F8FC 10px 20px);border-radius:8px;padding:5px}
+.scroll-x{overflow-x:auto}
+
+/* subject cards */
+.subj{cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.subj:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,22,51,.1)}
+.subj .band{position:absolute;inset:0 0 auto 0;height:5px}
+.subj .emo{font-size:26px;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
+.subj h3{font-size:16px}
+
+/* resources */
+.res{display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:.2s}
+.res:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(20,22,51,.09)}
+.res .thumb{height:96px;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px}
+.res .thumb .lines{position:absolute;left:14px;right:40%;top:16px;display:flex;flex-direction:column;gap:6px}
+.res .thumb .lines i{height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
+.res .thumb .ty{position:absolute;right:10px;top:10px}
+.res h4{margin:0;font-size:14px;line-height:1.35}
+.res .meta{display:flex;gap:8px;align-items:center;color:var(--ink-3);font-size:12px;flex-wrap:wrap}
+
+/* sessions */
+.sess-card{cursor:pointer;padding:0;overflow:hidden;transition:.2s}
+.sess-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(20,22,51,.1)}
+.sess-thumb{height:130px;position:relative;display:grid;place-items:center;color:#fff}
+.sess-thumb .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.4)}
+.sess-thumb .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600}
+.sess-thumb .tag{position:absolute;left:10px;top:10px}
+.sess-body{padding:14px 16px 16px}
+.sess-body h4{margin:0 0 4px;font-size:14.5px}
+.player{border-radius:16px;overflow:hidden;background:#0D0E25;color:#fff;position:relative;aspect-ratio:16/8.2;display:flex;flex-direction:column}
+.player .scene{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.player .board{position:absolute;inset:12% 14% 22% 14%;border-radius:8px;background:#1F3B2E;border:6px solid #6B4A2B;box-shadow:inset 0 0 40px rgba(0,0,0,.4);padding:4% 5%;font-family:"Comic Sans MS","Chalkboard SE",cursive;color:#F2F2E6;font-size:clamp(11px,1.6vw,20px);line-height:1.5;overflow:hidden}
+.player .teacher{position:absolute;bottom:0;right:10%;width:15%;aspect-ratio:1/1.7;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;background:linear-gradient(#3A3F6B,#2A2D52)}
+.player .teacher:before{content:"";position:absolute;left:50%;top:-30%;transform:translateX(-50%);width:55%;aspect-ratio:1;border-radius:50%;background:#C98E6B}
+.player .bigplay{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:.2s;z-index:2}
+.player .bigplay:hover{transform:scale(1.07)}
+.player .live{position:absolute;left:14px;top:12px;z-index:2;display:flex;gap:8px}
+.player .cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.65);padding:5px 12px;border-radius:6px;font-size:13px;max-width:80%;text-align:center;z-index:2}
+.controls{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#15163A;font-size:12.5px}
+.controls .track{flex:1;height:5px;border-radius:5px;background:#2F3160;position:relative;cursor:pointer}
+.controls .track i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--brand-2),var(--brand-3))}
+.controls .track .ch{position:absolute;top:-2px;width:3px;height:9px;background:#fff;opacity:.6;border-radius:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px -20px 16px;padding:0 16px;overflow-x:auto}
+.tabs button{padding:10px 12px;font-weight:650;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs button.on{color:var(--brand);border-color:var(--brand)}
+.tr-line{display:flex;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:.12s}
+.tr-line:hover{background:var(--bg)}
+.tr-line.on{background:var(--brand-soft)}
+.tr-line time{font-weight:700;color:var(--brand);font-size:12px;min-width:42px;padding-top:1px;font-variant-numeric:tabular-nums}
+.tr-line mark{background:#FFF0B3;border-radius:3px;padding:0 2px}
+.tr-scroll{max-height:420px;overflow:auto;margin:0 -6px;padding:0 6px}
+.kp{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.kp:last-child{border:0}
+.kp .n{width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.ai-box{border-radius:14px;background:linear-gradient(135deg,#F6F4FF,#EFFBFD);border:1px solid #E2DCFF;padding:16px}
+.ai-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#4C3DC9;margin-bottom:6px}
+.qa{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.qa .q{align-self:flex-end;background:var(--ink);color:#fff;padding:8px 12px;border-radius:12px 12px 4px 12px;max-width:85%}
+.qa .a{background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:12px 12px 12px 4px;max-width:92%}
+.cite{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:1px 7px;border-radius:6px;margin:0 2px;cursor:pointer}
+
+/* recovery */
+.rec-step{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;transition:.15s;background:#fff}
+.rec-step:hover{border-color:#C9C3FF}
+.rec-step .chk{width:22px;height:22px;border-radius:7px;border:2px solid #C8CBDB;display:grid;place-items:center;flex:none;transition:.15s}
+.rec-step.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.rec-step.done .t b{text-decoration:line-through;color:var(--ink-3)}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c,var(--brand)) calc(var(--p)*1%),#ECEDF5 0);display:grid;place-items:center;flex:none}
+.ring:before{content:attr(data-l);width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.miss-card{border-left:4px solid var(--c,var(--brand))}
+
+/* charts */
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);fill:var(--ink-3);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* attendance */
+.att-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.att{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.att .t{flex:1;min-width:0}.att .t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.att .t small{color:var(--ink-3);font-size:11.5px}
+.att .pal{display:flex;gap:3px}
+.att .pal button{width:28px;height:28px;border-radius:8px;font-weight:800;font-size:11.5px;background:#F1F2F8;color:var(--ink-3)}
+.att .pal button.on.P{background:var(--ok);color:#fff}.att .pal button.on.A{background:var(--bad);color:#fff}.att .pal button.on.L{background:var(--warn);color:#fff}
+
+/* upload */
+.drop{border:2px dashed #CFCBF5;border-radius:16px;padding:30px;text-align:center;background:#FAF9FF;cursor:pointer;transition:.15s}
+.drop:hover,.drop.drag{border-color:var(--brand);background:var(--brand-soft)}
+.drop .big{width:54px;height:54px;border-radius:16px;background:#fff;display:grid;place-items:center;margin:0 auto 10px;box-shadow:var(--shadow);color:var(--brand)}
+.file-pill{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
+.pipe{display:flex;flex-direction:column;gap:2px}
+.pipe-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;position:relative}
+.pipe-step:not(:last-child):after{content:"";position:absolute;left:13px;top:38px;bottom:-6px;width:2px;background:var(--line)}
+.pipe-step .pd{width:28px;height:28px;border-radius:50%;background:#EEF0F7;display:grid;place-items:center;flex:none;color:var(--ink-3);font-weight:800;font-size:12px;z-index:1}
+.pipe-step.run .pd{background:var(--brand-soft);color:var(--brand)}
+.pipe-step.run .pd:after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--brand);border-top-color:transparent;animation:spin .8s linear infinite;position:absolute}
+.pipe-step.ok .pd{background:var(--ok);color:#fff}
+.pipe-step.ok:after{background:var(--ok)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.switch{width:38px;height:22px;border-radius:99px;background:#D5D7E5;position:relative;transition:.15s;flex:none}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--brand)}.switch.on:after{left:19px}
+
+/* ---------- AI assistant ---------- */
+.fab{position:fixed;right:26px;bottom:26px;z-index:70;height:56px;padding:0 20px 0 16px;border-radius:99px;background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--brand-3));color:#fff;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 12px 30px rgba(91,75,219,.45);transition:.2s}
+.fab:hover{transform:translateY(-2px) scale(1.02)}
+.fab .orb{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;position:relative}
+.fab .orb:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.fab.hide{transform:scale(.6);opacity:0;pointer-events:none}
+.chat{position:fixed;right:24px;bottom:24px;width:410px;height:min(680px,calc(100vh - 48px));z-index:80;background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transform:scale(.7) translateY(20px);opacity:0;pointer-events:none;transition:.25s cubic-bezier(.2,.9,.3,1.2)}
+.chat.open{transform:none;opacity:1;pointer-events:auto}
+.chat-h{padding:16px 16px 14px;background:linear-gradient(135deg,#1B1A4B,#3B2D9E 60%,#2496B5);color:#fff;display:flex;align-items:center;gap:12px}
+.chat-h .orb{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.chat-h b{display:block;font-size:15px}.chat-h small{color:#CFCEF2;font-size:12px;display:flex;align-items:center;gap:5px}
+.chat-h small:before{content:"";width:7px;height:7px;border-radius:50%;background:#4ADE80}
+.chat-h .x{margin-left:auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.chat-h .x:hover{background:rgba(255,255,255,.22)}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#FAFAFD}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.5;animation:fadeUp .25s ease-out;font-size:13.5px}
+.msg.u{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
+.msg.b{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;max-width:94%}
+.msg.b p{margin:0 0 6px}.msg.b p:last-child{margin:0}
+.msg.b ul{margin:4px 0 6px;padding-left:18px}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#B3ADEA;animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.rcards{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.rcard{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;width:100%;transition:.15s}
+.rcard:hover{border-color:var(--brand);background:#FBFAFF;transform:translateX(2px)}
+.rcard .sic{width:32px;height:32px;font-size:15px;border-radius:9px}
+.rcard .t{flex:1;min-width:0}.rcard .t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcard .t small{color:var(--ink-3);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard .go{color:var(--ink-3)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;background:#fff;border-top:1px solid var(--line)}
+.sugg button{padding:6px 11px;border-radius:99px;background:var(--brand-soft);color:#4C3DC9;font-weight:600;font-size:12px;transition:.15s}
+.sugg button:hover{background:#E0DBFF}
+.composer{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.composer input{flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);outline:none;background:var(--bg)}
+.composer input:focus{border-color:var(--brand);background:#fff}
+.composer button{width:44px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.chat-note{font-size:10.5px;color:var(--ink-3);text-align:center;padding:0 0 10px;background:#fff}
+
+/* command palette */
+.overlay{position:fixed;inset:0;background:rgba(15,16,48,.42);backdrop-filter:blur(3px);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.overlay.open{display:flex;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.palette{width:640px;max-width:100%;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden;animation:pop .18s ease-out}
+.pal-in{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.pal-in input{flex:1;border:0;outline:none;font-size:16px;background:none}
+.pal-res{max-height:420px;overflow-y:auto;padding:8px}
+.pal-g{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);padding:10px 10px 4px}
+.pal-it{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;width:100%;text-align:left}
+.pal-it.sel{background:var(--brand-soft)}
+.pal-it .sic{width:32px;height:32px;font-size:15px;border-radius:9px}
+.pal-it .t{flex:1;min-width:0}.pal-it .t b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pal-it .t small{color:var(--ink-3);font-size:12px}
+.pal-foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);background:#FAFAFD}
+.modal{width:720px;max-width:100%;background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;animation:pop .18s ease-out;max-height:80vh;display:flex;flex-direction:column}
+.modal-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-h .x{margin-left:auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg)}
+.modal-b{padding:20px;overflow-y:auto}
+.modal-f{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);background:#FAFAFD}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px;box-shadow:0 2px 10px rgba(0,0,0,.04);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+.doc h2{font-family:var(--font);margin:0 0 4px;font-size:20px}
+.doc h4{font-family:var(--font);margin:16px 0 6px}
+.doc .hdr{font-family:var(--font);font-size:12px;color:var(--ink-3);border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:120;opacity:0;transition:.25s;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-lg);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.notif{width:360px}
+.notif .row{padding:10px}
+.scrim{display:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .splash{grid-template-columns:1fr}.splash-l{padding:40px 28px 10px}.splash-r{padding:10px 28px 40px}.splash h1{font-size:38px}
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:270px;transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:none}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(15,16,48,.35);z-index:25}
+  .menu-btn{display:grid}
+  .topbar{padding:10px 16px}.content{padding:6px 16px 90px}.foot{margin:0 16px;padding:16px 0 90px}
+  .role-btn .who{display:none}
+  .searchbar kbd{display:none}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .ph h1{font-size:22px}
+  .chat{right:0;bottom:0;width:100%;height:100%;border-radius:0}
+  .fab{right:16px;bottom:16px;padding:0 14px}.fab .lbl{display:none}
+  .hero{padding:22px}.hero h2{font-size:20px}
+  .tb-right .icon-btn.hide-sm{display:none}
+  .searchbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .overlay{padding:8px}
+}
+
+.bar-r{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleY(0)}}
+.sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{white-space:nowrap;flex:none}
+.searchbar{min-width:0}.searchbar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.topbar{gap:8px}.tb-right{gap:6px}.role-btn{padding:4px}.role-btn>svg{display:none}.icon-btn{width:38px;height:38px}}
+.player .live{right:14px;flex-wrap:wrap}
+@media (max-width:640px){.player .live .badge+.badge{display:none}.player{aspect-ratio:16/11}.controls{gap:8px}.controls .badge{display:none}}
+.ring:before{color:var(--ink)}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="assistantRoot"></div>
+<div class="overlay" id="modalOv"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* EduMeld AI prototype: ALL data below is fictional sample data. No real people. */
+const TODAY = { label:'Wednesday, 2 December 2026', dow:'Wed', time:'10:25 AM' };
+const SCHOOL = { name:'Udgam School for Children', city:'Ahmedabad', year:'2026–27' };
+
+const SUBJECTS = [
+  {id:'math', name:'Mathematics', short:'Maths', emoji:'📐', color:'#5B4BDB', soft:'#EEEBFF', teacher:'Mr. Rohan Shah', progress:72, score:86, syn:['math','maths','mathematics','algebra','geometry','equation','equations']},
+  {id:'sci',  name:'Science', short:'Science', emoji:'🔬', color:'#16A37A', soft:'#E2F6EF', teacher:'Mrs. Kavita Iyer', progress:64, score:81, syn:['science','sci','physics','chemistry','biology']},
+  {id:'eng',  name:'English', short:'English', emoji:'📖', color:'#E2683C', soft:'#FDEDE6', teacher:'Ms. Ananya Rao', progress:80, score:88, syn:['english','eng','literature','grammar','honeydew','poem']},
+  {id:'hin',  name:'Hindi', short:'Hindi', emoji:'🪔', color:'#D9487A', soft:'#FCE7EF', teacher:'Mrs. Sunita Joshi', progress:58, score:79, syn:['hindi','vasant']},
+  {id:'sst',  name:'Social Science', short:'SST', emoji:'🌏', color:'#2F86D6', soft:'#E4F0FB', teacher:'Mr. Imran Qureshi', progress:61, score:77, syn:['sst','social','history','civics','geography','constitution']},
+  {id:'guj',  name:'Gujarati', short:'Gujarati', emoji:'✍️', color:'#B7791F', soft:'#FBF1DE', teacher:'Mrs. Hetal Trivedi', progress:69, score:84, syn:['gujarati','guj']},
+  {id:'cs',   name:'Computer Science', short:'Computers', emoji:'💻', color:'#0E9CB3', soft:'#E0F5F8', teacher:'Mr. Arjun Nair', progress:83, score:92, syn:['computer','computers','cs','python','coding','programming','html']},
+];
+const SUB = Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
+
+/* Timetable for Grade 8-B. P = period slots */
+const SLOTS = ['7:50','8:30','9:10','BREAK','10:10','10:50','11:30','LUNCH','12:40','1:20'];
+const SLOT_END = {'7:50':'8:30','8:30':'9:10','9:10':'9:50','10:10':'10:50','10:50':'11:30','11:30':'12:10','12:40':'1:20','1:20':'2:00'};
+const DAYS = ['Mon','Tue','Wed','Thu','Fri'];
+const DAY_DATES = {Mon:'30 Nov',Tue:'1 Dec',Wed:'2 Dec',Thu:'3 Dec',Fri:'4 Dec'};
+const TIMETABLE = {
+  Mon:['math','sci','eng','sst','hin','cs','guj','math'],
+  Tue:['eng','math','sst','sci','guj','hin','cs','eng'],
+  Wed:['sci','eng','math','sci','sst','guj','hin','cs'],
+  Thu:['hin','sst','sci','math','eng','cs','math','guj'],
+  Fri:['sst','math','guj','eng','sci','hin','eng','cs'],
+};
+const ROOMS = {math:'Room 204',sci:'Lab 2',eng:'Room 204',hin:'Room 204',sst:'Room 204',guj:'Room 204',cs:'Computer Lab'};
+
+/* People (fictional) */
+const PEOPLE = {
+  student:{name:'Diya Patel', initials:'DP', color:'#7C5CFF', sub:'Grade 8-B · Roll 07'},
+  teacher:{name:'Mrs. Kavita Iyer', initials:'KI', color:'#16A37A', sub:'Science · Grades 7–9'},
+  parent:{name:'Rakesh Patel', initials:'RP', color:'#E2683C', sub:'Parent of Diya (8-B)'},
+  admin:{name:'Ms. Nisha Kothari', initials:'NK', color:'#2F86D6', sub:'Academic Coordinator'},
+};
+const CLASS_8B = ['Aanya Kapadia','Aarav Mehta','Aditi Rao','Arjun Pandya','Dhruv Thakkar','Diya Patel','Hiya Dalal','Ira Kulkarni','Ishaan Shah','Kabir Sheth','Kavya Desai','Krish Vyas','Meera Nair','Mihir Dave','Naina Chauhan','Neel Goswami','Om Prajapati','Pari Jain','Pranav Iyer','Riya Solanki','Rudra Raval','Saanvi Amin','Shaurya Rathod','Siya Mistry','Tanay Bhavsar','Tara Menon','Vihaan Joshi','Yash Panchal','Zara Khan','Kiaan Bhatia'];
+function seeded(i){const x=Math.sin(i*9301+49297)*233280;return x-Math.floor(x)}
+const STUDENTS = CLASS_8B.map((n,i)=>({id:'st'+i,name:n,roll:i+1,att:Math.round(86+seeded(i)*13),avg:Math.round(62+seeded(i+40)*34),sub:Math.round(70+seeded(i+80)*30),absentToday:[3,12,21].includes(i)}));
+
+/* Recorded sessions */
+const SESSIONS = [
+ {id:'s1', sub:'math', topic:'Linear Equations: Transposition Method', ch:'Ch 2 · Linear Equations in One Variable', day:'Mon', date:'30 Nov 2026', dur:'42:18', mins:42, views:58, teacher:'Mr. Rohan Shah', missed:true,
+  board:['2x + 5 = 17','2x = 17 − 5','2x = 12','x = 6 ✓'],
+  summary:'Mr. Shah introduced the transposition method for solving linear equations in one variable. The core idea: moving a term to the other side of the "=" sign changes its operation (+ becomes −, × becomes ÷). He solved four board examples, including one with variables on both sides, and showed how to check the answer by substitution.',
+  keypoints:['A linear equation has the highest power of the variable as 1.','Transposing a term changes its sign: +5 on the left becomes −5 on the right.','Collect variable terms on one side and constants on the other.','Always verify the answer by substituting it back into the original equation.','Word problems: define the unknown first ("Let the number be x").'],
+  transcript:[
+   ['00:12','Good morning, 8-B. Today we move from simple equations to the transposition method.'],
+   ['01:40','A linear equation in one variable is an equation where the highest power of the variable is one, like 2x + 5 = 17.'],
+   ['04:05','Transposition means moving a term from one side of the equals sign to the other. When you move it, its sign changes.'],
+   ['06:30','So in 2x + 5 = 17, the plus five moves to the right as minus five. We get 2x = 12.'],
+   ['08:55','Multiplication becomes division when transposed. 2x = 12, so x = 12 divided by 2, which is 6.'],
+   ['12:20','Now let us verify. Put x = 6 back: 2 times 6 plus 5 is 17. Left side equals right side, so the answer is correct.'],
+   ['17:45','Next, variables on both sides: 5x − 3 = 3x + 7. Bring 3x to the left and minus three to the right.'],
+   ['21:10','That gives 2x = 10, so x = 5. Notice we collected all x terms on one side first.'],
+   ['27:30','Word problem: the sum of two consecutive numbers is 41. Let the first number be x, so the next is x + 1.'],
+   ['31:05','x + x + 1 = 41, so 2x = 40 and x = 20. The numbers are 20 and 21.'],
+   ['36:40','Common mistake: forgetting to change the sign while transposing. Please underline the sign every time.'],
+   ['40:15','Homework is Worksheet 2.3, questions 1 to 12, due Friday. Exercise 2.2 for extra practice.'],
+  ]},
+ {id:'s2', sub:'sci', topic:'Friction: Types and Factors', ch:'Ch 12 · Friction', day:'Mon', date:'30 Nov 2026', dur:'45:02', mins:45, views:61, teacher:'Mrs. Kavita Iyer', missed:true,
+  board:['FRICTION','Static > Sliding > Rolling','Depends on: surface + force','Fluid friction = drag'],
+  summary:'Mrs. Iyer explained friction as the force that opposes relative motion between two surfaces in contact. She compared static, sliding and rolling friction using a block-on-ramp demonstration, discussed the factors that affect friction, and covered fluid friction (drag) with examples from birds, boats and aeroplanes.',
+  keypoints:['Friction opposes relative motion between surfaces in contact.','It is caused by the interlocking of irregularities on the two surfaces.','Static friction > sliding friction > rolling friction.','Friction increases with rougher surfaces and with a greater pressing force.','Fluid friction (drag) acts on objects moving through liquids and gases; streamlined shapes reduce it.'],
+  transcript:[
+   ['00:20','Let us begin with a question: why does a ball rolling on the ground eventually stop?'],
+   ['02:10','The answer is friction. Friction is a force that opposes relative motion between two surfaces in contact.'],
+   ['05:35','Friction is caused by irregularities on surfaces. Even a surface that looks smooth has tiny bumps that interlock.'],
+   ['09:50','Watch this block on the ramp. The force needed to start moving it is static friction.'],
+   ['13:15','Once it is sliding, it is easier to keep it moving. That is sliding friction, which is less than static friction.'],
+   ['17:40','If I put the block on these rollers, it moves very easily. Rolling friction is the smallest of the three.'],
+   ['22:05','That is why we use wheels and ball bearings: to replace sliding with rolling.'],
+   ['26:30','Factors affecting friction: the nature of the surfaces and how hard they are pressed together.'],
+   ['31:10','Friction is both a friend and a foe. We could not walk without it, but it also wears out shoe soles and tyres.'],
+   ['35:45','Fluids also exert friction, called drag. Birds and aeroplanes have streamlined shapes to reduce drag.'],
+   ['41:20','For homework, complete the friction worksheet and read pages 140 to 146. Lab activity on Thursday.'],
+  ]},
+ {id:'s3', sub:'sst', topic:'The Indian Constitution: Key Features', ch:'Civics Ch 1 · The Indian Constitution', day:'Mon', date:'30 Nov 2026', dur:'40:36', mins:40, views:49, teacher:'Mr. Imran Qureshi', missed:true,
+  board:['CONSTITUTION','Federalism','Parliamentary govt','Separation of powers','Fundamental Rights'],
+  summary:'Mr. Qureshi explained why a country needs a constitution and walked through the key features of the Indian Constitution: federalism, the parliamentary form of government, separation of powers, Fundamental Rights and secularism. He linked each feature to the Constituent Assembly debates and Dr. B. R. Ambedkar\'s role as chairman of the Drafting Committee.',
+  keypoints:['A constitution lays down the ideals and rules by which a country is governed.','Federalism: more than one level of government (Centre, State, Panchayat).','Parliamentary form: citizens elect their representatives through universal adult franchise.','Separation of powers: Legislature, Executive and Judiciary.','Fundamental Rights protect citizens against the arbitrary use of State power.'],
+  transcript:[
+   ['00:15','Imagine a cricket match with no rules. That is a country without a constitution.'],
+   ['03:40','The Indian Constitution was adopted on 26 November 1949 and came into effect on 26 January 1950.'],
+   ['08:20','Dr. B. R. Ambedkar was the chairman of the Drafting Committee. The Constituent Assembly had around 300 members.'],
+   ['13:05','Key feature one: federalism. There is more than one level of government: the Centre, the States and Panchayati Raj.'],
+   ['18:30','Key feature two: the parliamentary form of government. Every adult citizen can vote: universal adult franchise.'],
+   ['23:45','Key feature three: separation of powers between the Legislature, the Executive and the Judiciary.'],
+   ['29:10','Key feature four: Fundamental Rights, which are often called the conscience of the Constitution.'],
+   ['34:20','Key feature five: secularism. The State does not officially promote any one religion.'],
+   ['38:50','Prepare a mind map of the five features for Friday\'s class discussion.'],
+  ]},
+ {id:'s4', sub:'eng', topic:'The Best Christmas Present in the World', ch:'Honeydew Ch 1', day:'Mon', date:'30 Nov 2026', dur:'38:44', mins:38, views:52, teacher:'Ms. Ananya Rao', missed:true,
+  board:['Michael Morpurgo','Setting: 1914, WWI','Theme: peace & humanity','Jim → Connie'],
+  summary:'Ms. Rao read and discussed Michael Morpurgo\'s story about a letter found in an old roll-top desk. The class traced the Christmas truce of 1914, analysed the themes of peace and shared humanity, and discussed how the narrator\'s visit gave Connie "the best Christmas present".',
+  keypoints:['The story is told through a letter written by Jim Macpherson to his wife Connie.','It is set during the Christmas truce of World War I (1914).','Soldiers from both sides played football and shared food in no man\'s land.','Theme: the futility of war and our common humanity.','Ending: Connie mistakes the narrator for Jim, which is the "best Christmas present".'],
+  transcript:[
+   ['00:30','Open Honeydew to chapter one. The author is Michael Morpurgo.'],
+   ['04:10','The narrator buys an old roll-top desk and finds a secret drawer with a letter inside.'],
+   ['10:25','The letter is from Jim Macpherson to his wife Connie, written on Christmas Day, 1914.'],
+   ['16:40','The British and German soldiers came out of their trenches and met in no man\'s land.'],
+   ['22:15','They shared food, showed photographs of their families, and even played a game of football.'],
+   ['28:50','What is the central theme? Peace, and the fact that the soldiers had more in common than they thought.'],
+   ['34:05','At the end, Connie believes Jim has come home. That is the best Christmas present in the world.'],
+  ]},
+ {id:'s5', sub:'hin', topic:'Lakh ki Choodiyan: Path Charcha', ch:'Vasant Ch 2', day:'Mon', date:'30 Nov 2026', dur:'36:10', mins:36, views:44, teacher:'Mrs. Sunita Joshi', missed:true,
+  board:['लाख की चूड़ियाँ','लेखक: कामतानाथ','बदलू काका','मशीन युग'],
+  summary:'Mrs. Joshi discussed the story "Lakh ki Choodiyan" by Kamtanath: Badlu Kaka, a bangle-maker whose traditional craft fades as machine-made glass bangles take over. The class discussed the impact of industrialisation on traditional artisans.',
+  keypoints:['Author: Kamtanath.','Badlu makes bangles from lac (लाख) by hand.','Machine-made glass bangles reduce demand for his craft.','Theme: the effect of the machine age on village artisans.','Badlu refuses to compromise on his self-respect.'],
+  transcript:[
+   ['00:20','आज हम पाठ दो, लाख की चूड़ियाँ, पढ़ेंगे। लेखक हैं कामतानाथ।'],
+   ['06:40','बदलू काका लाख की चूड़ियाँ बनाते थे और पूरे गाँव में प्रसिद्ध थे।'],
+   ['15:30','मशीन युग आने से काँच की चूड़ियों का चलन बढ़ गया।'],
+   ['26:10','कहानी हमें बताती है कि औद्योगीकरण ने पारंपरिक कारीगरों को कैसे प्रभावित किया।'],
+   ['33:00','गृहकार्य: प्रश्न 1 से 5 के उत्तर लिखिए।'],
+  ]},
+ {id:'s6', sub:'sci', topic:'Chemical Effects of Electric Current', ch:'Ch 14 · Chemical Effects of Electric Current', day:'Tue', date:'1 Dec 2026', dur:'44:20', mins:44, views:63, teacher:'Mrs. Kavita Iyer', missed:false,
+  board:['Electrolysis','Electroplating','Good conductors: tap water, lemon juice','LED tester'],
+  summary:'Mrs. Iyer showed which liquids conduct electricity using an LED tester, explained electrolysis and demonstrated copper electroplating with a copper sulphate solution.',
+  keypoints:['Most liquids that conduct electricity are solutions of acids, bases and salts.','Distilled water is a poor conductor; tap water conducts because of dissolved salts.','Passing current through a conducting solution causes chemical effects.','Electroplating deposits a layer of one metal on another using electricity.','Chromium plating on cycle parts and zinc coating on iron prevent corrosion.'],
+  transcript:[
+   ['00:25','Today we see what happens when electricity passes through liquids.'],
+   ['07:10','This LED tester glows when the liquid conducts. Look: lemon juice makes it glow.'],
+   ['15:40','Distilled water does not conduct well. Tap water does, because it contains dissolved salts.'],
+   ['24:30','When current passes, bubbles form on the electrodes. That is a chemical effect.'],
+   ['32:15','Electroplating: we deposit copper from copper sulphate solution onto this key.'],
+   ['40:05','Chromium plating gives a shiny finish and prevents rusting on bicycle handlebars.'],
+  ]},
+ {id:'s7', sub:'math', topic:'Squares and Square Roots: Patterns', ch:'Ch 5 · Squares and Square Roots', day:'Tue', date:'1 Dec 2026', dur:'41:05', mins:41, views:55, teacher:'Mr. Rohan Shah', missed:false,
+  board:['1, 4, 9, 16, 25 …','Perfect squares end in 0,1,4,5,6,9','√144 = 12','Prime factorisation'],
+  summary:'Mr. Shah explored patterns in square numbers, the properties of perfect squares and finding square roots by prime factorisation and repeated subtraction.',
+  keypoints:['A perfect square never ends in 2, 3, 7 or 8.','The square of an even number is even; of an odd number, odd.','Sum of the first n odd numbers = n².','Square root by prime factorisation: pair the prime factors.','√144 = 12 because 144 = 2×2×2×2×3×3.'],
+  transcript:[
+   ['00:30','Write down the squares of 1 to 15. What do you notice about the last digits?'],
+   ['08:20','A perfect square can never end in 2, 3, 7 or 8.'],
+   ['16:45','Add the first n odd numbers: 1 + 3 + 5 + 7 = 16, which is 4 squared.'],
+   ['25:10','To find a square root by prime factorisation, make pairs of equal prime factors.'],
+   ['34:40','144 is 2 × 2 × 2 × 2 × 3 × 3. One from each pair gives 2 × 2 × 3 = 12.'],
+  ]},
+ {id:'s8', sub:'cs', topic:'Python Loops: for and while', ch:'Unit 3 · Programming with Python', day:'Wed', date:'2 Dec 2026', dur:'39:30', mins:39, views:27, teacher:'Mr. Arjun Nair', missed:false, isNew:true,
+  board:['for i in range(5):','    print(i)','while x < 10:','    x += 1'],
+  summary:'Mr. Nair introduced loops in Python: for loops with range(), while loops with a condition, and how to avoid infinite loops. Students wrote a multiplication-table program.',
+  keypoints:['Loops repeat a block of code.','for loops iterate over a sequence such as range(1, 11).','while loops run as long as a condition is True.','Always update the loop variable to avoid an infinite loop.','Indentation defines the loop body in Python.'],
+  transcript:[
+   ['00:20','Loops let the computer repeat a task without us writing the same line again and again.'],
+   ['06:15','for i in range(5) runs five times, with i going from 0 to 4.'],
+   ['14:30','A while loop keeps running while its condition is true.'],
+   ['22:40','If you forget x += 1, the loop never ends. That is an infinite loop.'],
+   ['31:05','Let us write a program that prints the multiplication table of any number.'],
+  ]},
+];
+
+/* Notes, worksheets, slides */
+const RESOURCES = [
+ {id:'r1', type:'Notes', sub:'math', title:'Linear Equations: Transposition, Class Notes', topic:'Linear Equations', date:'30 Nov', pages:6, by:'Mr. Rohan Shah', tags:['transposition','equations','algebra'], session:'s1'},
+ {id:'r2', type:'Worksheet', sub:'math', title:'Worksheet 2.3: Solving Linear Equations', topic:'Linear Equations', date:'30 Nov', pages:3, by:'Mr. Rohan Shah', tags:['practice','homework','equations'], session:'s1'},
+ {id:'r3', type:'Notes', sub:'sci', title:'Friction: Types, Factors and Uses', topic:'Friction', date:'30 Nov', pages:5, by:'Mrs. Kavita Iyer', tags:['friction','static','rolling','sliding','drag'], session:'s2'},
+ {id:'r4', type:'Worksheet', sub:'sci', title:'Friction Worksheet: Friend or Foe?', topic:'Friction', date:'30 Nov', pages:2, by:'Mrs. Kavita Iyer', tags:['friction','practice'], session:'s2'},
+ {id:'r5', type:'Slides', sub:'sci', title:'Chemical Effects of Electric Current (Slides)', topic:'Electric Current', date:'1 Dec', pages:18, by:'Mrs. Kavita Iyer', tags:['electrolysis','electroplating','current'], session:'s6'},
+ {id:'r6', type:'Notes', sub:'sst', title:'Indian Constitution: Five Key Features', topic:'Constitution', date:'30 Nov', pages:4, by:'Mr. Imran Qureshi', tags:['civics','constitution','federalism','rights'], session:'s3'},
+ {id:'r7', type:'Worksheet', sub:'sst', title:'Constitution Mind-Map Template', topic:'Constitution', date:'30 Nov', pages:1, by:'Mr. Imran Qureshi', tags:['civics','mind map'], session:'s3'},
+ {id:'r8', type:'Notes', sub:'eng', title:'The Best Christmas Present: Chapter Notes and Themes', topic:'Honeydew Ch 1', date:'30 Nov', pages:4, by:'Ms. Ananya Rao', tags:['literature','story','themes','morpurgo'], session:'s4'},
+ {id:'r9', type:'Worksheet', sub:'eng', title:'Formal Letter Writing Practice', topic:'Writing', date:'25 Nov', pages:2, by:'Ms. Ananya Rao', tags:['grammar','letter','writing']},
+ {id:'r10', type:'Notes', sub:'hin', title:'लाख की चूड़ियाँ: Path Saar (Summary)', topic:'Vasant Ch 2', date:'30 Nov', pages:3, by:'Mrs. Sunita Joshi', tags:['hindi','story','lakh'], session:'s5'},
+ {id:'r11', type:'Worksheet', sub:'hin', title:'Hindi Vyakaran: Sangya and Sarvanaam', topic:'Grammar', date:'24 Nov', pages:2, by:'Mrs. Sunita Joshi', tags:['grammar','vyakaran']},
+ {id:'r12', type:'Notes', sub:'math', title:'Squares and Square Roots: Pattern Sheet', topic:'Squares', date:'1 Dec', pages:5, by:'Mr. Rohan Shah', tags:['squares','roots','patterns'], session:'s7'},
+ {id:'r13', type:'Worksheet', sub:'math', title:'Square Roots by Prime Factorisation', topic:'Squares', date:'1 Dec', pages:2, by:'Mr. Rohan Shah', tags:['squares','roots','practice']},
+ {id:'r14', type:'Notes', sub:'cs', title:'Python Loops Cheat Sheet', topic:'Python', date:'2 Dec', pages:2, by:'Mr. Arjun Nair', tags:['python','loops','for','while','coding'], session:'s8'},
+ {id:'r15', type:'Worksheet', sub:'cs', title:'Loop Challenges: 10 Mini Programs', topic:'Python', date:'2 Dec', pages:3, by:'Mr. Arjun Nair', tags:['python','loops','practice','coding']},
+ {id:'r16', type:'Notes', sub:'guj', title:'ગુજરાતી વ્યાકરણ: સંધિ (Sandhi Notes)', topic:'Vyakaran', date:'27 Nov', pages:3, by:'Mrs. Hetal Trivedi', tags:['gujarati','grammar','sandhi']},
+ {id:'r17', type:'Slides', sub:'sst', title:'From Trade to Territory: Timeline Slides', topic:'History Ch 2', date:'26 Nov', pages:22, by:'Mr. Imran Qureshi', tags:['history','east india company','timeline']},
+ {id:'r18', type:'Notes', sub:'sci', title:'Light: Laws of Reflection (Revision Notes)', topic:'Light', date:'20 Nov', pages:4, by:'Mrs. Kavita Iyer', tags:['light','reflection','mirror']},
+ {id:'r19', type:'Worksheet', sub:'sst', title:'Resources Map Work: India', topic:'Geography Ch 1', date:'19 Nov', pages:2, by:'Mr. Imran Qureshi', tags:['geography','resources','map']},
+ {id:'r20', type:'Worksheet', sub:'sci', title:'Periodic Test 2: Science Practice Paper', topic:'Revision', date:'18 Nov', pages:6, by:'Mrs. Kavita Iyer', tags:['exam','test','revision','practice paper']},
+];
+
+const ASSIGNMENTS = [
+ {id:'a1', sub:'math', title:'Worksheet 2.3: Linear Equations (Q1–12)', due:'Fri, 4 Dec', dueIn:2, status:'pending', marks:20, res:'r2'},
+ {id:'a2', sub:'sci', title:'Friction: Friend or Foe? Worksheet', due:'Thu, 3 Dec', dueIn:1, status:'pending', marks:15, res:'r4'},
+ {id:'a3', sub:'sst', title:'Mind Map: 5 Features of the Constitution', due:'Fri, 4 Dec', dueIn:2, status:'pending', marks:10, res:'r7'},
+ {id:'a4', sub:'cs', title:'Python: Multiplication Table Program', due:'Mon, 7 Dec', dueIn:5, status:'pending', marks:10, res:'r15'},
+ {id:'a5', sub:'eng', title:'Formal Letter to the Principal', due:'Tue, 1 Dec', dueIn:-1, status:'overdue', marks:10, res:'r9'},
+ {id:'a6', sub:'hin', title:'Lakh ki Choodiyan: Prashn 1–5', due:'Thu, 3 Dec', dueIn:1, status:'submitted', marks:10, res:'r10'},
+ {id:'a7', sub:'math', title:'Squares Pattern Investigation', due:'27 Nov', dueIn:-5, status:'graded', marks:20, got:18, feedback:'Excellent pattern spotting! Show working for Q7.'},
+ {id:'a8', sub:'sci', title:'Light: Ray Diagram Practice', due:'24 Nov', dueIn:-8, status:'graded', marks:15, got:13, feedback:'Neat diagrams. Label the normal every time.'},
+ {id:'a9', sub:'guj', title:'Sandhi Vichchhed Exercise', due:'26 Nov', dueIn:-6, status:'graded', marks:10, got:9, feedback:'ખૂબ સરસ!'},
+];
+
+const ANNOUNCEMENTS = [
+ {id:'n1', title:'Annual Sports Day: 12 December', body:'Sports Day will be held on Saturday, 12 December at the school ground. Students should report by 7:30 AM in house T-shirts. Parents are warmly invited.', by:'Principal\'s Office', date:'Today', tag:'Event', pin:true},
+ {id:'n2', title:'Periodic Test 3 Timetable Released', body:'PT-3 for Grades 6–10 begins Monday, 14 December. The subject-wise schedule and syllabus are available in the Library under "Exams".', by:'Exam Cell', date:'Yesterday', tag:'Exams'},
+ {id:'n3', title:'Science Lab Activity: Friction (Grade 8)', body:'Thursday\'s lab session will measure friction on different surfaces. Bring your lab journal and a ruler.', by:'Mrs. Kavita Iyer', date:'1 Dec', tag:'Class'},
+ {id:'n4', title:'Parent–Teacher Meeting: 19 December', body:'PTM for Grades 6–10 on Saturday, 19 December, 9 AM to 12 PM. Book a slot from the Parent portal.', by:'Admin Office', date:'30 Nov', tag:'PTM'},
+ {id:'n5', title:'Winter Uniform from 7 December', body:'Students should switch to the winter uniform (navy sweater/blazer) from Monday, 7 December.', by:'Admin Office', date:'28 Nov', tag:'Notice'},
+ {id:'n6', title:'Inter-House Quiz: Registrations Open', body:'Teams of three per house. Register with your house captain by 5 December.', by:'Activities Club', date:'27 Nov', tag:'Event'},
+];
+
+const ABSENCE = {day:'Mon', date:'Monday, 30 November 2026', reason:'Medical leave (fever)', approved:true};
+
+const LEAVES = [
+ {id:'l1', who:'Ishaan Shah', cls:'8-B', type:'Medical', dates:'3–4 Dec', status:'pending'},
+ {id:'l2', who:'Ms. Priya Menon', cls:'Staff · English', type:'Casual', dates:'7 Dec', status:'pending'},
+ {id:'l3', who:'Tara Menon', cls:'8-B', type:'Family function', dates:'10–11 Dec', status:'pending'},
+ {id:'l4', who:'Kunal Bhatia', cls:'10-A', type:'Medical', dates:'2 Dec', status:'approved'},
+];
+const TEACHER_CLASSES = [
+ {cls:'8-B', sub:'Science', students:30, att:94, avg:78, pending:6, next:'Today · 10:10 AM'},
+ {cls:'8-A', sub:'Science', students:32, att:91, avg:74, pending:9, next:'Today · 12:40 PM'},
+ {cls:'9-A', sub:'Science', students:34, att:89, avg:71, pending:4, next:'Tomorrow · 8:30 AM'},
+ {cls:'7-C', sub:'Science', students:29, att:96, avg:82, pending:2, next:'Tomorrow · 11:30 AM'},
+];
+const ADMIN = {
+ students:1248, teachers:86, attToday:94.1, recordings:412, storageTB:2.3, aiQueries:18420,
+ attByGrade:[['Grade 6',95.2],['Grade 7',94.6],['Grade 8',93.8],['Grade 9',92.1],['Grade 10',94.9]],
+ weekly:{labels:['Mon','Tue','Wed','Thu','Fri','Sat'],views:[620,710,845,780,690,240],ai:[410,520,640,580,505,190]},
+ uploads:[['Maths',96],['Science',118],['English',64],['Hindi',38],['SST',71],['Gujarati',29],['Computers',52]],
+ usage:[['Catch-up packs',34,'#7C5CFF'],['Find notes',27,'#22B8CF'],['Lesson Q&A',22,'#16A37A'],['Navigation',17,'#E89B1C']],
+};
+
+/* EduMeld AI: clickable pitch prototype. Sample data only; no backend, no real AI calls. */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- icons ---------- */
+const P = {
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
+ clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
+ bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ recover:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+ play:'<path d="M7 4v16l13-8z" fill="currentColor"/>',
+ pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+ chev:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>',
+ menu:'<path d="M3 12h18M3 6h18M3 18h18"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ trend:'<path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ leave:'<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 15 2 2 4-4"/>',
+ logo:'<path d="M5 17c0-5 3-9 7-9s7 4 7 9"/><circle cx="8" cy="15" r="3"/><circle cx="16" cy="15" r="3"/><path d="M12 3v3"/>',
+};
+const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24">${P[n] || ''}</svg>`;
+
+/* ---------- persistence ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('edumeld:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('edumeld:' + k, JSON.stringify(v)); } catch (e) {} },
+};
+const S = {
+  done: store.get('done', {}), submitted: store.get('submitted', {}), uploads: store.get('uploads', []),
+  att: store.get('att', {}), leaves: store.get('leaves', {}), parentLeaves: store.get('parentLeaves', []),
+};
+const save = k => store.set(k, S[k]);
+
+/* ---------- roles & navigation ---------- */
+const ROLES = {
+  student:{label:'Student', nav:[
+    ['dashboard','Dashboard','home',['home','dashboard','overview']],
+    ['timetable','Timetable','calendar',['timetable','schedule','time table','periods']],
+    ['subjects','Subjects','grid',['subjects','courses']],
+    ['library','Notes & Worksheets','book',['library','notes','worksheets','resources','materials']],
+    ['sessions','Recorded Sessions','video',['recordings','recorded','sessions','lectures','videos']],
+    ['assignments','Assignments','clip',['assignments','homework','tasks','submissions']],
+    ['recovery','Smart Absence Recovery','recover',['recovery','absence','missed','catch up','catch-up']],
+    ['announcements','Announcements','mega',['announcements','notices','news','circulars']],
+  ]},
+  teacher:{label:'Teacher', nav:[
+    ['dashboard','Dashboard','home',['home','dashboard','overview']],
+    ['upload','Upload Session / Material','upload',['upload','publish']],
+    ['classes','Class Overview','users',['classes','class overview','students','my class']],
+    ['attendance','Attendance','check',['attendance','register','mark attendance']],
+    ['sessions','Recorded Sessions','video',['recordings','recorded','sessions','lectures','videos']],
+    ['library','Resource Library','book',['library','notes','worksheets','resources']],
+    ['announcements','Announcements','mega',['announcements','notices']],
+  ]},
+  parent:{label:'Parent', nav:[
+    ['dashboard','Child Progress','home',['home','dashboard','progress','marks','grades','report']],
+    ['recovery','Catch-up Status','recover',['recovery','absence','missed','catch up']],
+    ['assignments','Assignments','clip',['assignments','homework','deadlines']],
+    ['announcements','Announcements','mega',['announcements','notices','circulars','events']],
+    ['leave','Leave Requests','leave',['leave','apply leave','absence request']],
+  ]},
+  admin:{label:'Admin', nav:[
+    ['dashboard','School Analytics','chart',['home','dashboard','stats','analytics','statistics','overview']],
+    ['leaves','Leave Approvals','leave',['leave','approvals','requests']],
+    ['announcements','Announcements','mega',['announcements','notices','broadcast']],
+    ['sessions','Recordings Library','video',['recordings','sessions','videos']],
+  ]},
+};
+const route = { role:null, page:null, id:null };
+function parseHash() {
+  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  route.role = ROLES[p[0]] ? p[0] : null; route.page = p[1] || 'dashboard'; route.id = p[2] || null;
+}
+function go(path) { if (location.hash === '#/' + path || (location.hash === '' && path === '')) render(); else location.hash = '/' + path; }
+window.go = go;
+
+/* ---------- helpers ---------- */
+const subjIcon = (id, size = '') => { const s = SUB[id]; return `<span class="sic ${size}" style="background:${s.soft}">${s.emoji}</span>`; };
+const av = (p, cls = '') => `<span class="av ${cls}" style="background:${p.color}">${p.initials}</span>`;
+const initials = n => n.replace(/^(Mr|Mrs|Ms|Dr)\.\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join('');
+const colorFor = n => ['#7C5CFF','#16A37A','#E2683C','#2F86D6','#D9487A','#0E9CB3','#B7791F'][[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 7];
+const typeBadge = t => `<span class="badge ${t === 'Worksheet' ? 'b-warn' : t === 'Slides' ? 'b-grey' : 'b-brand'}">${t}</span>`;
+function statusBadge(a) {
+  const st = S.submitted[a.id] ? 'submitted' : a.status;
+  return {pending:`<span class="badge ${a.dueIn <= 1 ? 'b-bad' : 'b-warn'}">${a.dueIn <= 0 ? 'Due today' : a.dueIn === 1 ? 'Due tomorrow' : 'Due in ' + a.dueIn + ' days'}</span>`,
+    overdue:'<span class="badge b-bad">Overdue</span>', submitted:'<span class="badge b-brand">Submitted</span>',
+    graded:`<span class="badge b-ok">Graded · ${a.got}/${a.marks}</span>`}[st];
+}
+function toast(msg, icon = 'check') { const t = $('#toast'); t.innerHTML = ic(icon) + esc(msg); t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
+window.toast = toast;
+const ph = (title, sub, right = '', crumb = '') => `<div class="ph"><div>${crumb}<h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${right ? `<div class="chips">${right}</div>` : ''}</div>`;
+const crumbs = (...c) => `<div class="crumb">${c.map(([l, p]) => p ? `<button data-go="${p}">${esc(l)}</button>${ic('chev', 'sm')}` : `<span>${esc(l)}</span>`).join('')}</div>`;
+const R = () => route.role;
+
+/* ---------- charts (hand-rolled SVG) ---------- */
+function barChart(data, {h = 220, color = '#7C5CFF', min = 0, max, suffix = '', colors} = {}) {
+  const w = 520, pad = 34, bw = (w - pad - 10) / data.length;
+  max = max || Math.max(...data.map(d => d[1])) * 1.15;
+  const y = v => h - 26 - ((v - min) / (max - min)) * (h - 46);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = min + (max - min) * i / 4; g += `<line x1="${pad}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF0F6"/><text x="${pad - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`; }
+  data.forEach((d, i) => { const x = pad + 6 + i * bw, bh = h - 26 - y(d[1]);
+    g += `<rect x="${x + bw * .16}" y="${y(d[1])}" width="${bw * .68}" height="${bh}" rx="7" class="bar-r" fill="${colors ? colors[i % colors.length] : color}"/>
+    <text x="${x + bw / 2}" y="${y(d[1]) - 6}" text-anchor="middle" style="fill:#4A4F6A;font-weight:700">${d[1]}${suffix}</text><text x="${x + bw / 2}" y="${h - 8}" text-anchor="middle">${d[0]}</text>`; });
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}">${g}</svg>`;
+}
+function lineChart(labels, series, {h = 220} = {}) {
+  const w = 520, pad = 36, max = Math.max(...series.flatMap(s => s.data)) * 1.15;
+  const x = i => pad + 10 + i * (w - pad - 30) / (labels.length - 1), y = v => h - 26 - v / max * (h - 46);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line x1="${pad}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF0F6"/><text x="${pad - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`; }
+  labels.forEach((l, i) => g += `<text x="${x(i)}" y="${h - 8}" text-anchor="middle">${l}</text>`);
+  series.forEach(s => { const pts = s.data.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    g += `<polygon points="${x(0)},${h - 26} ${pts} ${x(s.data.length - 1)},${h - 26}" fill="${s.color}" opacity=".08"/><polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+      s.data.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="${s.color}" stroke-width="2.5"/>`).join(''); });
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}">${g}</svg>`;
+}
+function donut(data, {size = 180, label = '', sub = ''} = {}) {
+  const tot = data.reduce((a, d) => a + d[1], 0), r = 70, c = 2 * Math.PI * r; let off = 0, g = '';
+  data.forEach(d => { const len = d[1] / tot * c; g += `<circle r="${r}" cx="90" cy="90" fill="none" stroke="${d[2]}" stroke-width="22" stroke-dasharray="${len - 2} ${c - len + 2}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`; off += len; });
+  return `<svg viewBox="0 0 180 180" width="${size}" height="${size}">${g}<text x="90" y="88" text-anchor="middle" style="font:800 24px var(--font);fill:#141633">${label}</text><text x="90" y="108" text-anchor="middle" style="font:600 11px var(--font);fill:#8A8FA8">${sub}</text></svg>`;
+}
+const ring = (p, l, c, sz) => `<div class="ring" style="--p:${p};--c:${c || 'var(--brand)'}${sz ? `;width:${sz}px;height:${sz}px` : ''}" data-l="${l}"></div>`;
+
+/* ---------- recovery helpers ---------- */
+const REC_STEPS = s => [
+  ['watch', 'Watch the recording', `${s.dur} · or skim the chapters`, 'video'],
+  ['summary', 'Read the AI summary & key points', 'About a 3 min read', 'spark'],
+  ['notes', "Review the teacher's notes", (RESOURCES.find(r => r.session === s.id && r.type === 'Notes') || {}).title || 'Class notes', 'file'],
+  ['practice', 'Complete practice / homework', (RESOURCES.find(r => r.session === s.id && r.type === 'Worksheet') || {title:'Questions from the lesson'}).title, 'clip'],
+];
+const missedSessions = () => SESSIONS.filter(s => s.missed);
+function recProgress(s) { const st = REC_STEPS(s); return Math.round(st.filter(x => S.done[s.id + ':' + x[0]]).length / st.length * 100); }
+function totalRec() { const m = missedSessions(); return Math.round(m.reduce((a, s) => a + recProgress(s), 0) / m.length); }
+
+/* ---------- transcript Q&A (simulated, grounded in sample transcript) ---------- */
+const STOP = new Set("a an the is are was were be to of in on at for and or but what how why when who which do does did i me my you your it its this that these those with about from by as can could would should tell explain please give show find get whats us we our he she they them there here so if then than into out up down over just also any some all not no yes ok okay hi hello hey sir mam maam teacher class lesson session today said say says mean means meant".split(' '));
+const stem = w => { if (w.length > 5) w = w.replace(/ing$/, ''); if (w.length > 4 && /(sh|ch|x)es$/.test(w)) return w.slice(0, -2); return w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; };
+const toks = s => s.toLowerCase().replace(/[^a-z0-9\u0900-\u097F\u0A80-\u0AFF\s]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(stem);
+const near = (a, b) => a === b || (a.length > 3 && b.length > 3 && (a.startsWith(b.slice(0, 5)) || b.startsWith(a.slice(0, 5))));
+function answerFromLesson(s, q) {
+  const qt = toks(q); if (!qt.length) return null;
+  const scored = s.transcript.map((l, i) => { const lt = toks(l[1]); let sc = 0; qt.forEach(t => { if (lt.some(w => near(w, t))) sc++; }); return {l, i, sc}; })
+    .filter(x => x.sc > 0).map(x => ({...x, sc: x.sc + (/\b(means|is called|is the|are|causes?|because)\b/i.test(x.l[1]) ? .5 : 0) - (/^(good morning|let us begin|today)/i.test(x.l[1]) ? .6 : 0)})).sort((a, b) => b.sc - a.sc);
+  const kp = s.keypoints.map(k => ({k, sc: qt.filter(t => toks(k).some(w => near(w, t))).length})).sort((a, b) => b.sc - a.sc)[0];
+  if (!scored.length && !(kp && kp.sc)) return null;
+  const top = scored.filter(x => x.sc >= (scored[0] || {sc:0}).sc - .5).slice(0, 2).sort((a, b) => a.i - b.i);
+  return {text: (kp && kp.sc ? kp.k + ' ' : '') + top.map(x => x.l[1]).join(' '), cites: top.map(x => x.l[0])};
+}
+
+/* ---------- shell ---------- */
+function renderSplash() {
+  document.body.className = 'is-splash';
+  $('#root').innerHTML = `<section class="splash">
+    <div class="splash-l">
+      <div class="logo"><span class="logo-mark">${ic('logo')}</span>EduMeld AI</div>
+      <h1>One connected school.<br><span>No lesson left behind.</span></h1>
+      <p class="lead">EduMeld brings timetables, notes, assignments, announcements and recorded classroom lessons into one platform. Its AI assistant finds anything in seconds and turns a missed class into a ready-made catch-up pack.</p>
+      <div class="pill-row"><span class="pill">${ic('video','sm')} Recorded physical classes</span><span class="pill">${ic('spark','sm')} AI summaries & lesson Q&A</span><span class="pill">${ic('recover','sm')} Smart Absence Recovery</span><span class="pill">${ic('search','sm')} AI navigation & search</span></div>
+      <div class="splash-foot">Pilot concept for ${SCHOOL.name}, ${SCHOOL.city} · Prototype with fictional sample data</div>
+    </div>
+    <div class="splash-r">
+      <h3>Explore the prototype as…</h3>
+      ${Object.entries(PEOPLE).map(([k, p]) => `<button class="role-card" data-go="${k}/dashboard">${av(p)}<div><b>${ROLES[k].label}</b><small>${p.name} · ${p.sub}</small></div><span class="go">${ic('chev')}</span></button>`).join('')}
+      <div class="splash-foot" style="margin-top:8px">No sign-in needed. Switch roles any time from the top bar.</div>
+    </div></section>`;
+}
+function shell() {
+  const r = R(), p = PEOPLE[r], nav = ROLES[r].nav;
+  const pendingCount = ASSIGNMENTS.filter(a => (a.status === 'pending' || a.status === 'overdue') && !S.submitted[a.id]).length;
+  const badges = {assignments: r === 'student' ? pendingCount : 0, recovery: r === 'student' && totalRec() < 100 ? missedSessions().length : 0, leaves: LEAVES.filter(l => (S.leaves[l.id] || l.status) === 'pending').length};
+  const isAct = id => route.page === id || (route.page === 'session' && id === 'sessions') || (route.page === 'subject' && id === 'subjects');
+  return `<div class="app">
+   <aside class="sidebar" id="sidebar">
+     <button class="logo" data-go=""><span class="logo-mark">${ic('logo')}</span>EduMeld AI</button>
+     <div class="sb-school"><span class="sic" style="background:#EEEBFF;width:32px;height:32px;font-size:15px">🏫</span><div><b>${SCHOOL.name}</b>${SCHOOL.city} · ${SCHOOL.year}</div></div>
+     <div class="sb-label">${ROLES[r].label} portal</div>
+     ${nav.map(([id, l, i]) => `<button class="nav-btn ${isAct(id) ? 'active' : ''}" data-go="${r}/${id}" data-nav="${id}">${ic(i)}${l}${badges[id] ? `<span class="badge ${id === 'recovery' ? 'b-bad' : 'b-brand'}">${badges[id]}</span>` : ''}</button>`).join('')}
+     <div class="sb-ai"><b>${ic('spark','sm')} EduMeld Assistant</b><p>Ask me to find notes, open a recording or catch you up on a missed class.</p><button data-act="open-chat">Ask EduMeld AI</button></div>
+   </aside>
+   <div class="scrim" id="scrim"></div>
+   <div class="main">
+     <header class="topbar" id="topbar">
+       <button class="menu-btn" data-act="menu" aria-label="Menu">${ic('menu')}</button>
+       <button class="searchbar" data-act="palette">${ic('search')}<span>Search or ask EduMeld AI…</span><kbd>Ctrl K</kbd></button>
+       <div class="tb-right">
+         <button class="icon-btn hide-sm" data-act="open-chat" title="EduMeld Assistant" style="color:var(--brand)">${ic('spark')}</button>
+         <div class="role-switch"><button class="icon-btn" data-act="notif" title="Notifications">${ic('bell')}<span class="dot"></span></button>
+           <div class="dropdown notif" id="notifDD"><div class="dd-head">Notifications</div>${notifications().map(n => `<div class="row click" data-go="${n[3]}"><span class="sic" style="background:${n[2]}">${n[0]}</span><div class="t"><b style="white-space:normal">${n[1]}</b></div></div>`).join('')}</div></div>
+         <div class="role-switch"><button class="role-btn" data-act="roles" id="roleBtn">${av(p)}<span class="who"><b>${p.name}</b><small>${ROLES[r].label} view</small></span>${ic('down','sm')}</button>
+           <div class="dropdown" id="roleDD"><div class="dd-head">Switch role (demo)</div>
+           ${Object.entries(PEOPLE).map(([k, q]) => `<button class="dd-item ${k === r ? 'cur' : ''}" data-go="${k}/dashboard" data-role="${k}">${av(q, 'sm')}<div><b>${ROLES[k].label}</b><small>${q.name}</small></div></button>`).join('')}
+           <div style="border-top:1px solid var(--line);margin:6px 0"></div><button class="dd-item" data-go="">${ic('logout')}<div><b>Back to start</b></div></button></div></div>
+       </div>
+     </header>
+     <main class="content" id="content"></main>
+     <footer class="foot"><span>EduMeld AI · Pitch prototype · All names, classes, marks and recordings are <b>fictional sample data</b>. AI responses are simulated in the browser.</span><span>Concept: Team EduMeld · ${SCHOOL.name}</span></footer>
+   </div></div>`;
+}
+function notifications() {
+  return {
+    student:[['📐','Worksheet 2.3 is due Friday','#EEEBFF','student/assignments'],['🔁','Your catch-up pack for Monday is ready','#FDE8EB','student/recovery'],['💻','New recording: Python Loops','#E0F5F8','student/session/s8'],['🏅','Sports Day on 12 Dec','#FFF4DF','student/announcements/n1']],
+    teacher:[['🎬','"Friction" recording: 61 views','#E2F6EF','teacher/session/s2'],['📝','6 students in 8-B have not submitted yet','#FFF4DF','teacher/classes'],['📢','PT-3 timetable published','#EEEBFF','teacher/announcements/n2']],
+    parent:[['🔁',"Diya's catch-up pack for Monday is ready",'#FDE8EB','parent/recovery'],['📅','PTM on 19 Dec: book a slot','#EEEBFF','parent/announcements/n4'],['📝','English letter is overdue','#FFF4DF','parent/assignments']],
+    admin:[['📥','3 leave requests awaiting approval','#FFF4DF','admin/leaves'],['🎬','14 new recordings this week','#E2F6EF','admin/sessions'],['💾','Storage at 46% of plan','#EEEBFF','admin/dashboard']],
+  }[R()];
+}
+
+/* ---------- student pages ---------- */
+const PAGES = {};
+let libFilter = {type:'All', sub:'all', q:''}, sessFilter = 'all', sessTab = 'tr';
+PAGES.student = {
+ dashboard() {
+  const todays = TIMETABLE.Wed, nowIdx = 3, slots = SLOTS.filter(s => SLOT_END[s]);
+  const due = ASSIGNMENTS.filter(a => (a.status === 'pending' || a.status === 'overdue') && !S.submitted[a.id]).sort((a, b) => a.dueIn - b.dueIn);
+  const tr = totalRec();
+  return `<div class="page">${ph('Good morning, Diya 👋', TODAY.label + ' · Grade 8-B · Udgam School')}
+   <div class="grid g-main">
+    <div class="grid" style="align-content:start">
+     <div class="card hero"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} AI catch-up</span>
+       <h2 style="margin-top:10px">${tr === 100 ? "You're all caught up on Monday's classes 🎉" : 'You missed 5 classes on Monday. Your catch-up pack is ready.'}</h2>
+       <p>Recordings, AI summaries, notes and the homework announced while you were away, bundled into one plan. About 1 hr 20 min in total.</p>
+       <div class="hero-row"><button class="btn btn-g" data-go="student/recovery">${ic('recover')} ${tr ? 'Continue catching up' : 'Start catching up'}</button><button class="btn btn-s" data-act="ask" data-q="What did I miss on Monday?">${ic('spark')} Ask "What did I miss?"</button></div>
+       <div class="hero-stats"><div><b>${tr}%</b><small>caught up</small></div><div><b>${missedSessions().length}</b><small>lessons missed</small></div><div><b>3</b><small>homework tasks added</small></div></div></div>
+     <div class="card"><div class="card-h"><h3>Today's classes</h3><button class="link" data-go="student/timetable">Full timetable ${ic('chev','sm')}</button></div>
+       <div class="list">${todays.map((sid, i) => { const slot = slots[i], s = SUB[sid];
+         return `<div class="row click" data-go="student/subject/${sid}">${subjIcon(sid)}<div class="t"><b>${s.name}</b><small>${slot}–${SLOT_END[slot]} · ${ROOMS[sid]} · ${s.teacher}</small></div>${i === nowIdx ? '<span class="badge b-ok">● Now</span>' : i === nowIdx + 1 ? '<span class="badge b-brand">Next</span>' : i < nowIdx ? '<span class="badge b-grey">Done</span>' : ''}</div>`; }).slice(1, 7).join('')}</div></div>
+     <div class="card"><div class="card-h"><h3>Recently recorded</h3><button class="link" data-go="student/sessions">All recordings ${ic('chev','sm')}</button></div>
+       <div class="grid g3">${SESSIONS.slice().reverse().slice(0, 3).map(sessCard).join('')}</div></div>
+    </div>
+    <div class="grid" style="align-content:start">
+     <div class="card"><div class="card-h"><h3>Due soon</h3><span class="sub">${due.length} pending</span></div>
+      <div class="list">${due.slice(0, 4).map(a => `<div class="row click" data-act="open-asg" data-id="${a.id}">${subjIcon(a.sub)}<div class="t"><b>${a.title}</b><small>${SUB[a.sub].name} · ${a.due}</small></div>${statusBadge(a)}</div>`).join('')}</div></div>
+     <div class="card"><div class="card-h"><h3>My progress</h3><span class="sub">Term 2</span></div>
+      ${SUBJECTS.slice(0, 5).map(s => `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><b>${s.emoji} ${s.name}</b><span class="muted">${s.score}%</span></div><div class="bar"><i style="width:${s.score}%;background:${s.color}"></i></div></div>`).join('')}</div>
+     <div class="card"><div class="card-h"><h3>Announcements</h3><button class="link" data-go="student/announcements">View all</button></div>
+      <div class="list">${ANNOUNCEMENTS.slice(0, 3).map(n => `<div class="row click" data-go="student/announcements/${n.id}"><span class="sic" style="background:#FFF4DF">📢</span><div class="t"><b>${n.title}</b><small>${n.by} · ${n.date}</small></div></div>`).join('')}</div></div>
+    </div></div></div>`;
+ },
+ timetable() {
+  let g = `<div class="tt"><div></div>${DAYS.map(d => `<div class="tt-h ${d === 'Wed' ? 'today' : ''}">${d}<br><small class="muted">${DAY_DATES[d]}${d === 'Wed' ? ' · Today' : ''}</small></div>`).join('')}`;
+  let pi = 0;
+  SLOTS.forEach(sl => {
+   if (!SLOT_END[sl]) { g += `<div class="tt-time">${sl === 'BREAK' ? '9:50' : '12:10'}</div><div class="tt-break">${sl === 'BREAK' ? '☕ Short break' : '🍱 Lunch break'}</div>`; return; }
+   g += `<div class="tt-time">${sl}</div>`;
+   DAYS.forEach(d => { const sid = TIMETABLE[d][pi], s = SUB[sid], ms = d === 'Mon' && SESSIONS.find(x => x.missed && x.sub === sid && TIMETABLE.Mon.indexOf(sid) === pi);
+     g += `<div class="tt-cell ${d === 'Wed' && pi === 3 ? 'now' : ''} ${ms ? 'missed' : ''}" style="background:${s.soft};color:${s.color}" data-go="${ms ? R() + '/session/' + ms.id : R() + '/subject/' + sid}" title="${s.name} · ${s.teacher}"><b>${s.emoji} ${s.short}</b><small>${ms ? 'Missed · watch recording' : ROOMS[sid]}</small></div>`; });
+   pi++;
+  });
+  return `<div class="page" id="ttPage">${ph('Timetable', 'Grade 8-B · Week of 30 Nov – 4 Dec 2026', `<span class="badge b-bad" style="padding:6px 12px">▨ Missed (absent Mon)</span><span class="badge b-brand" style="padding:6px 12px">● Now: Science, Lab 2</span>`)}
+    <div class="card scroll-x">${g}</div></div></div>`;
+ },
+ subjects() {
+  return `<div class="page">${ph('Subjects', 'Everything for each subject in one place: notes, recordings and assignments')}
+   <div class="grid g3">${SUBJECTS.map(s => { const nr = RESOURCES.filter(r => r.sub === s.id).length, ns = SESSIONS.filter(x => x.sub === s.id).length;
+    return `<div class="card subj" data-go="${R()}/subject/${s.id}"><span class="band" style="background:${s.color}"></span><div class="emo" style="background:${s.soft}">${s.emoji}</div><h3>${s.name}</h3><p class="muted small" style="margin:2px 0 14px">${s.teacher}</p>
+     <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span class="muted">Syllabus covered</span><b>${s.progress}%</b></div><div class="bar"><i style="width:${s.progress}%;background:${s.color}"></i></div>
+     <div class="chips" style="margin-top:14px"><span class="badge b-grey">${ic('file','sm')} ${nr} files</span><span class="badge b-grey">${ic('video','sm')} ${ns} recordings</span><span class="badge b-grey">Avg ${s.score}%</span></div></div>`; }).join('')}</div></div>`;
+ },
+ subject() {
+  const s = SUB[route.id] || SUBJECTS[0], res = RESOURCES.filter(r => r.sub === s.id), ses = SESSIONS.filter(x => x.sub === s.id), as = ASSIGNMENTS.filter(a => a.sub === s.id);
+  return `<div class="page">${ph(`${s.emoji} ${s.name}`, `${s.teacher} · Grade 8-B · ${s.progress}% of syllabus covered`, `<button class="btn btn-s" data-act="ask" data-q="Find my ${s.short} notes">${ic('spark')} Ask AI about ${s.short}</button>`, crumbs(['Subjects', R() + '/subjects'], [s.name]))}
+   <div class="grid g-main"><div class="grid" style="align-content:start">
+    <div class="card"><div class="card-h"><h3>Recorded lessons</h3><span class="sub">${ses.length}</span></div>${ses.length ? `<div class="grid g2">${ses.map(sessCard).join('')}</div>` : '<div class="empty">No recordings yet.</div>'}</div>
+    <div class="card"><div class="card-h"><h3>Notes & worksheets</h3><span class="sub">${res.length}</span></div><div class="list">${res.map(resRow).join('')}</div></div>
+   </div><div class="grid" style="align-content:start">
+    <div class="card"><div class="card-h"><h3>Assignments</h3></div><div class="list">${as.length ? as.map(a => `<div class="row click" data-act="open-asg" data-id="${a.id}"><div class="t"><b>${a.title}</b><small>${a.due}</small></div>${statusBadge(a)}</div>`).join('') : '<div class="empty">Nothing assigned.</div>'}</div></div>
+    <div class="card"><h3>Performance</h3><div style="display:flex;align-items:center;gap:16px;margin-top:14px">${ring(s.score, s.score + '%', s.color)}<div class="small"><b>Diya's average</b><br><span class="muted">Class average ${s.score - 6}%</span></div></div></div>
+   </div></div></div>`;
+ },
+ library() {
+  const f = libFilter;
+  const list = RESOURCES.filter(r => (f.type === 'All' || r.type === f.type) && (f.sub === 'all' || r.sub === f.sub) && (!f.q || (r.title + ' ' + r.tags.join(' ') + ' ' + r.topic + ' ' + SUB[r.sub].name).toLowerCase().includes(f.q.toLowerCase())));
+  return `<div class="page">${ph(R() === 'teacher' ? 'Resource Library' : 'Notes & Worksheets', 'Every file teachers have shared, organised by subject and topic', `<button class="btn btn-s" data-act="ask" data-q="Find worksheets on linear equations">${ic('spark')} Ask AI to find a file</button>`)}
+   <div class="card" style="margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <div class="seg">${['All','Notes','Worksheet','Slides'].map(t => `<button class="${f.type === t ? 'on' : ''}" data-act="lib-type" data-v="${t}">${t === 'Worksheet' ? 'Worksheets' : t}</button>`).join('')}</div>
+    <select class="input" style="width:auto" data-act="lib-sub"><option value="all">All subjects</option>${SUBJECTS.map(s => `<option value="${s.id}" ${f.sub === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
+    <input class="input" style="flex:1;min-width:180px" placeholder="Filter by title or topic…" value="${esc(f.q)}" data-act="lib-q" id="libQ">
+    <span class="muted small">${list.length} files</span></div>
+   <div class="grid g4">${list.map(resCard).join('') || '<div class="empty card">No files match.</div>'}</div></div>`;
+ },
+ sessions() {
+  return `<div class="page">${ph('Recorded Sessions', 'Physical classroom lessons, recorded with consent, transcribed and summarised', `<span class="badge b-ai" style="padding:6px 12px">${ic('spark','sm')} Transcripts + AI summaries</span>`)}
+   <div class="chips" style="margin-bottom:16px">${[['all','All'], ...SUBJECTS.map(s => [s.id, s.emoji + ' ' + s.short])].map(([k, l]) => `<button class="chip ${sessFilter === k ? 'on' : ''}" data-act="sess-f" data-v="${k}">${l}</button>`).join('')}</div>
+   <div class="grid g3">${SESSIONS.filter(s => sessFilter === 'all' || s.sub === sessFilter).slice().reverse().map(sessCard).join('') || '<div class="empty card">No recordings for this subject yet.</div>'}</div></div>`;
+ },
+ session() { return sessionPage(); },
+ assignments() {
+  const groups = [['To do', ASSIGNMENTS.filter(a => (a.status === 'pending' || a.status === 'overdue') && !S.submitted[a.id])], ['Submitted', ASSIGNMENTS.filter(a => a.status === 'submitted' || S.submitted[a.id])], ['Graded', ASSIGNMENTS.filter(a => a.status === 'graded')]];
+  if (route.id) setTimeout(() => openAssignment(route.id), 60);
+  return `<div class="page">${ph(R() === 'parent' ? "Diya's Assignments" : 'Assignments', 'Due dates, submissions and teacher feedback')}
+   <div class="grid g3">${groups.map(([g, l]) => `<div class="card"><div class="card-h"><h3>${g}</h3><span class="badge b-grey">${l.length}</span></div><div class="list">${l.map(a => `<div class="row click" data-act="open-asg" data-id="${a.id}" id="asg-${a.id}">${subjIcon(a.sub)}<div class="t"><b style="white-space:normal">${a.title}</b><small>${SUB[a.sub].name} · ${a.due} · ${a.marks} marks</small><div style="margin-top:4px">${statusBadge(a)}</div></div></div>`).join('') || '<div class="empty">Nothing here 🎉</div>'}</div></div>`).join('')}</div></div>`;
+ },
+ recovery() { return recoveryPage(); },
+ announcements() {
+  return `<div class="page">${ph('Announcements', 'School notices, events and class updates')}${annGrid('grid g2')}</div>`;
+ },
+};
+function annGrid(cls) { return `<div class="${cls}">${ANNOUNCEMENTS.map(n => `<div class="card ${route.id === n.id ? 'hl' : ''}" id="ann-${n.id}"><div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge b-brand">${n.tag}</span>${n.pin ? '<span class="badge b-warn">📌 Pinned</span>' : ''}<span class="muted small" style="margin-left:auto">${n.date}</span></div><h3>${esc(n.title)}</h3><p style="color:var(--ink-2);margin:8px 0 10px">${esc(n.body)}</p><span class="muted small">${n.by}</span></div>`).join('')}</div>`; }
+function resCard(r) { const s = SUB[r.sub];
+  return `<div class="card res" data-act="open-res" data-id="${r.id}" id="res-${r.id}"><div class="thumb" style="background:linear-gradient(135deg,${s.color},${s.color}bb)"><div class="lines"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:50%"></i></div><span class="ty">${typeBadge(r.type)}</span><span style="font-size:26px;position:relative">${s.emoji}</span></div>
+   <h4>${esc(r.title)}</h4><div class="meta"><span>${s.name}</span>·<span>${r.pages} pages</span>·<span>${r.date}</span></div></div>`; }
+function resRow(r) { return `<div class="row click" data-act="open-res" data-id="${r.id}">${subjIcon(r.sub)}<div class="t"><b>${esc(r.title)}</b><small>${esc(r.topic)} · ${r.pages} pages · ${r.date}</small></div>${typeBadge(r.type)}</div>`; }
+function sessCard(s) { const sb = SUB[s.sub];
+  return `<div class="card sess-card" data-go="${R()}/session/${s.id}"><div class="sess-thumb" style="background:linear-gradient(135deg,${sb.color},#1B1A4B)"><span class="tag">${s.missed && R() === 'student' ? '<span class="badge b-bad">You missed this</span>' : s.isNew ? '<span class="badge b-ok">New</span>' : ''}</span><span class="play">${ic('play')}</span><span class="dur">${s.dur}</span></div>
+   <div class="sess-body"><h4>${esc(s.topic)}</h4><div class="muted small">${sb.emoji} ${sb.name} · ${s.day} ${s.date.replace(' 2026', '')}</div><div class="chips" style="margin-top:8px"><span class="badge b-ai">${ic('spark','sm')} AI summary</span><span class="badge b-grey">${s.views} views</span></div></div></div>`; }
+
+/* ---------- session page ---------- */
+let player = {t:0, playing:false, timer:null, sid:null};
+const toSec = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
+const fmt = x => `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+function sessionPage() {
+  const s = SESSIONS.find(x => x.id === route.id) || SESSIONS[0], sb = SUB[s.sub], total = toSec(s.dur);
+  if (player.sid !== s.id) { clearInterval(player.timer); player = {t:0, playing:false, timer:null, sid:s.id}; }
+  const mats = RESOURCES.filter(r => r.session === s.id);
+  return `<div class="page">${ph(esc(s.topic), `${sb.emoji} ${sb.name} · ${s.ch} · ${s.teacher} · ${s.day}, ${s.date}`, `${s.missed && R() === 'student' ? '<span class="badge b-bad" style="padding:6px 12px">You were absent for this class</span>' : ''}<button class="btn btn-s" data-act="ask" data-q="Summarise ${esc(s.topic.split(':')[0])}">${ic('spark')} Ask the assistant</button>`, crumbs(['Recorded Sessions', R() + '/sessions'], [s.topic.split(':')[0]]))}
+  <div class="grid g-main"><div class="grid" style="align-content:start">
+   <div class="player"><div class="scene"><div class="board">${s.board.map(b => `<div>${esc(b)}</div>`).join('')}</div><div class="teacher"></div>
+     <div class="live"><span class="badge" style="background:rgba(0,0,0,.45);color:#fff">● Classroom recording · ${ROOMS[s.sub]}</span><span class="badge" style="background:rgba(0,0,0,.45);color:#fff">Sample footage placeholder</span></div>
+     <button class="bigplay" data-act="play" id="bigPlay" aria-label="Play">${ic('play', 'lg')}</button><div class="cap" id="cap">${esc(s.transcript[0][1])}</div></div>
+    <div class="controls"><button data-act="play" id="ctlPlay" aria-label="Play/pause">${ic('play')}</button><span id="tNow">${fmt(player.t)}</span>
+     <div class="track" data-act="seek" id="track"><i id="tFill" style="width:${player.t / total * 100}%"></i>${s.transcript.map(l => `<span class="ch" style="left:${toSec(l[0]) / total * 100}%"></span>`).join('')}</div><span>${s.dur}</span><span class="badge" style="background:#2F3160;color:#fff">1.25×</span><span class="badge" style="background:#2F3160;color:#fff">CC</span></div></div>
+   <div class="card"><div class="tabs">${[['tr','Transcript'],['kp','Key points']].map(([k, l]) => `<button class="${sessTab === k ? 'on' : ''}" data-act="stab" data-v="${k}">${l}</button>`).join('')}<span style="margin-left:auto;align-self:center" class="badge b-grey">Auto-transcribed · teacher reviewed</span></div>
+    ${sessTab === 'tr' ? `<div class="tr-scroll" id="trScroll">${s.transcript.map((l, i) => `<div class="tr-line" data-act="seekto" data-t="${toSec(l[0])}" data-i="${i}"><time>${l[0]}</time><span>${esc(l[1])}</span></div>`).join('')}</div>`
+      : s.keypoints.map((k, i) => `<div class="kp"><span class="n">${i + 1}</span><div>${esc(k)}</div></div>`).join('')}</div>
+  </div><div class="grid" style="align-content:start">
+   <div class="card"><div class="ai-label">${ic('spark','sm')} AI LESSON SUMMARY</div><p style="margin:0 0 12px;color:var(--ink-2)">${esc(s.summary)}</p>
+     ${s.keypoints.slice(0, 3).map((k, i) => `<div class="kp"><span class="n">${i + 1}</span><div class="small">${esc(k)}</div></div>`).join('')}
+     <p class="muted" style="font-size:11px;margin:10px 0 0">Generated from the transcript and reviewed by the teacher. Check against your class notes.</p></div>
+   <div class="card ai-box" id="askCard"><div class="ai-label">${ic('msg','sm')} ASK ABOUT THIS LESSON</div><div class="small muted">Answers come only from this lesson's transcript, with clickable timestamps.</div>
+     <div class="qa" id="qa"></div>
+     <div class="chips" style="margin:10px 0">${lessonQs(s).map(q => `<button class="chip" data-act="lesson-q" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+     <form data-act="lesson-ask" style="display:flex;gap:8px"><input class="input" id="lessonQ" placeholder="e.g. What is the homework?"><button class="btn btn-p" aria-label="Ask">${ic('send','sm')}</button></form></div>
+   <div class="card"><div class="card-h"><h3>Lesson materials</h3></div><div class="list">${mats.map(resRow).join('') || '<div class="empty">No attachments.</div>'}</div></div>
+  </div></div></div>`;
+}
+function lessonQs(s) { return {s1:['What is transposition?','How do I check my answer?','What is the homework?'], s2:['Which friction is the smallest?','What causes friction?','What is the homework?'], s3:['Who chaired the Drafting Committee?','What is federalism?','What is the homework?'], s4:['What is the theme?','How does the story end?']}[s.id] || ['What is the main idea?','What is the homework?']; }
+function updatePlayer() {
+  const s = SESSIONS.find(x => x.id === player.sid); if (!s || !$('#tFill')) return;
+  const total = toSec(s.dur); $('#tFill').style.width = (player.t / total * 100) + '%'; $('#tNow').textContent = fmt(player.t);
+  let cur = 0; s.transcript.forEach((l, i) => { if (toSec(l[0]) <= player.t) cur = i; });
+  $('#cap').textContent = s.transcript[cur][1];
+  $$('.tr-line').forEach((el, i) => el.classList.toggle('on', i === cur && player.t > 0));
+  const bp = $('#bigPlay'), cp = $('#ctlPlay');
+  if (bp) { bp.innerHTML = ic(player.playing ? 'pause' : 'play', 'lg'); bp.style.opacity = player.playing ? '0' : '1'; }
+  if (cp) cp.innerHTML = ic(player.playing ? 'pause' : 'play');
+}
+function togglePlay() {
+  player.playing = !player.playing; clearInterval(player.timer);
+  if (player.playing) player.timer = setInterval(() => { const s = SESSIONS.find(x => x.id === player.sid); if (!$('#tFill')) { clearInterval(player.timer); player.playing = false; return; } player.t = Math.min(player.t + 6, toSec(s.dur)); if (player.t >= toSec(s.dur)) { player.playing = false; clearInterval(player.timer); } updatePlayer(); }, 250);
+  updatePlayer();
+  const s = SESSIONS.find(x => x.id === player.sid);
+  if (player.playing && R() === 'student' && s.missed) { S.done[s.id + ':watch'] = true; save('done'); }
+}
+function lessonAsk(q) {
+  const s = SESSIONS.find(x => x.id === player.sid), qa = $('#qa'); if (!q.trim() || !qa) return;
+  qa.insertAdjacentHTML('beforeend', `<div class="q">${esc(q)}</div><div class="a" id="qaT"><div class="typing" style="padding:4px 2px"><i></i><i></i><i></i></div></div>`);
+  setTimeout(() => { const a = answerFromLesson(s, q), el = $('#qaT'); if (!el) return; el.removeAttribute('id');
+    el.innerHTML = a ? `${esc(a.text)} ${a.cites.map(c => `<span class="cite" data-act="seekto" data-t="${toSec(c)}">▶ ${c}</span>`).join('')}` : `I couldn't find that in this lesson's transcript. Try different words, or ask ${esc(s.teacher)} in the class chat.`; }, 1000);
+}
+
+/* ---------- recovery ---------- */
+function recoveryPage() {
+  const ms = missedSessions(), tr = totalRec(), isParent = R() === 'parent';
+  return `<div class="page">${ph(isParent ? "Diya's Catch-up Status" : 'Smart Absence Recovery', `${ABSENCE.date} · ${ABSENCE.reason} · <span class="badge b-ok">Leave approved</span>`)}
+   <div class="card hero" style="margin-bottom:18px;display:flex;gap:26px;align-items:center;flex-wrap:wrap">
+     <div style="position:relative;z-index:1">${ring(tr, tr + '%', '#7FE3F0', 92)}</div>
+     <div style="flex:1;min-width:240px;position:relative;z-index:1"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} Built automatically by EduMeld AI</span>
+       <h2 style="margin-top:8px">${isParent ? `Diya has fully caught up on ${ms.filter(s => recProgress(s) === 100).length} of ${ms.length} missed lessons` : tr === 100 ? 'All caught up. Great work! 🎉' : `${ms.length} lessons missed, one catch-up plan`}</h2>
+       <p>For every class missed on Monday, EduMeld gathered the classroom recording, an AI summary, the teacher's notes and any homework announced in class.</p></div>
+     <div class="hero-stats" style="margin:0"><div><b>~1h 20m</b><small>total time</small></div><div><b>3</b><small>homework added</small></div></div></div>
+   <div class="card" style="margin-bottom:18px"><div class="ai-label">${ic('spark','sm')} WHAT YOU MISSED, IN 30 SECONDS</div>
+     <ul style="margin:6px 0 0;padding-left:18px;color:var(--ink-2)">${ms.map(s => `<li style="margin-bottom:3px"><b>${SUB[s.sub].emoji} ${SUB[s.sub].short}:</b> ${esc(s.keypoints[1])}</li>`).join('')}</ul>
+     <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);font-size:13px">📌 <b>Homework announced while ${isParent ? 'Diya was' : 'you were'} away:</b> Maths Worksheet 2.3 (due Fri) · Science friction worksheet (due Thu) · SST mind map (due Fri)</div></div>
+   <div class="grid g2">${ms.map(s => { const sb = SUB[s.sub], p = recProgress(s);
+    return `<div class="card miss-card" style="--c:${sb.color}" id="rec-${s.id}"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${subjIcon(s.sub)}<div style="flex:1;min-width:0"><h3>${esc(s.topic)}</h3><div class="muted small">${sb.name} · ${s.teacher} · Period ${TIMETABLE.Mon.indexOf(s.sub) + 1}</div></div>${ring(p, p + '%', sb.color, 52)}</div>
+     ${REC_STEPS(s).map(([k, l, sub]) => `<div class="rec-step ${S.done[s.id + ':' + k] ? 'done' : ''}"><button class="chk" ${isParent ? 'disabled' : `data-act="rec-toggle" data-k="${s.id}:${k}"`} aria-label="Mark done">${S.done[s.id + ':' + k] ? ic('check', 'sm') : ''}</button><div class="t" style="flex:1;min-width:0"><b style="font-size:13px">${l}</b><div class="muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sub)}</div></div>${isParent ? '' : `<button class="btn btn-s sm" data-act="rec-open" data-k="${k}" data-sid="${s.id}">Open</button>`}</div>`).join('')}
+    </div>`; }).join('')}</div>
+   ${isParent ? '' : `<div style="display:flex;justify-content:center;margin-top:20px"><button class="btn btn-p" data-act="notify-teachers">${ic('send','sm')} Let my teachers know my progress</button></div>`}</div>`;
+}
+
+/* ---------- teacher ---------- */
+function kpi(l, v, d, i, bg, c) { return `<div class="card kpi"><div class="lbl"><span class="kic" style="background:${bg};color:${c}">${ic(i)}</span>${l}</div><div class="val">${v}</div><div class="delta ${String(d).includes('▲') ? 'up' : 'muted'}">${d || '&nbsp;'}</div></div>`; }
+let upKind = 'Class recording', upFile = null;
+const pipeSteps = () => upKind === 'Class recording' ? [['Upload', 'Secure upload to school storage'], ['Process', 'Compress, extract audio, prepare for streaming'], ['Transcribe', 'Timestamped transcript (English / Hindi)'], ['Summarise', 'AI summary, key points & Q&A index'], ['Publish', 'Visible to the class + added to catch-up packs']] : [['Upload', 'Secure upload'], ['Index', 'Text extracted for AI search'], ['Publish', 'Shared with the class, students notified']];
+PAGES.teacher = {
+ dashboard() {
+  const ups = [...S.uploads.slice(-2).reverse().map(u => ({t:u.title, m:u.cls + ' · just now'})), {t:'Chemical Effects of Electric Current', m:'8-B · 1 Dec · 63 views', go:'teacher/session/s6'}, {t:'Friction: Types and Factors', m:'8-B · 30 Nov · 61 views', go:'teacher/session/s2'}].slice(0, 4);
+  return `<div class="page">${ph('Welcome back, Mrs. Iyer', TODAY.label + ' · 4 classes today', `<button class="btn btn-p" data-go="teacher/upload">${ic('upload','sm')} Upload a lesson</button>`)}
+   <div class="grid g4" style="margin-bottom:18px">${kpi('Students taught', '125', '4 sections', 'users', '#EEEBFF', '#5B4BDB')}${kpi('Avg attendance', '92.5%', '▲ 1.2% vs last month', 'check', '#E3F7EF', '#16A37A')}${kpi('Lesson views (7 days)', '412', '▲ 38% since recordings began', 'video', '#E0F5F8', '#0E9CB3')}${kpi('Pending submissions', '21', 'across 4 classes', 'clip', '#FFF4DF', '#E89B1C')}</div>
+   <div class="grid g-main"><div class="grid" style="align-content:start">
+    <div class="card"><div class="card-h"><h3>My classes</h3><button class="link" data-go="teacher/classes">Class overview ${ic('chev','sm')}</button></div>
+     <div class="tbl-wrap"><table class="table"><tr><th>Class</th><th>Students</th><th>Attendance</th><th>Avg score</th><th>Pending</th><th>Next lesson</th></tr>${TEACHER_CLASSES.map(c => `<tr class="click" data-go="teacher/classes"><td><b>${c.cls}</b> · ${c.sub}</td><td>${c.students}</td><td>${c.att}%</td><td>${c.avg}%</td><td><span class="badge ${c.pending > 5 ? 'b-warn' : 'b-grey'}">${c.pending}</span></td><td class="muted">${c.next}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><div class="card-h"><h3>Recording engagement</h3><span class="sub">Views per lesson, Grade 8</span></div>${barChart([['Friction', 61], ['Chem. Effects', 63], ['Light', 38], ['Pressure', 44], ['Force', 29]], {colors:['#16A37A', '#22B8CF', '#7C5CFF', '#E89B1C', '#D9487A']})}</div>
+   </div><div class="grid" style="align-content:start">
+    <div class="card hero"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} Absence insight</span><h2 style="margin-top:10px;font-size:19px">5 students missed Monday's Friction lesson</h2><p>3 have already watched the recording. EduMeld sent the other 2 a catch-up pack automatically.</p><div class="hero-row"><button class="btn btn-s" data-go="teacher/session/s2">Open the recording</button></div></div>
+    <div class="card"><div class="card-h"><h3>Recent uploads</h3><button class="link" data-go="teacher/upload">Upload</button></div><div class="list">${ups.map(u => `<div class="row ${u.go ? 'click' : ''}" ${u.go ? `data-go="${u.go}"` : ''}><span class="sic" style="background:#E2F6EF">🎬</span><div class="t"><b>${esc(u.t)}</b><small>${esc(u.m)}</small></div><span class="badge b-ok">Ready</span></div>`).join('')}</div></div>
+    <div class="card"><div class="card-h"><h3>What students asked the AI</h3></div><div class="list">${[['Why is rolling friction the smallest?', 14], ['Is friction a contact force?', 9], ['What is drag?', 7]].map(q => `<div class="row"><span class="sic" style="background:#EEEBFF">💬</span><div class="t"><b>${q[0]}</b><small>asked ${q[1]} times · Friction</small></div></div>`).join('')}</div><p class="muted small" style="margin:8px 0 0">Frequent questions show what may need re-teaching.</p></div>
+   </div></div></div>`;
+ },
+ upload() {
+  return `<div class="page">${ph('Upload Session / Material', 'Record your physical class, upload it, and EduMeld does the rest', '', crumbs(['Dashboard', 'teacher/dashboard'], ['Upload']))}
+   <div class="grid g-main"><div class="card">
+    <div class="seg" style="margin-bottom:16px">${['Class recording', 'Notes / Worksheet'].map(t => `<button class="${upKind === t ? 'on' : ''}" data-act="up-kind" data-v="${t}">${t}</button>`).join('')}</div>
+    <div class="drop" data-act="pick-file" id="drop"><div class="big">${ic('upload', 'lg')}</div><b>Drop a file here or click to choose</b><div class="muted small">${upKind === 'Class recording' ? 'MP4 or MOV up to 4 GB · from the classroom camera or a phone' : 'PDF, DOCX, PPTX or images'}</div></div>
+    <div id="filePill"></div>
+    <div class="grid g2" style="margin-top:16px;gap:12px">
+     <div class="field"><label class="f">Class</label><select class="input" id="upCls">${TEACHER_CLASSES.map(c => `<option>${c.cls}</option>`).join('')}</select></div>
+     <div class="field"><label class="f">Subject</label><select class="input"><option>Science</option></select></div>
+     <div class="field" style="grid-column:1/-1"><label class="f">Topic / title</label><input class="input" id="upTitle" value="${upKind === 'Class recording' ? 'Force and Pressure: Atmospheric Pressure' : 'Force and Pressure: Practice Worksheet'}"></div>
+     <div class="field"><label class="f">Date</label><input class="input" value="2 Dec 2026"></div>
+     <div class="field"><label class="f">Chapter</label><input class="input" value="Ch 11 · Force and Pressure"></div></div>
+    ${upKind === 'Class recording' ? `<div class="list" style="margin-bottom:14px">${[['Generate transcript', 'Speech-to-text with timestamps'], ['Generate AI summary & key points', 'You review it before students see it'], ["Add to absentees' catch-up packs", '2 students absent today'], ['Blur student faces', 'Privacy default for classroom footage']].map(o => `<div class="row"><div class="t"><b>${o[0]}</b><small>${o[1]}</small></div><button class="switch on" data-act="sw" aria-label="toggle"></button></div>`).join('')}</div>` : ''}
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-p" data-act="do-upload" id="doUpload">${ic('upload','sm')} Upload & process</button><span class="muted small">${ic('shield','sm')} Recording consent on file for 8-B (2026–27)</span></div>
+   </div>
+   <div class="card" style="align-self:start"><h3>Processing pipeline</h3><p class="muted small">What EduMeld does after you upload</p><div class="pipe" id="pipe">${pipeSteps().map((p, i) => `<div class="pipe-step" data-i="${i}"><span class="pd">${i + 1}</span><div><b>${p[0]}</b><div class="muted small">${p[1]}</div></div></div>`).join('')}</div><div id="pipeDone"></div></div></div></div>`;
+ },
+ classes() {
+  return `<div class="page">${ph('Class Overview: 8-B Science', '30 students · Class teacher: Mrs. Kavita Iyer', TEACHER_CLASSES.map(c => `<button class="chip ${c.cls === '8-B' ? 'on' : ''}" data-act="toast" data-msg="This demo shows 8-B">${c.cls}</button>`).join(''))}
+   <div class="grid g4" style="margin-bottom:18px">${kpi('Class average', '78%', '▲ 3% since Term 1', 'trend', '#E3F7EF', '#16A37A')}${kpi('Attendance', '94%', '3 absent today', 'check', '#EEEBFF', '#5B4BDB')}${kpi('Watched "Friction"', '27/30', '3 yet to watch', 'video', '#E0F5F8', '#0E9CB3')}${kpi('Need attention', STUDENTS.filter(s => s.avg < 65).length, 'average below 65%', 'users', '#FDE8EB', '#E0475B')}</div>
+   <div class="card"><div class="card-h"><h3>Students</h3><input class="input" style="max-width:240px" placeholder="Search students…" data-act="stu-q" id="stuQ"></div>
+    <div class="tbl-wrap"><table class="table" id="stuTable"><tr><th>#</th><th>Student</th><th>Attendance</th><th>Avg score</th><th>Submissions</th><th>Today</th></tr>${STUDENTS.map(s => `<tr data-name="${s.name.toLowerCase()}" id="stu-${s.id}"><td class="muted">${s.roll}</td><td><div style="display:flex;gap:10px;align-items:center"><span class="av sm" style="background:${colorFor(s.name)}">${initials(s.name)}</span><b style="white-space:nowrap">${s.name}</b>${s.avg < 65 ? '<span class="badge b-bad">Needs support</span>' : ''}</div></td><td>${s.att}%</td><td style="min-width:140px"><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${s.avg}%;background:${s.avg < 65 ? 'var(--bad)' : s.avg > 85 ? 'var(--ok)' : 'var(--brand)'}"></i></div><span class="small">${s.avg}%</span></div></td><td>${s.sub}%</td><td>${s.absentToday ? '<span class="badge b-bad">Absent</span>' : '<span class="badge b-ok">Present</span>'}</td></tr>`).join('')}</table></div></div></div>`;
+ },
+ attendance() {
+  const a = S.att, val = s => a[s.id] || (s.absentToday ? 'A' : 'P'), cnt = k => STUDENTS.filter(s => val(s) === k).length;
+  return `<div class="page">${ph('Attendance: 8-B', `${TODAY.label} · Period 4 (Science)`, `<button class="btn btn-s" data-act="all-present">Mark all present</button><button class="btn btn-p" data-act="save-att">${ic('check','sm')} Save attendance</button>`)}
+   <div class="grid g4" style="margin-bottom:18px">${kpi('Present', cnt('P'), '', 'check', '#E3F7EF', '#16A37A')}${kpi('Absent', cnt('A'), 'catch-up packs sent automatically', 'x', '#FDE8EB', '#E0475B')}${kpi('Late', cnt('L'), '', 'clock', '#FFF4DF', '#E89B1C')}${kpi('Recording', 'On', 'Lab 2 camera', 'video', '#EEEBFF', '#5B4BDB')}</div>
+   <div class="card"><div class="att-grid">${STUDENTS.map(s => { const v = val(s);
+    return `<div class="att"><span class="av sm" style="background:${colorFor(s.name)}">${initials(s.name)}</span><div class="t"><b>${s.name}</b><small>Roll ${s.roll} · ${s.att}% this term</small></div><div class="pal">${['P', 'A', 'L'].map(k => `<button class="${k} ${v === k ? 'on' : ''}" data-act="att" data-id="${s.id}" data-v="${k}" aria-label="${k}">${k}</button>`).join('')}</div></div>`; }).join('')}</div></div></div>`;
+ },
+ sessions() { return PAGES.student.sessions(); }, session() { return sessionPage(); },
+ library() { return PAGES.student.library(); }, announcements() { return PAGES.student.announcements(); },
+ subject() { return PAGES.student.subject(); }, timetable() { return PAGES.student.timetable(); },
+};
+
+/* ---------- parent ---------- */
+PAGES.parent = {
+ dashboard() {
+  const tr = totalRec();
+  return `<div class="page">${ph("Diya's Progress", 'Grade 8-B · Class teacher: Mrs. Kavita Iyer · Term 2', `<button class="btn btn-s" data-go="parent/leave">${ic('leave','sm')} Apply for leave</button><button class="btn btn-p" data-act="toast" data-msg="PTM slot booked: 19 Dec, 10:20 AM (demo)">Book PTM slot</button>`)}
+   <div class="grid g4" style="margin-bottom:18px">${kpi('Overall average', '84%', '▲ 4% vs Term 1', 'trend', '#E3F7EF', '#16A37A')}${kpi('Attendance', '95.6%', '1 absence this month', 'check', '#EEEBFF', '#5B4BDB')}${kpi('Assignments on time', '17/19', '1 overdue', 'clip', '#FFF4DF', '#E89B1C')}${kpi('Catch-up progress', tr + '%', "for Monday's absence", 'recover', '#FDE8EB', '#E0475B')}</div>
+   <div class="grid g-main"><div class="grid" style="align-content:start">
+    <div class="card"><div class="card-h"><h3>Subject-wise performance</h3><div class="legend"><span><i style="background:#7C5CFF"></i>Diya</span><span><i style="background:#D5D7E5"></i>Class average</span></div></div>
+     ${SUBJECTS.map(s => `<div style="display:grid;grid-template-columns:minmax(100px,150px) 1fr 40px;gap:12px;align-items:center;margin-bottom:12px"><b class="small">${s.emoji} ${s.name}</b><div><div class="bar" style="height:10px"><i style="width:${s.score}%;background:${s.color}"></i></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${s.score - 6}%;background:#C8CBDB"></i></div></div><b class="small">${s.score}%</b></div>`).join('')}</div>
+    <div class="card"><div class="card-h"><h3>Term trend</h3><div class="legend"><span><i style="background:#7C5CFF"></i>Diya</span><span><i style="background:#C8CBDB"></i>Class average</span></div></div>${lineChart(['PT-1', 'Half-yearly', 'PT-2', 'Term 2 (now)'], [{data:[76, 79, 82, 84], color:'#7C5CFF'}, {data:[72, 73, 75, 77], color:'#C8CBDB'}])}</div>
+   </div><div class="grid" style="align-content:start">
+    <div class="card hero"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('recover','sm')} Smart Absence Recovery</span><h2 style="margin-top:10px;font-size:19px">Diya missed 5 lessons on Monday (fever)</h2><p>Every lesson was recorded. She is ${tr}% through her catch-up pack.</p><div class="hero-row"><button class="btn btn-s" data-go="parent/recovery">See catch-up status</button></div></div>
+    <div class="card"><div class="card-h"><h3>Teacher remarks</h3></div><div class="list">${[['Mr. Rohan Shah', 'Maths', 'Diya spots patterns quickly. Encourage her to show full working.'], ['Mrs. Kavita Iyer', 'Science', 'Very curious in lab sessions. Catching up well after Monday.'], ['Ms. Ananya Rao', 'English', 'Lovely creative writing. The letter assignment is pending.']].map(r => `<div class="row" style="align-items:flex-start"><span class="av sm" style="background:${colorFor(r[0])}">${initials(r[0])}</span><div class="t"><b>${r[0]} · ${r[1]}</b><small style="display:block;white-space:normal">"${r[2]}"</small></div></div>`).join('')}</div></div>
+    <div class="card"><div class="card-h"><h3>Upcoming deadlines</h3><button class="link" data-go="parent/assignments">All</button></div><div class="list">${ASSIGNMENTS.filter(a => (a.status === 'pending' || a.status === 'overdue') && !S.submitted[a.id]).slice(0, 4).map(a => `<div class="row click" data-act="open-asg" data-id="${a.id}">${subjIcon(a.sub)}<div class="t"><b>${a.title}</b><small>${a.due}</small></div>${statusBadge(a)}</div>`).join('')}</div></div>
+   </div></div></div>`;
+ },
+ recovery() { return recoveryPage(); }, assignments() { return PAGES.student.assignments(); }, announcements() { return PAGES.student.announcements(); },
+ leave() {
+  return `<div class="page">${ph('Leave Requests', 'Apply for leave for Diya. The class teacher and office are notified instantly.')}
+   <div class="grid g2"><div class="card"><h3 style="margin-bottom:14px">New request</h3>
+    <div class="field"><label class="f">Student</label><input class="input" value="Diya Patel (8-B)" disabled></div>
+    <div class="grid g2" style="gap:12px"><div class="field"><label class="f">From</label><input class="input" id="lvFrom" value="10 Dec 2026"></div><div class="field"><label class="f">To</label><input class="input" id="lvTo" value="11 Dec 2026"></div></div>
+    <div class="field"><label class="f">Reason</label><select class="input" id="lvType"><option>Family function</option><option>Medical</option><option>Travel</option></select></div>
+    <div class="field"><label class="f">Note to teacher</label><textarea class="input" rows="3">Diya will attend a family wedding in Vadodara.</textarea></div>
+    <div class="ai-box small" style="margin-bottom:14px">${ic('spark','sm')} <b>Smart Absence Recovery</b> will automatically prepare a catch-up pack for any classes Diya misses on these dates.</div>
+    <button class="btn btn-p" data-act="apply-leave">${ic('send','sm')} Submit request</button></div>
+   <div class="card" style="align-self:start"><h3 style="margin-bottom:10px">History</h3><div class="list">${[...S.parentLeaves.slice().reverse(), {dates:'30 Nov 2026', type:'Medical (fever)', st:'Approved'}, {dates:'14 Aug 2026', type:'Family function', st:'Approved'}].map(l => `<div class="row"><span class="sic" style="background:#EEEBFF">🗓️</span><div class="t"><b>${esc(l.dates)}</b><small>${esc(l.type)}</small></div><span class="badge ${l.st === 'Approved' ? 'b-ok' : 'b-warn'}">${l.st}</span></div>`).join('')}</div></div></div></div>`;
+ },
+ session() { return sessionPage(); },
+};
+
+/* ---------- admin ---------- */
+PAGES.admin = {
+ dashboard() {
+  const A = ADMIN;
+  return `<div class="page">${ph('School Analytics', `${SCHOOL.name} · Grades 6–10 · ${TODAY.label}`, `<button class="btn btn-s" data-act="toast" data-msg="Report exported (demo)">${ic('download','sm')} Export report</button>`)}
+   <div class="grid g4" style="margin-bottom:18px">${kpi('Students', A.students.toLocaleString('en-IN'), '42 sections · 86 teachers', 'users', '#EEEBFF', '#5B4BDB')}${kpi('Attendance today', A.attToday + '%', '▲ 0.8% vs last week', 'check', '#E3F7EF', '#16A37A')}${kpi('Lessons recorded', A.recordings, '▲ 14 this week', 'video', '#E0F5F8', '#0E9CB3')}${kpi('AI assistant queries', A.aiQueries.toLocaleString('en-IN'), '▲ 22% month on month', 'spark', '#FFF4DF', '#E89B1C')}</div>
+   <div class="grid g2" style="margin-bottom:18px">
+    <div class="card"><div class="card-h"><h3>Attendance by grade</h3><span class="sub">This month, %</span></div>${barChart(A.attByGrade.map(d => [d[0], d[1]]), {min:85, max:100, color:'#7C5CFF'})}</div>
+    <div class="card"><div class="card-h"><h3>Platform activity this week</h3><div class="legend"><span><i style="background:#7C5CFF"></i>Recording views</span><span><i style="background:#22B8CF"></i>AI queries</span></div></div>${lineChart(A.weekly.labels, [{data:A.weekly.views, color:'#7C5CFF'}, {data:A.weekly.ai, color:'#22B8CF'}])}</div></div>
+   <div class="grid g3">
+    <div class="card"><div class="card-h"><h3>Uploads by subject</h3><span class="sub">Term 2</span></div>${barChart(A.uploads.map(d => [d[0].slice(0, 5), d[1]]), {colors:SUBJECTS.map(s => s.color), h:210})}</div>
+    <div class="card"><div class="card-h"><h3>What the AI is used for</h3></div><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">${donut(A.usage, {label:'18.4k', sub:'queries / month', size:150})}<div class="legend" style="flex-direction:column;gap:8px">${A.usage.map(u => `<span><i style="background:${u[2]}"></i>${u[0]} · <b>${u[1]}%</b></span>`).join('')}</div></div></div>
+    <div class="card"><div class="card-h"><h3>Health & compliance</h3></div>${[['Storage used', '2.3 TB of 5 TB', 46, '#7C5CFF'], ['Recording consent forms', '1,201 of 1,248', 96, '#16A37A'], ['Transcripts reviewed by teachers', '388 of 412', 94, '#22B8CF'], ['Teachers active this week', '81 of 86', 94, '#E89B1C']].map(h => `<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:5px"><b>${h[0]}</b><span class="muted" style="white-space:nowrap">${h[1]}</span></div><div class="bar"><i style="width:${h[2]}%;background:${h[3]}"></i></div></div>`).join('')}</div></div>
+   <div class="card" style="margin-top:18px"><div class="card-h"><h3>Pending approvals</h3><button class="link" data-go="admin/leaves">Open approvals ${ic('chev','sm')}</button></div>${leaveTable(3)}</div></div>`;
+ },
+ leaves() { return `<div class="page">${ph('Leave Approvals', 'Student and staff leave requests')}<div class="card">${leaveTable()}</div></div>`; },
+ announcements() {
+  return `<div class="page">${ph('Announcements', 'Broadcast to students, parents and staff')}
+   <div class="grid g-main">${annGrid('grid')}
+   <div class="card" style="align-self:start"><h3 style="margin-bottom:12px">New announcement</h3><div class="field"><label class="f">Title</label><input class="input" id="anT" value="Science Exhibition: Call for Projects"></div><div class="field"><label class="f">Audience</label><select class="input"><option>All of Grades 6–10</option><option>Parents only</option><option>Staff only</option></select></div><div class="field"><label class="f">Message</label><textarea class="input" rows="4" id="anB">Grades 6–10 can submit project ideas for the Science Exhibition by 18 December.</textarea></div><button class="btn btn-p" data-act="post-ann">${ic('send','sm')} Publish</button></div></div></div>`;
+ },
+ sessions() { return PAGES.student.sessions(); }, session() { return sessionPage(); }, subject() { return PAGES.student.subject(); },
+};
+function leaveTable(n) {
+  return `<div class="tbl-wrap"><table class="table"><tr><th>Name</th><th>Class / Dept.</th><th>Type</th><th>Dates</th><th>Status</th><th></th></tr>${LEAVES.slice(0, n || 99).map(l => { const st = S.leaves[l.id] || l.status;
+   return `<tr><td><div style="display:flex;gap:10px;align-items:center"><span class="av sm" style="background:${colorFor(l.who)}">${initials(l.who)}</span><b style="white-space:nowrap">${l.who}</b></div></td><td>${l.cls}</td><td>${l.type}</td><td style="white-space:nowrap">${l.dates}</td><td><span class="badge ${st === 'approved' ? 'b-ok' : st === 'rejected' ? 'b-bad' : 'b-warn'}">${st[0].toUpperCase() + st.slice(1)}</span></td><td style="white-space:nowrap">${st === 'pending' ? `<button class="btn btn-ok sm" data-act="leave" data-id="${l.id}" data-v="approved">Approve</button> <button class="btn btn-s sm" data-act="leave" data-id="${l.id}" data-v="rejected">Decline</button>` : ''}</td></tr>`; }).join('')}</table></div>`;
+}
+
+/* ---------- modals ---------- */
+function openModal(html) { const o = $('#modalOv'); o.innerHTML = `<div class="modal" role="dialog">${html}</div>`; o.classList.add('open'); }
+function closeModal() { $('#modalOv').classList.remove('open'); }
+function openResource(id) {
+  const r = RESOURCES.find(x => x.id === id); if (!r) return; const s = SUB[r.sub], ses = SESSIONS.find(x => x.id === r.session);
+  const body = ses ? ses.keypoints.map(k => `<li>${esc(k)}</li>`).join('') : r.tags.map(t => `<li><b>${esc(t[0].toUpperCase() + t.slice(1))}:</b> definition, a worked example and two practice questions.</li>`).join('');
+  const mathQ = ['Solve: 3x + 7 = 22', 'Solve: 5x − 4 = 2x + 11', 'The sum of two consecutive numbers is 63. Find them.', 'Solve and verify: 7 − 2x = 1', 'Twice a number plus 9 is 35. Find the number.'];
+  const verbs = ['Define', 'Explain with an example', 'Draw and label a diagram for', 'Give two reasons related to', 'Apply to a daily-life situation:'];
+  const qs = r.type === 'Worksheet' ? `<h4>Questions</h4><ol>${[0, 1, 2, 3, 4].map(i => `<li>${r.sub === 'math' && r.topic.includes('Linear') ? mathQ[i] : `${verbs[i]} ${esc(r.topic.toLowerCase())}.`}</li>`).join('')}</ol>` : '';
+  openModal(`<div class="modal-h">${subjIcon(r.sub)}<div style="min-width:0"><b>${esc(r.title)}</b><div class="muted small">${s.name} · ${r.by} · ${r.pages} pages · ${r.date} 2026</div></div><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+   <div class="modal-b" style="background:var(--bg)"><div class="doc"><div class="hdr"><span>${SCHOOL.name} · Grade 8 · ${s.name}</span><span>${r.type}</span></div><h2>${esc(r.title)}</h2><div class="muted small" style="font-family:var(--font)">Topic: ${esc(r.topic)} · Prepared by ${r.by}</div>
+   <h4>${r.type === 'Worksheet' ? 'Remember' : 'Key points'}</h4><ul>${body}</ul>${qs}<p class="muted" style="font-size:12px;font-family:var(--font);margin-top:18px">Page 1 of ${r.pages} · preview of a sample document</p></div></div>
+   <div class="modal-f">${ses ? `<button class="btn btn-s" data-go="${R()}/session/${ses.id}">${ic('video','sm')} Watch the lesson</button>` : ''}<button class="btn btn-s" data-act="toast" data-msg="Downloaded (demo)">${ic('download','sm')} Download</button><button class="btn btn-p" data-act="close">Done</button></div>`);
+  if (R() === 'student' && ses && ses.missed) { S.done[ses.id + ':' + (r.type === 'Notes' ? 'notes' : 'practice')] = true; save('done'); }
+}
+function openAssignment(id) {
+  const a = ASSIGNMENTS.find(x => x.id === id); if (!a) return; const s = SUB[a.sub], sub = S.submitted[a.id] || a.status === 'submitted', canSubmit = R() === 'student' && !sub && a.status !== 'graded';
+  openModal(`<div class="modal-h">${subjIcon(a.sub)}<div style="min-width:0"><b>${esc(a.title)}</b><div class="muted small">${s.name} · ${s.teacher} · Due ${a.due} · ${a.marks} marks</div></div><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="modal-b"><div style="margin-bottom:12px">${statusBadge(a)}</div><p style="color:var(--ink-2)">${a.status === 'graded' ? `<b>Score: ${a.got}/${a.marks}</b><br>Teacher feedback: "${esc(a.feedback)}"` : `Complete the questions and upload a photo or PDF of your work.${a.res ? ' The worksheet is attached below.' : ''}`}</p>
+  ${a.res ? `<div class="list">${resRow(RESOURCES.find(r => r.id === a.res))}</div>` : ''}
+  ${canSubmit ? `<div class="drop" style="margin-top:14px;padding:20px" data-act="toast" data-msg="Photo attached: my_answers.jpg (demo)"><b>${ic('upload','sm')} Attach your work</b><div class="muted small">Photo, PDF or DOCX</div></div>` : ''}</div>
+  <div class="modal-f">${canSubmit ? `<button class="btn btn-p" data-act="submit-asg" data-id="${a.id}">${ic('send','sm')} Submit assignment</button>` : `<button class="btn btn-p" data-act="close">Close</button>`}</div>`);
+}
+
+/* ---------- render ---------- */
+function render() {
+  parseHash(); closeModal();
+  if (!route.role) { renderSplash(); window.onRender && window.onRender(); return; }
+  document.body.className = 'role-' + route.role;
+  const pages = PAGES[route.role]; if (!pages[route.page]) route.page = 'dashboard';
+  $('#root').innerHTML = shell();
+  $('#content').innerHTML = pages[route.page]();
+  window.scrollTo(0, 0);
+  if (route.page === 'session') updatePlayer();
+  if (route.id && route.page === 'announcements') setTimeout(() => { const el = $('#ann-' + route.id); el && el.scrollIntoView({block:'center', behavior:'smooth'}); }, 80);
+  window.onRender && window.onRender();
+}
+function rerender() { const y = window.scrollY; $('#content').innerHTML = PAGES[route.role][route.page](); window.scrollTo(0, y); if (route.page === 'session') updatePlayer(); }
+
+/* ---------- events ---------- */
+function closeMenus() { $$('.dropdown').forEach(d => d.classList.remove('open')); const sb = $('#sidebar'); if (sb) { sb.classList.remove('open'); $('#scrim').classList.remove('open'); } }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'), g = e.target.closest('[data-go]');
+  // the innermost interactive element wins
+  if (a && (!g || g.contains(a))) { if (handleAct(a.dataset.act, a.dataset, a, e) !== false) return; }
+  if (g) { e.preventDefault(); closeMenus(); go(g.dataset.go); return; }
+  if (!e.target.closest('.role-switch')) $$('.dropdown').forEach(d => d.classList.remove('open'));
+  if (e.target.id === 'modalOv') closeModal();
+  if (e.target.id === 'scrim') closeMenus();
+});
+function handleAct(act, d, el, e) {
+  switch (act) {
+    case 'roles': $('#notifDD').classList.remove('open'); $('#roleDD').classList.toggle('open'); return;
+    case 'notif': $('#roleDD').classList.remove('open'); $('#notifDD').classList.toggle('open'); return;
+    case 'menu': $('#sidebar').classList.add('open'); $('#scrim').classList.add('open'); return;
+    case 'close': closeModal(); return;
+    case 'toast': toast(d.msg); return;
+    case 'open-res': openResource(d.id); return;
+    case 'open-asg': openAssignment(d.id); return;
+    case 'submit-asg': S.submitted[d.id] = true; save('submitted'); closeModal(); toast('Submitted! Your teacher has been notified.'); render(); return;
+    case 'lib-type': libFilter.type = d.v; rerender(); return;
+    case 'sess-f': sessFilter = d.v; rerender(); return;
+    case 'play': togglePlay(); return;
+    case 'seek': { const s = SESSIONS.find(x => x.id === player.sid), r = el.getBoundingClientRect(); player.t = Math.max(0, Math.round((e.clientX - r.left) / r.width * toSec(s.dur))); updatePlayer(); return; }
+    case 'seekto': player.t = +d.t; if (!player.playing) togglePlay(); else updatePlayer(); { const pl = $('.player'); pl && pl.scrollIntoView({behavior:'smooth', block:'center'}); } return;
+    case 'stab': sessTab = d.v; rerender(); return;
+    case 'lesson-q': lessonAsk(d.q); return;
+    case 'rec-toggle': S.done[d.k] = !S.done[d.k]; save('done'); render(); if (totalRec() === 100) toast('All caught up! 🎉'); return;
+    case 'rec-open': { const s = SESSIONS.find(x => x.id === d.sid); S.done[s.id + ':' + d.k] = true; save('done');
+      if (d.k === 'watch' || d.k === 'summary') { sessTab = d.k === 'summary' ? 'kp' : 'tr'; go(R() + '/session/' + s.id); }
+      else { const r = RESOURCES.find(x => x.session === s.id && x.type === (d.k === 'notes' ? 'Notes' : 'Worksheet')); rerender(); if (r) openResource(r.id); } return; }
+    case 'notify-teachers': toast(totalRec() === 100 ? 'Teachers notified: Diya is fully caught up ✔' : `Sent. Teachers can see you're ${totalRec()}% caught up.`, 'send'); return;
+    case 'up-kind': upKind = d.v; upFile = null; rerender(); return;
+    case 'pick-file': upFile = upKind === 'Class recording' ? {n:'8B_Science_ForcePressure_02Dec.mp4', s:'1.42 GB', e:'🎬'} : {n:'Force_Pressure_Worksheet.pdf', s:'640 KB', e:'📄'};
+      $('#filePill').innerHTML = `<div class="file-pill"><span class="sic" style="background:#EEEBFF">${upFile.e}</span><div class="t" style="flex:1;min-width:0"><b style="word-break:break-all">${upFile.n}</b><div class="muted small">${upFile.s} · ready to upload</div></div><span class="badge b-ok">${ic('check','sm')} Selected</span></div>`; return;
+    case 'sw': el.classList.toggle('on'); return;
+    case 'do-upload': runPipeline(); return;
+    case 'att': S.att[d.id] = d.v; rerender(); return;
+    case 'all-present': STUDENTS.forEach(s => S.att[s.id] = 'P'); rerender(); toast('All 30 students marked present'); return;
+    case 'save-att': save('att'); { const ab = STUDENTS.filter(s => (S.att[s.id] || (s.absentToday ? 'A' : 'P')) === 'A').length; toast(`Attendance saved. ${ab} absentee${ab === 1 ? '' : 's'} will get today's catch-up pack.`); } return;
+    case 'leave': S.leaves[d.id] = d.v; save('leaves'); toast(d.v === 'approved' ? 'Leave approved. Applicant notified.' : 'Leave declined. Applicant notified.'); render(); return;
+    case 'apply-leave': S.parentLeaves.push({dates:$('#lvFrom').value + ' – ' + $('#lvTo').value, type:$('#lvType').value, st:'Pending'}); save('parentLeaves'); toast('Leave request sent to Mrs. Iyer'); rerender(); return;
+    case 'post-ann': ANNOUNCEMENTS.unshift({id:'n' + Date.now(), title:$('#anT').value, body:$('#anB').value, by:'Admin Office', date:'Just now', tag:'Notice'}); toast('Published to 1,248 students and their parents'); rerender(); return;
+    case 'open-chat': closeMenus(); window.openChat && window.openChat(); return;
+    case 'palette': window.openPalette && window.openPalette(); return;
+    case 'ask': window.openChat && window.openChat(d.q); return;
+    case 'stu-q': case 'lib-q': return;
+  }
+  return false;
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.act === 'lib-q') { libFilter.q = t.value; clearTimeout(window._libT); window._libT = setTimeout(() => { rerender(); const q = $('#libQ'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); }
+  if (t.dataset.act === 'stu-q') $$('#stuTable tr[data-name]').forEach(r => r.style.display = r.dataset.name.includes(t.value.toLowerCase()) ? '' : 'none');
+});
+document.addEventListener('change', e => { if (e.target.dataset.act === 'lib-sub') { libFilter.sub = e.target.value; rerender(); } });
+document.addEventListener('submit', e => { if (e.target.dataset.act === 'lesson-ask') { e.preventDefault(); const i = $('#lessonQ'); lessonAsk(i.value); i.value = ''; } });
+window.addEventListener('scroll', () => { const t = $('#topbar'); t && t.classList.toggle('scrolled', window.scrollY > 4); });
+window.addEventListener('hashchange', render);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMenus(); } });
+
+function runPipeline() {
+  if (!upFile) handleAct('pick-file', {}, null);
+  const btn = $('#doUpload'); if (btn) btn.disabled = true;
+  const steps = $$('#pipe .pipe-step'); let i = 0; $('#pipeDone').innerHTML = '';
+  steps.forEach((s, k) => { s.className = 'pipe-step'; s.querySelector('.pd').textContent = k + 1; });
+  const tick = () => {
+    if (!$('#pipe')) return;
+    if (i > 0) { steps[i - 1].className = 'pipe-step ok'; steps[i - 1].querySelector('.pd').innerHTML = ic('check', 'sm'); }
+    if (i === steps.length) {
+      const title = $('#upTitle').value, cls = $('#upCls').value; S.uploads.push({title, cls}); save('uploads'); if (btn) btn.disabled = false;
+      $('#pipeDone').innerHTML = `<div class="ai-box" style="margin-top:12px"><div class="ai-label">${ic('spark','sm')} READY FOR YOUR REVIEW</div><b>${esc(title)}</b><p class="small" style="margin:6px 0 10px;color:var(--ink-2)">${upKind === 'Class recording' ? 'Transcript: 41 segments · Summary: 5 key points · 2 absentees will get this in their catch-up pack.' : 'Indexed for AI search · 30 students notified.'}</p><button class="btn btn-p sm" data-act="toast" data-msg="Published to ${cls}">Approve & publish</button></div>`;
+      toast('Processing complete'); return;
+    }
+    steps[i].className = 'pipe-step run'; steps[i].querySelector('.pd').textContent = ''; i++; setTimeout(tick, 850);
+  };
+  tick();
+}
+window.addEventListener('DOMContentLoaded', render);
+
+/* ================= EduMeld AI Assistant (simulated) =================
+   Runs fully in the browser: intent rules + keyword scoring over the sample
+   dataset. No network calls, no real AI model. */
+const AI = { open:false, busy:false, histories:{}, cards:{}, seq:0 };
+const DAYMAP = {monday:'Mon', mon:'Mon', tuesday:'Tue', tue:'Tue', yesterday:'Tue', wednesday:'Wed', wed:'Wed', today:'Wed', thursday:'Thu', thu:'Thu', tomorrow:'Thu', friday:'Fri', fri:'Fri'};
+const DAYNAME = {Mon:'Monday', Tue:'Tuesday', Wed:'Wednesday', Thu:'Thursday', Fri:'Friday'};
+const TYPEWORDS = {Notes:/\bnotes?\b/, Worksheet:/\b(worksheets?|practice|exercises?|questions? paper)\b/, Slides:/\b(slides?|ppt|presentation)\b/, session:/\b(recordings?|recorded|videos?|lectures?|sessions?|lessons?|class(es)? recording)\b/, assignment:/\b(assignments?|homework|tasks?)\b/, announcement:/\b(announcements?|notices?|circulars?|events?)\b/};
+const NAVVERB = /\b(take me|go to|goto|open|show me|show my|navigate|bring up|jump to|where (is|are|can i find)|launch|let me see)\b/;
+const sicHTML = (bg, inner) => `<span class="sic" style="background:${bg}">${inner}</span>`;
+const firstName = () => ({student:'Diya', teacher:'Mrs. Iyer', parent:'Mr. Patel', admin:'Ms. Kothari'})[R()] || '';
+
+/* ---------- searchable index for the current role ---------- */
+function buildIndex() {
+  const r = R(), items = [];
+  ROLES[r].nav.forEach(([id, label, icon, syn]) => items.push({kind:'Page', title:label, sub:`${ROLES[r].label} portal`, icon:sicHTML('#EEEBFF', `<span style="color:var(--brand)">${ic(icon)}</span>`), go:`${r}/${id}`, text:[label, ...syn].join(' '), syn, pageId:id}));
+  if (r !== 'admin') RESOURCES.forEach(x => items.push({kind:x.type, title:x.title, sub:`${SUB[x.sub].name} · ${x.type} · ${x.date}`, icon:sicHTML(SUB[x.sub].soft, SUB[x.sub].emoji), act:() => openResource(x.id), text:[x.title, x.topic, x.tags.join(' '), SUB[x.sub].syn.join(' '), x.type, x.by].join(' '), sub_id:x.sub, ref:x}));
+  SESSIONS.forEach(x => items.push({kind:'session', title:x.topic, sub:`🎬 ${SUB[x.sub].name} recording · ${x.day} ${x.date.replace(' 2026', '')} · ${x.dur}`, icon:sicHTML(SUB[x.sub].soft, '🎬'), go:`${r}/session/${x.id}`, text:[x.topic, x.ch, x.summary, x.keypoints.join(' '), SUB[x.sub].syn.join(' '), x.teacher, 'recording video lecture session lesson'].join(' '), sub_id:x.sub, ref:x}));
+  if (r === 'student' || r === 'parent') ASSIGNMENTS.forEach(x => items.push({kind:'assignment', title:x.title, sub:`📝 ${SUB[x.sub].name} · due ${x.due}`, icon:sicHTML('#FFF4DF', '📝'), act:() => openAssignment(x.id), text:[x.title, SUB[x.sub].syn.join(' '), 'assignment homework'].join(' '), sub_id:x.sub, ref:x}));
+  if (r === 'student' || r === 'teacher') SUBJECTS.forEach(s => items.push({kind:'subject', title:s.name, sub:`Subject · ${s.teacher}`, icon:sicHTML(s.soft, s.emoji), go:`${r}/subject/${s.id}`, text:[s.name, s.syn.join(' '), s.teacher].join(' '), sub_id:s.id}));
+  ANNOUNCEMENTS.forEach(n => items.push({kind:'announcement', title:n.title, sub:`📢 ${n.by} · ${n.date}`, icon:sicHTML('#FFF4DF', '📢'), go:`${r}/announcements/${n.id}`, text:[n.title, n.body, n.tag].join(' '), ref:n}));
+  if (r === 'teacher') STUDENTS.forEach(s => items.push({kind:'student', title:s.name, sub:`8-B · Roll ${s.roll} · avg ${s.avg}% · attendance ${s.att}%`, icon:`<span class="av" style="background:${colorFor(s.name)}">${initials(s.name)}</span>`, act:() => { go('teacher/classes'); setTimeout(() => { const el = $('#stu-' + s.id); if (el) { el.scrollIntoView({block:'center', behavior:'smooth'}); el.style.background = '#EEEBFF'; } }, 200); }, text:s.name}));
+  if (r === 'admin') LEAVES.forEach(l => items.push({kind:'leave', title:`${l.who}: ${l.type} leave`, sub:`${l.cls} · ${l.dates}`, icon:sicHTML('#FFF4DF', '🗓️'), go:'admin/leaves', text:[l.who, l.type, 'leave request'].join(' ')}));
+  return items;
+}
+const GENERIC = new Set(['find','search','look','need','want','open','show','take','go','navigate','bring','where','see','let','please','pull','get','note','worksheet','slide','recording','recorded','video','lecture','session','lesson','assignment','homework','task','announcement','notice','page','file','material','resource','chapter','about','on','topic','my']);
+function detectSubject(q) { const t = q.toLowerCase(); const s = SUBJECTS.find(s => s.syn.some(w => new RegExp('\\b' + w + '\\b').test(t))); return s && s.id; }
+function search(q, {limit = 6, kinds} = {}) {
+  const ql = q.toLowerCase(), qt = toks(ql).filter(t => !GENERIC.has(t));
+  let typeFilter = Object.keys(TYPEWORDS).filter(k => TYPEWORDS[k].test(ql));
+  const sid = detectSubject(ql);
+  const items = buildIndex();
+  const scored = items.map(it => {
+    if (kinds && !kinds.includes(it.kind)) return null;
+    const tt = toks(it.title), tx = toks(it.text);
+    let sc = 0;
+    qt.forEach(t => { if (tt.some(w => near(w, t))) sc += 3; else if (tx.some(w => near(w, t))) sc += 1.2; });
+    const tokSc = sc;
+    if (sid && it.sub_id === sid) sc += 1.5;
+    if (typeFilter.length) { if (typeFilter.includes(it.kind)) sc += qt.length ? (tokSc > 0 || (sid && it.sub_id === sid) ? 1.5 : 0) : 2; else if (it.kind !== 'Page') sc -= 2; }
+    if (it.kind === 'Page' && it.syn.some(s => ql.includes(s))) sc += 2.5;
+    if (it.kind === 'Page' && sid) sc -= 2;
+    return sc > 0.9 ? {...it, sc} : null;
+  }).filter(Boolean).sort((a, b) => b.sc - a.sc);
+  const top = scored.length ? scored[0].sc : 0;
+  return scored.filter(x => x.sc >= top * 0.5).slice(0, limit);
+}
+window.emSearch = search;
+
+/* ---------- intent engine ---------- */
+function slotIndexNow() { return 3; }
+function scheduleFor(day) { const slots = SLOTS.filter(s => SLOT_END[s]); return TIMETABLE[day].map((sid, i) => ({sid, from:slots[i], to:SLOT_END[slots[i]]})); }
+function card(it) { const id = 'c' + (++AI.seq); AI.cards[id] = it; return id; }
+function pageCard(pageId, title, sub) { const nav = ROLES[R()].nav.find(n => n[0] === pageId); return {title: title || nav[1], sub: sub || 'Open page', icon:sicHTML('#EEEBFF', `<span style="color:var(--brand)">${ic(nav ? nav[2] : 'home')}</span>`), go:`${R()}/${pageId}`}; }
+function sessCardItem(s) { return {title:s.topic, sub:`🎬 ${SUB[s.sub].name} · ${s.day} ${s.date.replace(' 2026', '')} · ${s.dur}`, icon:sicHTML(SUB[s.sub].soft, SUB[s.sub].emoji), go:`${R()}/session/${s.id}`}; }
+function asgItem(a) { return {title:a.title, sub:`${SUB[a.sub].name} · due ${a.due}`, icon:sicHTML(SUB[a.sub].soft, SUB[a.sub].emoji), act:() => openAssignment(a.id)}; }
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+function answer(raw) {
+  const q = raw.trim(), ql = q.toLowerCase(), r = R();
+  const navVerb = NAVVERB.test(ql);
+  const dayKey = Object.keys(DAYMAP).find(d => new RegExp('\\b' + d + '\\b').test(ql)), day = dayKey ? DAYMAP[dayKey] : null;
+  const pending = ASSIGNMENTS.filter(a => (a.status === 'pending' || a.status === 'overdue') && !S.submitted[a.id]).sort((a, b) => a.dueIn - b.dueIn);
+  const who = r === 'parent' ? 'Diya' : 'you';
+
+  if (/^(hi|hello|hey|namaste|good (morning|afternoon|evening)|yo)\b/.test(ql) && ql.split(' ').length < 5)
+    return {text:`${pick(['Hi', 'Hello', 'Namaste'])} ${firstName()}! 👋 What can I find for you? I can open any page, dig up notes, worksheets or recordings, or catch ${who === 'you' ? 'you' : 'Diya'} up on a missed class.`};
+  if (/^(yes|yeah|yep|sure|ok|okay|please|go ahead|let'?s go)\b/.test(ql) && ql.split(' ').length < 5) {
+    if (r === 'student' || r === 'parent') return answer('what did I miss on Monday');
+    return {text:'Great! Tell me what you need, or pick one of the suggestions below 👇'};
+  }
+  if (/\b(thank|thanks|thx|great|awesome|perfect)\b/.test(ql) && ql.split(' ').length < 6) return {text:pick(["You're welcome! Anything else?", 'Happy to help 😊', 'Anytime. Good luck with your studies!'])};
+  if (/(what can you do|help me|how do(es)? (this|you) work|who are you|^help$)/.test(ql))
+    return {text:`I'm the EduMeld assistant. Here's what I can do:<ul><li><b>Find anything</b>: notes, worksheets, recordings, assignments, notices</li><li><b>Navigate</b>: "take me to my timetable"</li><li><b>Catch up</b>: "what did I miss on Monday?"</li><li><b>Explain lessons</b>: "summarise the friction lesson", "what is transposition?"</li></ul>Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere for quick search.`};
+
+  /* teacher-specific */
+  if (r === 'teacher') {
+    if (/\b(absent|absentees|missing|not present|who (was|is) away)\b/.test(ql)) { const ab = STUDENTS.filter(s => (S.att[s.id] || (s.absentToday ? 'A' : 'P')) === 'A');
+      return {text:`<b>${ab.length} students</b> are marked absent in 8-B today: ${ab.map(s => s.name).join(', ')}. Each will get today's Science recording in their catch-up pack automatically.`, cards:[pageCard('attendance', 'Open attendance register', '8-B · Period 4')]}; }
+    if (/\b(support|struggl|weak|attention|low|at risk|failing)\b/.test(ql)) { const lo = STUDENTS.filter(s => s.avg < 65);
+      return {text:`${lo.length} students in 8-B are averaging below 65%: ${lo.map(s => `<b>${s.name}</b> (${s.avg}%)`).join(', ')}. Their most-asked AI question this week was about rolling vs sliding friction, so a short recap may help.`, cards:[pageCard('classes', 'Open class overview', 'Sorted by roll number')]}; }
+    if (/\b(upload|record|add a (lesson|session|recording)|publish)\b/.test(ql)) return {text:'Sure, opening the upload page. Drop in your classroom recording and I\'ll handle the transcript, summary and catch-up packs.', nav:'teacher/upload'};
+  }
+  /* admin-specific */
+  if (r === 'admin') {
+    if (/\b(leave|approval|pending request)/.test(ql)) { const p = LEAVES.filter(l => (S.leaves[l.id] || l.status) === 'pending');
+      return {text:`There ${p.length === 1 ? 'is' : 'are'} <b>${p.length} pending leave request${p.length === 1 ? '' : 's'}</b>: ${p.map(l => `${l.who} (${l.type}, ${l.dates})`).join('; ')}.`, cards:[pageCard('leaves', 'Review leave approvals')]}; }
+    if (/\b(storage|space|disk|tb)\b/.test(ql)) return {text:'Recordings use <b>2.3 TB of 5 TB</b> (46%). At the current pace of about 14 lessons a week, you have room for roughly 9 more months.', cards:[pageCard('dashboard', 'Open health & compliance')]};
+    if (/\b(attendance|present|absent)\b/.test(ql)) return {text:`School attendance today is <b>${ADMIN.attToday}%</b>. By grade: ${ADMIN.attByGrade.map(g => `${g[0]} ${g[1]}%`).join(', ')}. Grade 9 is the lowest this month.`, cards:[pageCard('dashboard', 'Open School Analytics', 'Attendance by grade chart')]};
+    if (/\b(ai|assistant|queries|usage)\b/.test(ql) && !navVerb) return {text:`The assistant handled <b>18,420 queries</b> this month (up 22%). The top uses were catch-up packs (34%), finding notes (27%), lesson Q&A (22%) and navigation (17%).`, cards:[pageCard('dashboard')]};
+    if (/\b(consent|privacy|dpdp)\b/.test(ql)) return {text:'Recording consent is on file for <b>1,201 of 1,248</b> students (96%). Footage of the other 47 students is automatically blurred.', cards:[pageCard('dashboard')]};
+  }
+  /* parent-specific */
+  if (r === 'parent' && /\b(how is|how's|doing|progress|performance|marks|grades|report|score)\b/.test(ql))
+    return {text:`Diya is doing well 🌟 Her overall average is <b>84%</b> (up 4% since Term 1), with Computer Science (92%) and English (88%) her strongest. Social Science (77%) and Hindi (79%) could use some attention. Attendance: 95.6%. One English letter is overdue.`, cards:[pageCard('dashboard', 'Open progress report'), asgItem(ASSIGNMENTS.find(a => a.id === 'a5'))]};
+
+  /* missed / catch-up */
+  if (/\b(miss|missed|absent|catch ?up|catch-up|was away|was sick|recover)/.test(ql) && r !== 'admin') {
+    const d = day || 'Mon';
+    if (d !== 'Mon') { const ses = SESSIONS.filter(s => s.day === d);
+      return {text:`Good news: ${who === 'you' ? 'you were' : 'Diya was'} present on ${DAYNAME[d]}, so nothing was missed. ${ses.length ? `Here's what was recorded that day if you want to revise:` : ''}`, cards:ses.map(sessCardItem)}; }
+    const ms = missedSessions(), tr = totalRec();
+    return {text:`${who === 'you' ? 'You' : 'Diya'} missed <b>${ms.length} classes on Monday, 30 Nov</b> (medical leave). Here's the 30-second version:<ul>${ms.map(s => `<li><b>${SUB[s.sub].short}:</b> ${esc(s.keypoints[1])}</li>`).join('')}</ul>📌 Homework set that day: Maths Worksheet 2.3 (Fri), Science friction worksheet (Thu), SST mind map (Fri). Catch-up progress: <b>${tr}%</b>.`,
+      cards:[pageCard('recovery', r === 'parent' ? "Open Diya's catch-up status" : 'Open my catch-up pack', `${ms.length} lessons · about 1 hr 20 min`), ...ms.slice(0, 3).map(sessCardItem)]};
+  }
+
+  /* timetable / schedule */
+  if (/\b(timetable|time table|schedule|next class|next period|classes (today|tomorrow)|what('s| is) (now|next)|current class|period)\b/.test(ql) && r !== 'admin') {
+    if (navVerb && !day && r !== 'parent') return {text:'Opening the timetable 📅', nav:`${r}/timetable`};
+    const d = day || 'Wed', sc = scheduleFor(d);
+    if (d === 'Wed') { const now = sc[slotIndexNow()], next = sc[slotIndexNow() + 1];
+      return {text:`Right now (${TODAY.time}) it's <b>${SUB[now.sid].emoji} ${SUB[now.sid].name}</b> in ${ROOMS[now.sid]} until ${now.to}. Next up: <b>${SUB[next.sid].name}</b> at ${next.from} with ${SUB[next.sid].teacher}.<br>Today: ${sc.map(x => SUB[x.sid].short).join(' → ')}.`, cards:R() === 'student' || R() === 'teacher' ? [pageCard('timetable', 'Open full timetable', 'Week of 30 Nov')] : []}; }
+    return {text:`${DAYNAME[d]}'s classes for 8-B:<ul>${sc.map(x => `<li>${x.from}: ${SUB[x.sid].emoji} ${SUB[x.sid].name}</li>`).join('')}</ul>`, cards:R() === 'student' ? [pageCard('timetable', 'Open full timetable')] : []};
+  }
+
+  /* due / homework */
+  if (/\b(due|deadline|pending|homework|to ?do|submit)\b/.test(ql) && (r === 'student' || r === 'parent') && !/\b(note|notes|recording)\b/.test(ql)) {
+    if (navVerb && /\bassignments?\b/.test(ql)) return {text:'Opening assignments 📝', nav:`${r}/assignments`};
+    const sid = detectSubject(ql), list = pending.filter(a => !sid || a.sub === sid);
+    if (!list.length) return {text:`Nothing pending${sid ? ' in ' + SUB[sid].name : ''}. ${who === 'you' ? "You're" : 'Diya is'} all caught up 🎉`};
+    return {text:`${who === 'you' ? 'You have' : 'Diya has'} <b>${list.length} task${list.length > 1 ? 's' : ''}</b> pending${sid ? ' in ' + SUB[sid].name : ''}. ${list[0].status === 'overdue' ? `⚠️ <b>${list[0].title}</b> is overdue, so start there.` : `The most urgent is <b>${list[0].title}</b> (${list[0].due}).`}`, cards:[...list.slice(0, 4).map(asgItem), pageCard('assignments', 'See all assignments')]};
+  }
+
+  /* summarise a lesson */
+  if (/\b(summar|summary|recap|tl;?dr|gist|overview of|explain the)/.test(ql)) {
+    const hit = search(ql.replace(/summari[sz]e|summary|recap|gist|explain the/g, ''), {kinds:['session'], limit:1})[0];
+    if (hit) { const s = hit.ref;
+      return {text:`<b>${SUB[s.sub].emoji} ${esc(s.topic)}</b> (${s.teacher}, ${s.day} ${s.date.replace(' 2026', '')})<br>${esc(s.summary)}<ul>${s.keypoints.slice(0, 3).map(k => `<li>${esc(k)}</li>`).join('')}</ul>`, cards:[sessCardItem(s)]}; }
+  }
+
+  /* direct page navigation */
+  const pageHit = ROLES[r].nav.find(([id, label, icon, syn]) => syn.some(s => new RegExp('\\b' + s.replace(/[-\s]/g, '[-\\s]?') + '\\b').test(ql)));
+  const strongPage = pageHit && (navVerb || ql.split(/\s+/).length <= 3);
+  if (strongPage && !(TYPEWORDS.Notes.test(ql) || TYPEWORDS.Worksheet.test(ql)) || (pageHit && navVerb && !search(ql, {limit:1}).some(h => h.kind !== 'Page' && h.sc > 4)))
+    return {text:`${pick(['On it!', 'Sure!', 'Here you go.'])} Opening <b>${pageHit[1]}</b>.`, nav:`${r}/${pageHit[0]}`};
+
+  /* question about lesson content */
+  if (/^(what|why|how|who|when|which|define|explain|is|does|can)\b/.test(ql) || ql.endsWith('?')) {
+    let best = null;
+    SESSIONS.forEach(s => { const a = answerFromLesson(s, q); if (!a) return; const qt = toks(q).filter(t => !GENERIC.has(t)); const sc = qt.filter(t => toks(s.transcript.map(l => l[1]).join(' ') + ' ' + s.keypoints.join(' ')).some(w => near(w, t))).length / Math.max(1, qt.length); if (!best || sc > best.sc) best = {s, a, sc}; });
+    const ann = search(ql, {kinds:['announcement'], limit:1})[0];
+    if (ann && (ann.sc >= 3 || !best) && (!best || best.sc < 0.6)) return {text:`📢 <b>${esc(ann.ref.title)}</b><br>${esc(ann.ref.body)}`, cards:[{...ann}]};
+    if (best && best.sc >= 0.5) { const s = best.s;
+      return {text:`From <b>${SUB[s.sub].name}: ${esc(s.topic.split(':')[0])}</b> (${s.teacher}):<br>${esc(best.a.text)} <span class="muted small">Source: ${best.a.cites.map(c => `${c}`).join(', ')}</span>`, cards:[{...sessCardItem(s), sub:`Jump to the lesson · ${best.a.cites[0] || ''}`}]}; }
+  }
+
+  /* general search */
+  const hits = search(ql, {limit:6});
+  if (hits.length) {
+    const top = hits[0];
+    if (navVerb && top.sc >= 4 && top.kind !== 'Page' && (!hits[1] || top.sc - hits[1].sc >= 1)) return {text:`Opening <b>${esc(top.title)}</b>.`, item:top};
+    if (top.kind === 'announcement' && (top.sc >= 3 || hits.every(h => h.kind === 'announcement'))) return {text:`📢 <b>${esc(top.ref.title)}</b><br>${esc(top.ref.body)}`, cards:hits.slice(0, 3)};
+    const kindsFound = [...new Set(hits.map(h => h.kind))];
+    const label = {Notes:'notes', Worksheet:'worksheets', Slides:'slides', session:'recordings', assignment:'assignments', announcement:'announcements', subject:'subjects', Page:'pages', student:'students', leave:'requests'};
+    return {text:`${pick(['Found these for you', 'Here\'s what I found', 'These look like a match'])}: ${kindsFound.map(k => label[k] || k).slice(0, 3).join(', ')}. Tap one to open it.`, cards:hits};
+  }
+  return {text:`Hmm, I couldn't find anything for "<b>${esc(q)}</b>" in the sample data. Try a subject or topic (e.g. "friction notes", "linear equations worksheet") or ask "what can you do?"`};
+}
+window.emAnswer = answer;
+
+/* ---------- chat UI ---------- */
+const SUGG = {
+  student:['What did I miss on Monday?', 'Find my friction notes', "What's due this week?", 'Take me to my timetable', 'Summarise the Constitution lesson', 'What is transposition?'],
+  teacher:['Who is absent today?', 'Which students need support?', 'Open my Friction recording', 'Take me to attendance', 'Upload a new lesson'],
+  parent:['How is Diya doing?', 'What did Diya miss on Monday?', 'Any pending homework?', 'When is the PTM?', 'Apply for leave'],
+  admin:['Show attendance today', 'Pending leave requests', 'How much storage is used?', 'How are people using the AI?', 'Open recordings library'],
+};
+function mountAssistant() {
+  $('#assistantRoot').innerHTML = `
+   <button class="fab" id="fab" aria-label="Open EduMeld AI assistant"><span class="orb">${ic('spark')}</span><span class="lbl">Ask EduMeld AI</span></button>
+   <section class="chat" id="chat" aria-label="EduMeld AI assistant">
+     <div class="chat-h"><span class="orb">${ic('spark')}</span><div><b>EduMeld AI</b><small>Your school assistant</small></div><button class="x" id="chatX" aria-label="Close">${ic('x')}</button></div>
+     <div class="msgs" id="msgs"></div>
+     <div class="sugg" id="sugg"></div>
+     <form class="composer" id="composer"><input id="chatIn" placeholder="Ask anything, or say where to go…" autocomplete="off"><button aria-label="Send">${ic('send')}</button></form>
+     <div class="chat-note">Prototype · simulated AI over fictional sample data</div>
+   </section>
+   <div class="overlay" id="palOv"><div class="palette" role="dialog" aria-label="Search"><div class="pal-in">${ic('search')}<input id="palIn" placeholder="Search notes, recordings, pages… or ask a question" autocomplete="off"><kbd>Esc</kbd></div><div class="pal-res" id="palRes"></div><div class="pal-foot"><span>↑↓ navigate</span><span>↵ open</span><span>${ic('spark','sm')} Ask AI for anything else</span></div></div></div>`;
+  $('#fab').onclick = () => openChat();
+  $('#chatX').onclick = closeChat;
+  $('#composer').onsubmit = e => { e.preventDefault(); const v = $('#chatIn').value; $('#chatIn').value = ''; send(v); };
+  $('#palIn').addEventListener('input', paletteRender);
+  $('#palIn').addEventListener('keydown', paletteKeys);
+  $('#palOv').addEventListener('click', e => { if (e.target.id === 'palOv') closePalette(); const it = e.target.closest('.pal-it'); if (it) paletteGo(+it.dataset.i); });
+  $('#msgs').addEventListener('click', e => { const c = e.target.closest('[data-card]'); if (c) runCard(AI.cards[c.dataset.card]); });
+  $('#sugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.textContent); });
+}
+function history() { const r = R(); if (!AI.histories[r]) AI.histories[r] = []; return AI.histories[r]; }
+function drawMessages() {
+  const box = $('#msgs'); if (!box) return;
+  box.innerHTML = history().map(m => m.u ? `<div class="msg u">${esc(m.u)}</div>` : `<div class="msg b">${m.b}${m.cards && m.cards.length ? `<div class="rcards">${m.cards.map(id => { const c = AI.cards[id]; return `<button class="rcard" data-card="${id}">${c.icon}<span class="t"><b>${esc(c.title)}</b><small>${esc(c.sub || '')}</small></span><span class="go">${ic('chev','sm')}</span></button>`; }).join('')}</div>` : ''}</div>`).join('') + (AI.busy ? '<div class="msg b typing"><i></i><i></i><i></i></div>' : '');
+  box.scrollTop = box.scrollHeight;
+}
+function greet() {
+  const h = history(); if (h.length) return;
+  const intro = {student:`Hi Diya! 👋 I'm <b>EduMeld AI</b>. I can find your notes, worksheets and recordings, take you anywhere in the app, or catch you up on classes you missed.<br><br>You have a catch-up pack waiting from Monday. Want me to walk you through it?`,
+    teacher:`Good morning, Mrs. Iyer! 👋 Ask me about your classes, attendance or recordings, or tell me where to go.`,
+    parent:`Namaste, Mr. Patel! 👋 I can tell you how Diya is doing, what she missed, what's due and what's happening at school.`,
+    admin:`Hello, Ms. Kothari! 👋 Ask me for school stats, pending approvals or anything else on the platform.`}[R()];
+  h.push({b:intro});
+}
+function openChat(q) {
+  if (!R()) return;
+  greet(); AI.open = true; $('#chat').classList.add('open'); $('#fab').classList.add('hide'); drawMessages(); drawSugg();
+  closePalette();
+  if (q) send(q); else setTimeout(() => $('#chatIn').focus(), 200);
+}
+function closeChat() { AI.open = false; $('#chat').classList.remove('open'); $('#fab').classList.remove('hide'); }
+function drawSugg() { const s = $('#sugg'); if (s && R()) s.innerHTML = SUGG[R()].map(x => `<button type="button">${esc(x)}</button>`).join(''); }
+function send(text) {
+  if (!text || !text.trim() || AI.busy) return;
+  const h = history(); h.push({u:text.trim()}); AI.busy = true; drawMessages();
+  const res = answer(text);
+  const delay = Math.min(1500, 650 + (res.text || '').length * 1.2);
+  setTimeout(() => {
+    AI.busy = false;
+    const cards = (res.cards || []).map(c => card(c));
+    if (res.item) cards.push(card(res.item));
+    h.push({b:res.text, cards}); drawMessages();
+    if (res.nav || res.item) setTimeout(() => { if (window.innerWidth < 640) closeChat(); if (res.nav) go(res.nav); else runCard(res.item, true); }, 650);
+  }, delay);
+}
+function runCard(c, keepOpen) {
+  if (!c) return;
+  if (window.innerWidth < 640 && !keepOpen) closeChat();
+  if (c.go) go(c.go); else if (c.act) c.act();
+}
+window.openChat = openChat; window.closeChat = closeChat; window.emSend = send;
+
+/* ---------- command palette (Ctrl/Cmd + K) ---------- */
+let pal = {items:[], sel:0};
+function openPalette() { if (!R()) return; $('#palOv').classList.add('open'); const i = $('#palIn'); i.value = ''; paletteRender(); setTimeout(() => i.focus(), 30); }
+function closePalette() { const o = $('#palOv'); o && o.classList.remove('open'); }
+window.openPalette = openPalette;
+function paletteRender() {
+  const q = $('#palIn').value.trim(); let groups = [];
+  if (!q) {
+    const r = R();
+    groups.push(['Ask EduMeld AI', SUGG[r].slice(0, 3).map(s => ({kind:'ask', title:s, sub:'Ask the assistant', icon:sicHTML('linear-gradient(135deg,#EEEBFF,#E0F7FA)', `<span style="color:var(--brand)">${ic('spark')}</span>`), ask:s}))]);
+    groups.push(['Jump to', ROLES[r].nav.map(([id, l, icon]) => ({kind:'Page', title:l, sub:'Page', icon:sicHTML('#EEEBFF', `<span style="color:var(--brand)">${ic(icon)}</span>`), go:`${r}/${id}`}))]);
+  } else {
+    const hits = search(q, {limit:10});
+    groups.push(['Ask EduMeld AI', [{kind:'ask', title:`"${q}"`, sub:'Get an answer from the assistant', icon:sicHTML('linear-gradient(135deg,#EEEBFF,#E0F7FA)', `<span style="color:var(--brand)">${ic('spark')}</span>`), ask:q}]]);
+    const names = {Page:'Pages', Notes:'Notes', Worksheet:'Worksheets', Slides:'Slides', session:'Recorded sessions', assignment:'Assignments', announcement:'Announcements', subject:'Subjects', student:'Students', leave:'Leave requests'};
+    const by = {}; hits.forEach(h => (by[h.kind] = by[h.kind] || []).push(h));
+    Object.keys(by).forEach(k => groups.push([names[k] || k, by[k]]));
+    if (hits.length) { const first = groups.shift(); groups.push(first); }
+  }
+  pal.items = groups.flatMap(g => g[1]); pal.sel = 0; let i = 0;
+  $('#palRes').innerHTML = groups.map(([g, list]) => `<div class="pal-g">${g}</div>` + list.map(it => `<button class="pal-it ${i === 0 ? 'sel' : ''}" data-i="${i++}">${it.icon}<span class="t"><b>${esc(it.title)}</b><small>${esc(it.sub || '')}</small></span>${ic('chev','sm')}</button>`).join('')).join('');
+}
+function paletteKeys(e) {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pal.sel = (pal.sel + (e.key === 'ArrowDown' ? 1 : -1) + pal.items.length) % pal.items.length; $$('.pal-it').forEach((el, i) => el.classList.toggle('sel', i === pal.sel)); const s = $('.pal-it.sel'); s && s.scrollIntoView({block:'nearest'}); }
+  else if (e.key === 'Enter') { e.preventDefault(); paletteGo(pal.sel); }
+  else if (e.key === 'Escape') closePalette();
+}
+function paletteGo(i) { const it = pal.items[i]; if (!it) return; closePalette(); if (it.ask) openChat(it.ask); else runCard(it, true); }
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#palOv').classList.contains('open') ? closePalette() : openPalette(); }
+  if (e.key === 'Escape') { closePalette(); if (AI.open) closeChat(); }
+});
+window.onRender = () => {
+  const on = !!R(); $('#fab').style.display = on ? '' : 'none'; if (!on) { closeChat(); closePalette(); return; }
+  drawSugg(); if (AI.open) { greet(); drawMessages(); }
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $$('.searchbar kbd').forEach(k => k.textContent = '⌘K');
+};
+mountAssistant();
+
+</script>
+</body>
+</html>
