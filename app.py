@@ -1152,6 +1152,9 @@ def main():
     wide = ss["view"] == "full"
     H(BASE_CSS)
     H(FULL_CSS if wide else PHONE_CSS)
+    # Keep the bottom-right label and the view toggle clear of the Streamlit Cloud badges/toolbar.
+    H('<style>@media (min-width:700px){.corner.br{bottom:64px!important}} '
+      '.st-key-viewbar{right:' + ('120px' if wide else '22px') + '!important}</style>')
     user = ss.get("user")
     if user:
         H(accent_css(profile(user["id"]).get("accent", "Classic gold")))
