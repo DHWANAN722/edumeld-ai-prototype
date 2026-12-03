@@ -114,7 +114,8 @@
         }
       ],
       "student_code_hash": "ef849f061ca8a7d93610ae5c979ce11357fc5aa43451a534b4b316fe1eea3d88",
-      "teacher_code_hash": "881396c7496eed36ce980606b410a5729369dafb8d4357b3216bea450ac8ae19"
+      "teacher_code_hash": "881396c7496eed36ce980606b410a5729369dafb8d4357b3216bea450ac8ae19",
+      "parent_code_hash": "d23fbce3ba446d2266d3b06f6063a7328a6a588163cbaa13a0a57a3efe82fe5b"
     },
     "G12B": {
       "name": "Grade 12 B (IBCP)",
@@ -226,7 +227,23 @@
         }
       ],
       "student_code_hash": "e461ae6f30f6b305f8b627f5aeb5ece65e32927c544ba0f7608d971131c4f907",
-      "teacher_code_hash": "8cc1255b73df0b0e70b37a326be6429eaee35fa47427cf550c6e12ebe562b693"
+      "teacher_code_hash": "8cc1255b73df0b0e70b37a326be6429eaee35fa47427cf550c6e12ebe562b693",
+      "parent_code_hash": "9a42dc53d37686f91ddb13ba518a538964f3efd4a885c7217e60082acc7af296"
     }
+  },
+  "admin": {
+    "staff": [
+      {
+        "id": "ADM-01",
+        "name": "Ms. Nisha Kothari",
+        "title": "Academic Coordinator"
+      },
+      {
+        "id": "ADM-02",
+        "name": "Mr. Vikram Desai",
+        "title": "Principal"
+      }
+    ],
+    "code_hash": "738d377148807c25841b20a9efdf5f433417396304be277ab7beb4349c885728"
   }
 }

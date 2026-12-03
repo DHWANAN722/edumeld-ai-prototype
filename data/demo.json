@@ -1,0 +1,551 @@
+{
+ "note": "Demo data for the pilot pitch: timetable, assignments, announcements and attendance are fictional.",
+ "timetable": {
+  "G12A": {
+   "Mon": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Physics Lab"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    }
+   ],
+   "Tue": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 204"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Business Management",
+     "teacher": "Ms. Priya Menon",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Hindi",
+     "teacher": "Mrs. Sunita Joshi",
+     "room": "Room 204"
+    }
+   ],
+   "Wed": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Physics Lab"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Business Management",
+     "teacher": "Ms. Priya Menon",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Social Science",
+     "teacher": "Mr. Imran Qureshi",
+     "room": "Room 204"
+    }
+   ],
+   "Thu": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Room 204"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Hindi",
+     "teacher": "Mrs. Sunita Joshi",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    }
+   ],
+   "Fri": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Room 204"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 204"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Business Management",
+     "teacher": "Ms. Priya Menon",
+     "room": "Room 204"
+    }
+   ]
+  },
+  "G12B": {
+   "Mon": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 206"
+    }
+   ],
+   "Tue": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Business Management",
+     "teacher": "Ms. Priya Menon",
+     "room": "Room 206"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Hindi",
+     "teacher": "Mrs. Sunita Joshi",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Physics Lab"
+    }
+   ],
+   "Wed": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 206"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Business Management",
+     "teacher": "Ms. Priya Menon",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Social Science",
+     "teacher": "Mr. Imran Qureshi",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    }
+   ],
+   "Thu": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Hindi",
+     "teacher": "Mrs. Sunita Joshi",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Physics Lab"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 206"
+    }
+   ],
+   "Fri": [
+    {
+     "start": "08:30",
+     "end": "09:10",
+     "subject": "Personal and Professional Skills",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "09:10",
+     "end": "09:50",
+     "subject": "Computer Science",
+     "teacher": "Mr. Arjun Nair",
+     "room": "Computer Lab"
+    },
+    {
+     "start": "10:10",
+     "end": "10:50",
+     "subject": "Business Management",
+     "teacher": "Ms. Priya Menon",
+     "room": "Room 206"
+    },
+    {
+     "start": "10:50",
+     "end": "11:30",
+     "subject": "Mathematics",
+     "teacher": "Mr. Rohan Shah",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:00",
+     "end": "12:40",
+     "subject": "English",
+     "teacher": "Ms. Ananya Rao",
+     "room": "Room 206"
+    },
+    {
+     "start": "12:40",
+     "end": "13:20",
+     "subject": "Physics",
+     "teacher": "Mrs. Kavita Iyer",
+     "room": "Physics Lab"
+    }
+   ]
+  }
+ },
+ "assignments": [
+  {
+   "id": "demo-a1",
+   "section": "*",
+   "subject": "Mathematics",
+   "title": "Exercise 5C: Chain Rule, Q1 to 14",
+   "due": "2026-12-04",
+   "teacher": "Mr. Rohan Shah",
+   "points": 20,
+   "session": "seed-m1",
+   "upload": "seed-r2",
+   "details": "Show the inner and outer function for every question before differentiating."
+  },
+  {
+   "id": "demo-a2",
+   "section": "*",
+   "subject": "Physics",
+   "title": "Pendulum Data-Analysis Worksheet",
+   "due": "2026-12-07",
+   "teacher": "Mrs. Kavita Iyer",
+   "points": 25,
+   "session": "seed-p1",
+   "upload": "seed-r4",
+   "details": "Plot T squared against length and find g from the gradient."
+  },
+  {
+   "id": "demo-a3",
+   "section": "*",
+   "subject": "English",
+   "title": "Guided Analysis: Persuasive Extract (500 words)",
+   "due": "2026-12-08",
+   "teacher": "Ms. Ananya Rao",
+   "points": 30,
+   "session": "seed-e1",
+   "upload": "seed-r6",
+   "details": "Identify ethos, pathos and logos with quoted evidence."
+  },
+  {
+   "id": "demo-a4",
+   "section": "*",
+   "subject": "Personal and Professional Skills",
+   "title": "Ethics Case-Study Reflection",
+   "due": "2026-12-09",
+   "teacher": "Mr. Rohan Shah",
+   "points": 15,
+   "session": "seed-c1",
+   "upload": "seed-r7",
+   "details": "300-word reflection using one ethical framework from class."
+  },
+  {
+   "id": "demo-a5",
+   "section": "*",
+   "subject": "Computer Science",
+   "title": "Grade Calculator with Input Validation",
+   "due": "2026-12-10",
+   "teacher": "Mr. Arjun Nair",
+   "points": 30,
+   "session": "seed-cs1",
+   "upload": "seed-r9",
+   "details": "Extend the class program so wrong inputs are rejected politely."
+  },
+  {
+   "id": "demo-a6",
+   "section": "*",
+   "subject": "Mathematics",
+   "title": "Paper 2 Practice: Differentiation",
+   "due": "2026-12-02",
+   "teacher": "Mr. Rohan Shah",
+   "points": 40,
+   "session": "",
+   "upload": "seed-r10",
+   "details": "Timed practice, 45 minutes."
+  }
+ ],
+ "announcements": [
+  {
+   "id": "demo-n1",
+   "date": "2026-12-03",
+   "title": "EduMeld pilot is live for Grade 12",
+   "body": "Sign in with your class code. Recorded sessions, notes and catch-up are all in one place.",
+   "from": "Ms. Nisha Kothari"
+  },
+  {
+   "id": "demo-n2",
+   "date": "2026-12-02",
+   "title": "Mathematics unit test on Friday 11 December",
+   "body": "Differentiation, chain rule and related rates. Revise Exercise 5C.",
+   "from": "Mr. Rohan Shah"
+  },
+  {
+   "id": "demo-n3",
+   "date": "2026-12-01",
+   "title": "Parent and teacher meeting, Saturday 12 December",
+   "body": "10:00 to 13:00 in the main hall. Parents can book a slot with the class teacher.",
+   "from": "Mr. Vikram Desai"
+  }
+ ],
+ "absence_days": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02"
+ ]
+}

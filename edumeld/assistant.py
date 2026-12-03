@@ -16,6 +16,9 @@ NAV = {
     "missed": ["what did i miss page", "catch up page", "catch-up"],
     "upload": ["upload page", "upload"],
     "add_session": ["add session", "add a session", "new session"],
+    "timetable": ["timetable", "schedule"],
+    "assignments": ["assignments", "homework page"],
+    "profile": ["profile", "settings"],
 }
 
 

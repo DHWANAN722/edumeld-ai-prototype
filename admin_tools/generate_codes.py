@@ -2,6 +2,7 @@
 """EduMeld AI pilot: admin tool that creates sections, class codes and rosters.
 
 Codes look like  G12A-STU-7K3QXM  (section prefix + role + random suffix).
+Roles: STU student, TCH teacher, PAR parent (per section), ADM school admin (prefix ADMN).
 * The suffix comes from Python's `secrets` module (cryptographically random),
   using an unambiguous alphabet with no 0/O/1/I. It is never sequential and is
   never derived from a date or a name.
@@ -13,6 +14,7 @@ Codes look like  G12A-STU-7K3QXM  (section prefix + role + random suffix).
 Usage
   python admin_tools/generate_codes.py --init            # fresh config with the 2 seed sections
   python admin_tools/generate_codes.py --regen G12A      # new codes for one section only
+  python admin_tools/generate_codes.py --add-roles       # add parent + admin codes, keep the rest
   python admin_tools/generate_codes.py --add G11C --name "Grade 11 C" \
          --students roster.txt --teachers teachers.txt  # add a section from text files
   (roster.txt: one student name per line; teachers.txt: "Name | Subject" per line)
@@ -81,14 +83,27 @@ def save(cfg, plain):
             f.write(f"{k} = {plain[k]}\n")
     os.chmod(PLAIN, 0o600)
 
-def set_codes(cfg, sid, plain):
+ADMIN_STAFF = [{"id": "ADM-01", "name": "Ms. Nisha Kothari", "title": "Academic Coordinator"},
+               {"id": "ADM-02", "name": "Mr. Vikram Desai", "title": "Principal"}]
+
+
+def set_codes(cfg, sid, plain, roles=(("STU", "student"), ("TCH", "teacher"), ("PAR", "parent"))):
     taken = set(plain.values())
-    for role, key in (("STU", "student"), ("TCH", "teacher")):
+    for role, key in roles:
         old = plain.pop(f"{sid} {key}", None)
         taken.discard(old)
         code = new_code(sid, role, taken)
         plain[f"{sid} {key}"] = code
         cfg["sections"][sid][f"{key}_code_hash"] = hash_code(code, cfg["salt"])
+
+def set_admin_code(cfg, plain):
+    """School-wide admin code (prefix ADMN). Admin staff list lives in config["admin"]["staff"]."""
+    taken = set(plain.values())
+    taken.discard(plain.pop("ADMIN admin", None))
+    code = new_code("ADMN", "ADM", taken)
+    plain["ADMIN admin"] = code
+    cfg.setdefault("admin", {"staff": ADMIN_STAFF})["code_hash"] = hash_code(code, cfg["salt"])
+
 
 def make_section(sid, name, students, teachers):
     return {"name": name,
@@ -101,6 +116,7 @@ def main():
     g.add_argument("--init", action="store_true")
     g.add_argument("--regen", metavar="SECTION")
     g.add_argument("--add", metavar="SECTION")
+    g.add_argument("--add-roles", action="store_true", help="add parent codes for every section and a school admin code, keeping existing student/teacher codes")
     ap.add_argument("--name"); ap.add_argument("--students"); ap.add_argument("--teachers")
     a = ap.parse_args()
     if a.init:
@@ -110,6 +126,12 @@ def main():
         for k, (sid, s) in enumerate(SEED.items()):
             cfg["sections"][sid] = make_section(sid, s["name"], placeholder_students(k * 11), s["teachers"])
             set_codes(cfg, sid, plain)
+        set_admin_code(cfg, plain)
+    elif a.add_roles:
+        cfg, plain = load(), all_plain()
+        for sid in cfg["sections"]:
+            set_codes(cfg, sid, plain, roles=(("PAR", "parent"),))
+        set_admin_code(cfg, plain)
     else:
         cfg, plain = load(), all_plain()
         sid = (a.regen or a.add).upper()
