@@ -14,6 +14,7 @@ import streamlit as st
 from edumeld.assistant import answer, short_summary, fmt_date
 from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve
+from edumeld.theme import BASE_CSS, LOGIN_CSS, KIND_ICON, logo, subject_style
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MAX_MB = 10
@@ -25,27 +26,9 @@ MAX_FAILS, LOCK_SECONDS = 5, 30
 
 st.set_page_config(page_title="EduMeld AI Pilot", page_icon="🎓", layout="wide")
 
-st.markdown("""
-<style>
-:root { --em:#5B4BDB; --em-soft:#EEEBFF; --ink:#1E1B3A; }
-.block-container { padding-top: 1.6rem; max-width: 1150px; }
-h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
-.em-hero { background: linear-gradient(135deg,#5B4BDB 0%,#7C5CFF 100%); color:#fff; border-radius:18px;
-           padding:22px 26px; margin-bottom:18px; }
-.em-hero h1, .em-hero h2, .em-hero p { color:#fff !important; margin:0; }
-.em-hero p { opacity:.9; margin-top:6px; }
-.em-card { background:#fff; border:1px solid #E6E3F7; border-radius:14px; padding:14px 16px; margin-bottom:10px;
-           box-shadow:0 1px 2px rgba(30,27,58,.04); }
-.em-card .t { font-weight:650; color:var(--ink); }
-.em-card .m { color:#6B6889; font-size:.86rem; margin-top:2px; }
-.em-pill { display:inline-block; background:var(--em-soft); color:var(--em); border-radius:999px; padding:2px 10px;
-           font-size:.78rem; font-weight:600; margin-right:6px; }
-.em-logo { font-weight:800; font-size:1.25rem; color:var(--em); }
-.em-footer { margin-top:40px; padding:12px 0; border-top:1px solid #E6E3F7; color:#8A87A6; font-size:.82rem; text-align:center; }
-section[data-testid="stSidebar"] { background:#F7F6FE; }
-div.stButton > button[kind="primary"], div.stFormSubmitButton > button[kind="primary"] { background:#5B4BDB; border-color:#5B4BDB; }
-</style>
-""", unsafe_allow_html=True)
+st.markdown(BASE_CSS, unsafe_allow_html=True)
+if not st.session_state.get("user"):  # signed-out screen uses the prototype's dark splash look
+    st.markdown(LOGIN_CSS, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- helpers
@@ -126,6 +109,35 @@ def esc(s):
     return (str(s or "")).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def page_head(title, sub="", crumb=""):
+    c = f'<div class="crumb">{esc(crumb)}</div>' if crumb else ""
+    p = f"<p>{esc(sub)}</p>" if sub else ""
+    st.markdown(f'<div class="ph">{c}<h1>{esc(title)}</h1>{p}</div>', unsafe_allow_html=True)
+
+
+def row_html(item, kind):
+    """One list row in the prototype's style: tinted subject icon, title, meta line, badge."""
+    emoji, colour, soft = subject_style(item["subject"])
+    badge = esc(item["kind"]) if kind == "upload" else "Session"
+    if kind == "upload":
+        emoji = KIND_ICON.get(item["kind"], emoji)
+    meta = f"{esc(item['subject'])} · {esc(item['date'])} · {esc(item.get('teacher', ''))}"
+    return (f'<div class="row"><div class="sic" style="background:{soft};color:{colour}">{emoji}</div>'
+            f'<div class="t"><b>{esc(item["title"])}</b><small>{meta}</small></div>'
+            f'<span class="badge{" ai" if kind == "session" else ""}">{badge}</span></div>')
+
+
+def list_card(title, sub, items, kind):
+    rows = "".join(row_html(i, kind) for i in items) or '<div class="empty">Nothing here yet.</div>'
+    st.markdown(f'<div class="card"><div class="card-h"><h3>{esc(title)}</h3><span class="sub">{esc(sub)}</span></div>{rows}</div>',
+                unsafe_allow_html=True)
+
+
+def subject_badge(subject):
+    emoji, colour, soft = subject_style(subject)
+    return f'<span class="badge" style="background:{soft};color:{colour}">{emoji} {esc(subject)}</span>'
+
+
 def footer():
     store = get_store()
     where = "GitHub data branch" if store.kind == "github" else "local disk (development mode)"
@@ -162,11 +174,17 @@ def logout():
 
 def login_screen():
     cfg = config()
-    st.markdown('<div class="em-hero"><h1>🎓 EduMeld AI</h1><p>One connected classroom: lessons, notes and catch-up in one place. '
-                'Pilot for ' + esc(cfg.get("school", "")) + '.</p></div>', unsafe_allow_html=True)
     ss = st.session_state
-    left, right = st.columns([3, 2])
-    with left:
+    brand, right = st.columns([11, 10], gap="large")
+    with brand:
+        st.markdown(
+            logo(dark=True) + '<div class="em-splash"><h1>One connected school.<br><span>No lesson left behind.</span></h1>'
+            '<p class="lead">EduMeld brings recorded lessons, notes, worksheets and catch-up into one place, with an AI '
+            'assistant that finds anything in seconds. Pilot for ' + esc(cfg.get("school", "")) + '.</p>'
+            '<div class="pill-row"><span class="pill">🎥 Recorded sessions</span><span class="pill">✨ AI summaries &amp; lesson Q&amp;A</span>'
+            '<span class="pill">🕑 What did I miss?</span><span class="pill">📚 Notes &amp; worksheets</span></div>'
+            '<div class="splash-foot">Pilot · Ahmedabad · Students and teachers only</div></div>', unsafe_allow_html=True)
+    with right:
         pending = ss.get("pending")
         if not pending:
             st.subheader("Sign in with your class code")
@@ -220,33 +238,31 @@ def login_screen():
                 ss.pop("pending", None)
                 st.rerun()
     with right:
-        st.markdown("#### How it works")
-        st.markdown("1. Type your section's class code.\n2. Pick your name from the list.\n3. You're in. "
-                    "Use **Log out** in the sidebar on a shared device.")
-        st.info("Pilot: students and teachers only. Ask your pilot coordinator if you don't have a code.")
+        st.markdown('<div class="how"><h4>How it works</h4><ol><li>Type your section\'s class code.</li>'
+                    '<li>Pick your name from the list.</li><li>You\'re in. Use <b>Log out</b> in the sidebar on a shared device.</li></ol>'
+                    '<div class="note">Pilot: students and teachers only. Ask your pilot coordinator if you don\'t have a code.</div></div>',
+                    unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- shared pages
 def page_dashboard(user, sessions, uploads):
     first = user["name"].split()[-1] if user["role"] == "teacher" else user["name"].split()[0]
     hello = f"Welcome, {user['name']}" if user["role"] == "teacher" else f"Hi {first} 👋"
-    st.markdown(f'<div class="em-hero"><h2>{esc(hello)}</h2><p>{esc(user["section_name"])} · {fmt_date(today())}</p></div>',
-                unsafe_allow_html=True)
     week_ago = (today() - dt.timedelta(days=7)).isoformat()
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Sessions recorded", len(sessions))
-    c2.metric("Notes and worksheets", len(uploads))
-    c3.metric("New in the last 7 days", sum(1 for x in sessions + uploads if x["date"] >= week_ago))
+    new_week = sum(1 for x in sessions + uploads if x["date"] >= week_ago)
+    badge = "👩‍🏫 Teacher portal" if user["role"] == "teacher" else "🎓 Student portal"
+    st.markdown(
+        f'<div class="hero"><span class="badge">{badge} · {esc(user["section_name"])}</span><h2>{esc(hello)}</h2>'
+        f'<p>{fmt_date(today())} · {esc(config().get("school", ""))}</p>'
+        f'<div class="hero-stats"><div><b>{len(sessions)}</b><small>Sessions recorded</small></div>'
+        f'<div><b>{len(uploads)}</b><small>Notes and worksheets</small></div>'
+        f'<div><b>{new_week}</b><small>New in the last 7 days</small></div></div></div>', unsafe_allow_html=True)
     a, b = st.columns(2)
     with a:
-        st.subheader("Latest sessions")
-        for s in sessions[:4]:
-            card(esc(s["title"]), f"{esc(s['subject'])} · {s['date']} · {esc(s.get('teacher', ''))}", [esc(s["subject"])])
+        list_card("Latest sessions", f"{len(sessions)} in total", sessions[:4], "session")
     with b:
-        st.subheader("Latest notes and worksheets")
-        for u in uploads[:4]:
-            card(esc(u["title"]), f"{esc(u['subject'])} · {u['date']} · {esc(u.get('teacher', ''))}", [esc(u["kind"])])
-    st.subheader("Quick actions")
+        list_card("Latest notes and worksheets", f"{len(uploads)} in total", uploads[:4], "upload")
+    st.markdown('<div class="card-h" style="margin-top:6px"><h3>Quick actions</h3></div>', unsafe_allow_html=True)
     q1, q2, q3 = st.columns(3)
     if user["role"] == "teacher":
         if q1.button("⬆️ Upload notes", use_container_width=True):
@@ -258,7 +274,7 @@ def page_dashboard(user, sessions, uploads):
             go("What did I miss?")
         if q2.button("📚 Notes library", use_container_width=True):
             go("Notes & worksheets")
-    if q3.button("✨ Ask EduMeld AI", use_container_width=True):
+    if q3.button("✨ Ask EduMeld AI", use_container_width=True, type="primary"):
         go("Ask EduMeld AI")
 
 
@@ -281,7 +297,7 @@ def file_actions(item, key):
 
 
 def page_library(user, uploads):
-    st.header("📚 Notes & worksheets")
+    page_head("Notes & worksheets", "Everything your teachers have shared with your class.", "Library")
     c1, c2, c3 = st.columns([3, 2, 2])
     q = c1.text_input("Search", placeholder="title, topic or tag", key="lib_q")
     subj = c2.selectbox("Subject", ["All"] + sorted({u["subject"] for u in uploads}), key="lib_subj")
@@ -292,8 +308,8 @@ def page_library(user, uploads):
         items = [u for u in items if ql in (u["title"] + " " + u["subject"] + " " + " ".join(u.get("tags", []))).lower()]
     st.caption(f"{len(items)} item(s)")
     for u in items:
-        with st.container(border=True):
-            st.markdown(f"**{esc(u['title'])}**  \n<span class='em-pill'>{u['kind']}</span><span class='em-pill'>{esc(u['subject'])}</span> "
+        with st.container(border=True, key=f"card_lib_{u['id']}"):
+            st.markdown(f"**{esc(u['title'])}**  \n<span class='em-pill'>{u['kind']}</span>{subject_badge(u['subject'])} "
                         f"{u['date']} · {esc(u.get('teacher', ''))}" + (f" · {', '.join(map(esc, u.get('tags', [])))}" if u.get("tags") else ""),
                         unsafe_allow_html=True)
             file_actions(u, u["id"])
@@ -312,7 +328,7 @@ def video_block(url):
 
 
 def page_sessions(user, sessions):
-    st.header("🎙️ Sessions")
+    page_head("Sessions", "Recorded lessons with key points and a transcript you can question.", "Recorded sessions")
     if not sessions:
         st.info("No sessions yet.")
         return
@@ -359,8 +375,7 @@ def page_sessions(user, sessions):
 
 
 def page_missed(user, sessions, uploads):
-    st.header("🕑 What did I miss?")
-    st.caption("Pick the day you were away to see every session and upload from that day.")
+    page_head("What did I miss?", "Pick the day you were away to see every session and upload from that day.", "Catch-up")
     default = today() - dt.timedelta(days=1)
     d = st.date_input("Day you missed", value=default, max_value=today(), key="missed_date", format="DD/MM/YYYY")
     ss = [s for s in sessions if s["date"] == d.isoformat()]
@@ -371,7 +386,7 @@ def page_missed(user, sessions, uploads):
         return
     st.markdown(f"**{len(ss)} session(s) · {len(us)} note(s)/worksheet(s)**")
     for s in ss:
-        with st.container(border=True):
+        with st.container(border=True, key=f"card_miss_s_{s['id']}"):
             st.markdown(f"**{esc(s['subject'])}: {esc(s['title'])}**")
             st.write(short_summary(s))
             for k in s.get("key_points", [])[:3]:
@@ -381,23 +396,24 @@ def page_missed(user, sessions, uploads):
                 st.session_state["ses_subj"] = "All"
                 go("Sessions")
     for u in us:
-        with st.container(border=True):
+        with st.container(border=True, key=f"card_miss_u_{u['id']}"):
             st.markdown(f"**{esc(u['title'])}** · {u['kind']} · {esc(u['subject'])}")
             file_actions(u, "m_" + u["id"])
 
 
 def page_assistant(user, sessions, uploads):
-    st.header("✨ Ask EduMeld AI")
-    st.caption("Scripted pilot assistant: it searches your class's real sessions, notes and worksheets.")
+    page_head("Ask EduMeld AI", "Scripted pilot assistant: it searches your class's real sessions, notes and worksheets.", "Assistant")
+    st.markdown('<div class="ai-head"><div class="ico">✨</div><div><b>EduMeld AI</b><small><span class="dot"></span>Your school assistant</small></div></div>', unsafe_allow_html=True)
     chat = st.session_state.setdefault("chat", [])
     if not chat:
         chat.append({"role": "assistant", "content": f"Hi {user['name'].split()[0]}! Ask me *What did I miss on Monday?*, "
                                                      "*Find notes on chain rule*, or a question about a lesson."})
-    sugg = st.columns(3)
     picked = None
-    for col, s in zip(sugg, ["What did I miss on Monday?", "Find notes on chain rule", "What is the time period of a pendulum?"]):
-        if col.button(s, use_container_width=True, key=f"sugg_{s}"):
-            picked = s
+    with st.container(key="chips"):
+        sugg = st.columns(3)
+        for col, s in zip(sugg, ["What did I miss on Monday?", "Find notes on chain rule", "What is the time period of a pendulum?"]):
+            if col.button(s, use_container_width=True, key=f"sugg_{s}"):
+                picked = s
     for m in chat:
         with st.chat_message(m["role"]):
             st.markdown(m["content"])
@@ -427,8 +443,7 @@ def safe_name(name):
 
 
 def page_upload(user):
-    st.header("⬆️ Upload notes and worksheets")
-    st.caption(f"PDF, DOCX or images, up to {MAX_MB} MB. Students in {user['section_name']} see them straight away.")
+    page_head("Upload notes and worksheets", f"PDF, DOCX or images, up to {MAX_MB} MB. Students in {user['section_name']} see them straight away.", "Teacher tools")
     with st.form("upload_form", clear_on_submit=True):
         c1, c2 = st.columns(2)
         subj_default = SUBJECTS.index(user["subject"]) if user.get("subject") in SUBJECTS else 0
@@ -482,8 +497,7 @@ def read_transcript_file(f):
 
 
 def page_add_session(user):
-    st.header("🎙️ Add a session")
-    st.caption("Paste the transcript or upload a .txt/.srt/.vtt file. EduMeld writes the summary and key points automatically.")
+    page_head("Add a session", "Paste the transcript or upload a .txt/.srt/.vtt file. EduMeld writes the summary and key points automatically.", "Teacher tools")
     with st.form("session_form", clear_on_submit=True):
         title = st.text_input("Session title", placeholder="e.g. Simple Harmonic Motion")
         c1, c2 = st.columns(2)
@@ -559,10 +573,19 @@ def main():
     if ss.get("nav") not in pages:
         ss["nav"] = "Dashboard"
     with st.sidebar:
-        st.markdown('<div class="em-logo">🎓 EduMeld AI</div>', unsafe_allow_html=True)
-        st.caption("Pilot")
-        st.markdown(f"**{user['name']}**  \n{'Teacher' if user['role'] == 'teacher' else 'Student'} · {user['section_name']}")
+        initials = "".join(w[0] for w in re.sub(r"^(Mr|Mrs|Ms|Dr)\.?\s+", "", user["name"]).split()[:2]).upper()
+        portal = "Teacher" if user["role"] == "teacher" else "Student"
+        st.markdown(
+            logo() + f'<div class="sb-school"><span class="ico">🏫</span><div><b>{esc(config().get("school", ""))}</b>Ahmedabad · Pilot</div></div>'
+            f'<div class="sb-label">{portal} portal</div>'
+            f'<div class="sb-user"><span class="av{" teal" if portal == "Teacher" else ""}">{esc(initials)}</span>'
+            f'<div><b>{esc(user["name"])}</b><small>{portal} · {esc(user["section_name"])}</small></div></div>', unsafe_allow_html=True)
         st.radio("Go to", pages, key="nav", label_visibility="collapsed")
+        with st.container(key="sb_ai"):
+            st.markdown('<span class="sb-ai-t">✨ EduMeld Assistant</span><p class="sb-ai-p">Find notes, open a recording or catch up on a missed class.</p>',
+                        unsafe_allow_html=True)
+            if st.button("Open assistant", key="sb_ai_btn", use_container_width=True):
+                go("Ask EduMeld AI")
         st.divider()
         if st.button("Log out", use_container_width=True):
             logout()

@@ -75,3 +75,6 @@ streamlit run app.py
 # smoke test (needs: pip install playwright && playwright install chromium)
 python tests/smoke_test.py http://localhost:8501 <STUDENT_CODE> <TEACHER_CODE>
 ```
+
+## Look and feel
+The Streamlit pilot reuses the clickable prototype's design: the `#5B4BDB` / `#7C5CFF` / `#22B8CF` palette, Inter type, a white sidebar with a gradient logo mark and pill navigation, soft cards on a `#F5F6FB` canvas, a dark-gradient hero, and a dark glassy sign-in screen. The theme is set in `.streamlit/config.toml` and the extra CSS lives in `edumeld/theme.py`. It is presentation only; no behaviour changed.

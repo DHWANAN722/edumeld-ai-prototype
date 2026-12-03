@@ -1,8 +1,10 @@
+# EduMeld AI theme: same palette as the clickable prototype (index.html). Extra styling lives in edumeld/theme.py.
 [theme]
+base = "light"
 primaryColor = "#5B4BDB"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F2FF"
-textColor = "#1E1B3A"
+backgroundColor = "#F5F6FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#141633"
 font = "sans serif"
 
 [server]
