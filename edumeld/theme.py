@@ -245,7 +245,7 @@ PHONE_CSS = """
   .corner{display:block;position:fixed;z-index:5;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-2);font-weight:800;line-height:1.6;max-width:300px}
   .corner b{color:var(--ink);font-family:var(--serif);letter-spacing:0;text-transform:none;font-size:20px;font-weight:700;display:block;line-height:1.15}
   .corner .rule{display:block;width:44px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:8px 0}
-  .corner.tl{top:22px;left:26px} .corner.bl{bottom:22px;left:26px} .corner.br{bottom:22px;right:26px;text-align:right}
+  .corner.tl{top:22px;left:26px} .corner.bl{bottom:22px;left:26px} .corner.br{bottom:64px;right:26px;text-align:right}
   .corner.br .rule{margin-left:auto;background:linear-gradient(270deg,var(--gold),transparent)}
   .corner .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--onyx);color:var(--gold-2);font-size:10.5px;letter-spacing:0;margin-right:6px}
   .annot{display:none}
@@ -305,7 +305,7 @@ BASE_CSS = BASE_CSS.replace("</style>", """
 .st-key-bell [data-testid="stIconMaterial"],.st-key-acct [data-testid="stIconMaterial"]{display:none}
 @media (max-width:699px){.st-key-statusbar{display:none}}
 </style>""")
-FULL_CSS = FULL_CSS.replace(".st-key-viewbar{position:fixed;top:12px;right:64px;z-index:1000000}", ".st-key-viewbar{position:fixed;top:10px;right:70px;z-index:1000000}")
+FULL_CSS = FULL_CSS.replace(".st-key-viewbar{position:fixed;top:12px;right:64px;z-index:1000000}", ".st-key-viewbar{position:fixed;top:10px;right:120px;z-index:1000000}")
 
 BASE_CSS = BASE_CSS.replace("</style>", """
 .corner .em-logo{white-space:nowrap;letter-spacing:0;text-transform:none}
