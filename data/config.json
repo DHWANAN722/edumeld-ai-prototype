@@ -1,0 +1,232 @@
+{
+  "school": "Udgam School for Children",
+  "pilot": "EduMeld AI Pilot 2026-27",
+  "salt": "f8b683f7d40cd498b72edd04d04f60ac",
+  "iterations": 120000,
+  "sections": {
+    "G12A": {
+      "name": "Grade 12 A (IBCP)",
+      "students": [
+        {
+          "id": "G12A-S01",
+          "name": "Aanya Kapadia"
+        },
+        {
+          "id": "G12A-S02",
+          "name": "Aarav Kulkarni"
+        },
+        {
+          "id": "G12A-S03",
+          "name": "Aditi Chauhan"
+        },
+        {
+          "id": "G12A-S04",
+          "name": "Arjun Amin"
+        },
+        {
+          "id": "G12A-S05",
+          "name": "Dhruv Khan"
+        },
+        {
+          "id": "G12A-S06",
+          "name": "Diya Mehta"
+        },
+        {
+          "id": "G12A-S07",
+          "name": "Hiya Shah"
+        },
+        {
+          "id": "G12A-S08",
+          "name": "Ira Goswami"
+        },
+        {
+          "id": "G12A-S09",
+          "name": "Ishaan Rathod"
+        },
+        {
+          "id": "G12A-S10",
+          "name": "Kabir Bhatia"
+        },
+        {
+          "id": "G12A-S11",
+          "name": "Kavya Rao"
+        },
+        {
+          "id": "G12A-S12",
+          "name": "Krish Sheth"
+        },
+        {
+          "id": "G12A-S13",
+          "name": "Meera Prajapati"
+        },
+        {
+          "id": "G12A-S14",
+          "name": "Mihir Mistry"
+        },
+        {
+          "id": "G12A-S15",
+          "name": "Naina Trivedi"
+        },
+        {
+          "id": "G12A-S16",
+          "name": "Neel Pandya"
+        },
+        {
+          "id": "G12A-S17",
+          "name": "Om Desai"
+        },
+        {
+          "id": "G12A-S18",
+          "name": "Pari Jain"
+        },
+        {
+          "id": "G12A-S19",
+          "name": "Pranav Bhavsar"
+        },
+        {
+          "id": "G12A-S20",
+          "name": "Riya Parikh"
+        },
+        {
+          "id": "G12A-S21",
+          "name": "Rudra Thakkar"
+        },
+        {
+          "id": "G12A-S22",
+          "name": "Saanvi Vyas"
+        }
+      ],
+      "teachers": [
+        {
+          "id": "G12A-T01",
+          "name": "Mr. Rohan Shah",
+          "subject": "Mathematics"
+        },
+        {
+          "id": "G12A-T02",
+          "name": "Mrs. Kavita Iyer",
+          "subject": "Physics"
+        },
+        {
+          "id": "G12A-T03",
+          "name": "Ms. Ananya Rao",
+          "subject": "English"
+        }
+      ],
+      "student_code_hash": "ef849f061ca8a7d93610ae5c979ce11357fc5aa43451a534b4b316fe1eea3d88",
+      "teacher_code_hash": "881396c7496eed36ce980606b410a5729369dafb8d4357b3216bea450ac8ae19"
+    },
+    "G12B": {
+      "name": "Grade 12 B (IBCP)",
+      "students": [
+        {
+          "id": "G12B-S01",
+          "name": "Anika Trivedi"
+        },
+        {
+          "id": "G12B-S02",
+          "name": "Dev Pandya"
+        },
+        {
+          "id": "G12B-S03",
+          "name": "Jiya Desai"
+        },
+        {
+          "id": "G12B-S04",
+          "name": "Kiaan Mistry"
+        },
+        {
+          "id": "G12B-S05",
+          "name": "Krish Gandhi"
+        },
+        {
+          "id": "G12B-S06",
+          "name": "Meera Dalal"
+        },
+        {
+          "id": "G12B-S07",
+          "name": "Mihir Dave"
+        },
+        {
+          "id": "G12B-S08",
+          "name": "Naina Raval"
+        },
+        {
+          "id": "G12B-S09",
+          "name": "Neel Panchal"
+        },
+        {
+          "id": "G12B-S10",
+          "name": "Om Kapadia"
+        },
+        {
+          "id": "G12B-S11",
+          "name": "Pari Kulkarni"
+        },
+        {
+          "id": "G12B-S12",
+          "name": "Pranav Chauhan"
+        },
+        {
+          "id": "G12B-S13",
+          "name": "Riya Amin"
+        },
+        {
+          "id": "G12B-S14",
+          "name": "Rudra Khan"
+        },
+        {
+          "id": "G12B-S15",
+          "name": "Saanvi Mehta"
+        },
+        {
+          "id": "G12B-S16",
+          "name": "Shaurya Shah"
+        },
+        {
+          "id": "G12B-S17",
+          "name": "Siya Goswami"
+        },
+        {
+          "id": "G12B-S18",
+          "name": "Tanay Rathod"
+        },
+        {
+          "id": "G12B-S19",
+          "name": "Tara Bhatia"
+        },
+        {
+          "id": "G12B-S20",
+          "name": "Vihaan Rao"
+        },
+        {
+          "id": "G12B-S21",
+          "name": "Yash Sheth"
+        },
+        {
+          "id": "G12B-S22",
+          "name": "Zara Prajapati"
+        }
+      ],
+      "teachers": [
+        {
+          "id": "G12B-T01",
+          "name": "Mr. Arjun Nair",
+          "subject": "Computer Science"
+        },
+        {
+          "id": "G12B-T02",
+          "name": "Mr. Imran Qureshi",
+          "subject": "Social Science"
+        },
+        {
+          "id": "G12B-T03",
+          "name": "Mrs. Sunita Joshi",
+          "subject": "Hindi"
+        }
+      ],
+      "student_code_hash": "e461ae6f30f6b305f8b627f5aeb5ece65e32927c544ba0f7608d971131c4f907",
+      "teacher_code_hash": "8cc1255b73df0b0e70b37a326be6429eaee35fa47427cf550c6e12ebe562b693"
+    }
+  }
+}

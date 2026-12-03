@@ -1,0 +1,438 @@
+{
+ "note": "Fictional Grade 12 IBCP-style sample content shown to every pilot section. Seed items have no attached file.",
+ "sessions": [
+  {
+   "id": "seed-m1",
+   "section": "*",
+   "subject": "Mathematics",
+   "title": "Chain Rule and Composite Functions",
+   "chapter": "",
+   "date": "2026-11-30",
+   "teacher": "Mr. Rohan Shah",
+   "video_url": "",
+   "summary": "Mr. Shah introduced the chain rule for differentiating composite functions. He showed how to identify the inner and outer functions, worked through three examples including a trigonometric one, and linked the rule to rates of change in exam-style problems.",
+   "key_points": [
+    "A composite function has an inner function inside an outer function, such as sin(3x²).",
+    "Chain rule: dy/dx = dy/du × du/dx.",
+    "Differentiate the outer function first, keep the inside unchanged, then multiply by the derivative of the inside.",
+    "Related rates questions are chain-rule questions in disguise.",
+    "Homework: Exercise 5C, questions 1 to 14, due Friday."
+   ],
+   "transcript": [
+    [
+     "00:15",
+     "Good morning, 12-A. Today we tackle the chain rule, which is how we differentiate composite functions."
+    ],
+    [
+     "02:40",
+     "A composite function is a function inside another function, for example sin of 3x squared."
+    ],
+    [
+     "05:10",
+     "The chain rule says dy by dx equals dy by du times du by dx, where u is the inner function."
+    ],
+    [
+     "08:30",
+     "So for y equals sin of 3x squared, the outer derivative is cos of 3x squared and the inner derivative is 6x."
+    ],
+    [
+     "11:05",
+     "The answer is 6x times cos of 3x squared. Differentiate the outside, leave the inside alone, then multiply by the derivative of the inside."
+    ],
+    [
+     "17:20",
+     "Second example: y equals the square root of 4x plus 1. Rewrite it as a power of one half first."
+    ],
+    [
+     "24:45",
+     "In exams the chain rule appears in related rates questions, for example how fast the radius of a balloon grows."
+    ],
+    [
+     "31:10",
+     "Common mistake: forgetting to multiply by the derivative of the inner function. Circle the inner function every time."
+    ],
+    [
+     "38:30",
+     "Homework is Exercise 5C, questions 1 to 14, due Friday."
+    ]
+   ],
+   "seed": true
+  },
+  {
+   "id": "seed-p1",
+   "section": "*",
+   "subject": "Physics",
+   "title": "Simple Harmonic Motion",
+   "chapter": "",
+   "date": "2026-11-30",
+   "teacher": "Mrs. Kavita Iyer",
+   "video_url": "",
+   "summary": "Mrs. Iyer defined simple harmonic motion as oscillation where acceleration is proportional to displacement and directed towards equilibrium. Using a pendulum and a mass on a spring, she derived the time period equations and explained energy exchange between kinetic and potential energy.",
+   "key_points": [
+    "SHM: acceleration is proportional to displacement and points towards the equilibrium position (a = −ω²x).",
+    "Time period of a mass on a spring: T = 2π√(m/k).",
+    "Time period of a simple pendulum: T = 2π√(L/g), independent of mass for small angles.",
+    "Energy swaps between kinetic and potential, and total energy stays constant without damping.",
+    "Homework: data-analysis worksheet on pendulum length versus period."
+   ],
+   "transcript": [
+    [
+     "00:20",
+     "Let us start with a question: what do a swinging pendulum and a bouncing spring have in common?"
+    ],
+    [
+     "03:15",
+     "Both show simple harmonic motion. In SHM the acceleration is proportional to the displacement and directed towards the equilibrium position."
+    ],
+    [
+     "07:40",
+     "We write this as a equals minus omega squared x. The minus sign means the acceleration points back to the centre."
+    ],
+    [
+     "12:05",
+     "For a mass on a spring the time period is T equals 2 pi root m over k."
+    ],
+    [
+     "18:30",
+     "For a simple pendulum, T equals 2 pi root L over g. Notice the mass does not appear, as long as the angle is small."
+    ],
+    [
+     "25:50",
+     "At the extremes the speed is zero and potential energy is maximum. At equilibrium the kinetic energy is maximum."
+    ],
+    [
+     "33:10",
+     "Damping removes energy, so the amplitude decreases over time."
+    ],
+    [
+     "40:00",
+     "For homework, complete the pendulum data-analysis worksheet and plot T squared against L."
+    ]
+   ],
+   "seed": true
+  },
+  {
+   "id": "seed-e1",
+   "section": "*",
+   "subject": "English",
+   "title": "Language and Literature: Analysing Persuasive Speeches",
+   "chapter": "",
+   "date": "2026-12-01",
+   "teacher": "Ms. Ananya Rao",
+   "video_url": "",
+   "summary": "Ms. Rao led an analysis of persuasive techniques in famous speeches, focusing on ethos, pathos and logos. Students annotated an extract, discussed how structure and rhetorical questions build an argument, and planned a paragraph for the Paper 1 style guided analysis.",
+   "key_points": [
+    "Ethos builds credibility, pathos appeals to emotion and logos uses logic and evidence.",
+    "Rhetorical questions and the rule of three make arguments memorable.",
+    "Always link a technique to its effect on the audience.",
+    "Use the PEEL structure: point, evidence, explanation, link.",
+    "Homework: write one guided-analysis paragraph on the extract."
+   ],
+   "transcript": [
+    [
+     "00:10",
+     "Today we are analysing persuasive speeches, which is exactly the skill you need for Paper 1."
+    ],
+    [
+     "04:30",
+     "Aristotle gave us three appeals. Ethos is credibility, pathos is emotion and logos is logic and evidence."
+    ],
+    [
+     "10:15",
+     "Look at the opening line of the extract. The speaker establishes ethos by mentioning her years of service."
+    ],
+    [
+     "16:40",
+     "Rhetorical questions pull the audience in. The rule of three makes ideas memorable."
+    ],
+    [
+     "23:05",
+     "Remember, naming a technique earns nothing on its own. You must explain its effect on the audience."
+    ],
+    [
+     "30:20",
+     "Structure your paragraph with PEEL: point, evidence, explanation and link back to the question."
+    ],
+    [
+     "38:00",
+     "Homework is one guided-analysis paragraph on the extract, due Thursday."
+    ]
+   ],
+   "seed": true
+  },
+  {
+   "id": "seed-c1",
+   "section": "*",
+   "subject": "Personal and Professional Skills",
+   "title": "PPS: Ethical Thinking in the Workplace",
+   "chapter": "",
+   "date": "2026-12-01",
+   "teacher": "Mr. Rohan Shah",
+   "video_url": "",
+   "summary": "The PPS lesson explored ethical dilemmas in the workplace. Students compared consequence-based and duty-based reasoning, worked through a data-privacy case study, and started planning how ethical thinking will feature in their Reflective Project.",
+   "key_points": [
+    "Ethical thinking is one of the five PPS themes in the IBCP core.",
+    "Consequence-based reasoning judges actions by their outcomes; duty-based reasoning judges them by rules and principles.",
+    "Case study: a company deciding whether to sell customer data.",
+    "Your Reflective Project must examine an ethical dilemma linked to your career-related study."
+   ],
+   "transcript": [
+    [
+     "00:30",
+     "In PPS today we look at ethical thinking, one of the five themes of the course."
+    ],
+    [
+     "05:00",
+     "Consequence-based reasoning asks what outcome produces the most good. Duty-based reasoning asks which rules we must never break."
+    ],
+    [
+     "12:20",
+     "Here is our case study: a start-up could sell its customers' data to survive. What should it do?"
+    ],
+    [
+     "21:45",
+     "Many of you argued that consent matters most, which is a duty-based argument."
+    ],
+    [
+     "30:10",
+     "Remember, your Reflective Project must examine an ethical dilemma connected to your career-related study."
+    ],
+    [
+     "36:00",
+     "Homework: write 150 words on a possible ethical dilemma for your Reflective Project."
+    ]
+   ],
+   "seed": true
+  },
+  {
+   "id": "seed-cs1",
+   "section": "*",
+   "subject": "Computer Science",
+   "title": "Python: Lists, Loops and Functions Revision",
+   "chapter": "",
+   "date": "2026-12-02",
+   "teacher": "Mr. Arjun Nair",
+   "video_url": "",
+   "summary": "Mr. Nair revised Python lists, for and while loops, and writing functions with parameters and return values. The class built a small grade-calculator program step by step and discussed common errors such as off-by-one mistakes and infinite loops.",
+   "key_points": [
+    "A for loop repeats over a sequence; a while loop repeats while a condition stays true.",
+    "Functions take parameters and return values; avoid relying on global variables.",
+    "Off-by-one errors usually come from range() limits.",
+    "Every while loop needs a condition that eventually becomes false.",
+    "Homework: finish the grade-calculator with input validation."
+   ],
+   "transcript": [
+    [
+     "00:15",
+     "Today is revision: lists, loops and functions in Python."
+    ],
+    [
+     "04:20",
+     "A for loop repeats over a sequence, like for mark in marks. A while loop repeats while a condition is true."
+    ],
+    [
+     "10:30",
+     "Functions take parameters and return a value. Def average of marks, then return the sum divided by the length."
+    ],
+    [
+     "18:45",
+     "Off-by-one errors usually come from range. Range of 5 gives 0 to 4, not 1 to 5."
+    ],
+    [
+     "26:10",
+     "An infinite loop happens when the while condition never becomes false. Always update the loop variable."
+    ],
+    [
+     "35:00",
+     "For homework, finish the grade-calculator program and add input validation."
+    ]
+   ],
+   "seed": true
+  }
+ ],
+ "uploads": [
+  {
+   "id": "seed-r1",
+   "section": "*",
+   "kind": "Notes",
+   "subject": "Mathematics",
+   "title": "Chain Rule: Class Notes and Worked Examples",
+   "date": "2026-11-30",
+   "teacher": "Mr. Rohan Shah",
+   "tags": [
+    "calculus",
+    "differentiation",
+    "chain rule"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r2",
+   "section": "*",
+   "kind": "Worksheet",
+   "subject": "Mathematics",
+   "title": "Exercise 5C: Chain Rule Practice",
+   "date": "2026-11-30",
+   "teacher": "Mr. Rohan Shah",
+   "tags": [
+    "calculus",
+    "chain rule",
+    "practice"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r3",
+   "section": "*",
+   "kind": "Notes",
+   "subject": "Physics",
+   "title": "Simple Harmonic Motion: Formula Sheet",
+   "date": "2026-11-30",
+   "teacher": "Mrs. Kavita Iyer",
+   "tags": [
+    "shm",
+    "pendulum",
+    "spring",
+    "oscillation"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r4",
+   "section": "*",
+   "kind": "Worksheet",
+   "subject": "Physics",
+   "title": "Pendulum Data-Analysis Worksheet",
+   "date": "2026-11-30",
+   "teacher": "Mrs. Kavita Iyer",
+   "tags": [
+    "shm",
+    "pendulum",
+    "data",
+    "lab"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r5",
+   "section": "*",
+   "kind": "Notes",
+   "subject": "English",
+   "title": "Persuasive Techniques: Ethos, Pathos, Logos",
+   "date": "2026-12-01",
+   "teacher": "Ms. Ananya Rao",
+   "tags": [
+    "rhetoric",
+    "paper 1",
+    "speech"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r6",
+   "section": "*",
+   "kind": "Worksheet",
+   "subject": "English",
+   "title": "Guided Analysis Practice Extract",
+   "date": "2026-12-01",
+   "teacher": "Ms. Ananya Rao",
+   "tags": [
+    "paper 1",
+    "analysis",
+    "practice"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r7",
+   "section": "*",
+   "kind": "Notes",
+   "subject": "Personal and Professional Skills",
+   "title": "PPS Ethical Thinking: Case Study Pack",
+   "date": "2026-12-01",
+   "teacher": "Mr. Rohan Shah",
+   "tags": [
+    "pps",
+    "ethics",
+    "reflective project"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r8",
+   "section": "*",
+   "kind": "Notes",
+   "subject": "Computer Science",
+   "title": "Python Loops and Functions Cheat Sheet",
+   "date": "2026-12-02",
+   "teacher": "Mr. Arjun Nair",
+   "tags": [
+    "python",
+    "loops",
+    "functions",
+    "coding"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r9",
+   "section": "*",
+   "kind": "Worksheet",
+   "subject": "Computer Science",
+   "title": "Grade Calculator Mini-Project",
+   "date": "2026-12-02",
+   "teacher": "Mr. Arjun Nair",
+   "tags": [
+    "python",
+    "project",
+    "practice"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  },
+  {
+   "id": "seed-r10",
+   "section": "*",
+   "kind": "Worksheet",
+   "subject": "Mathematics",
+   "title": "Paper 2 Practice: Differentiation",
+   "date": "2026-11-27",
+   "teacher": "Mr. Rohan Shah",
+   "tags": [
+    "exam",
+    "calculus",
+    "practice paper"
+   ],
+   "filename": "",
+   "path": "",
+   "size": 0,
+   "seed": true
+  }
+ ]
+}

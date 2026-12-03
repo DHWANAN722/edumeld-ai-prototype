@@ -1,0 +1,6 @@
+.streamlit/secrets.toml
+admin_tools/class_codes.local.txt
+local_store/
+__pycache__/
+*.pyc
+.venv/
