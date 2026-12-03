@@ -1,4 +1,21 @@
 {
- "uploads": [],
+ "uploads": [
+  {
+   "id": "9877f03ed6",
+   "section": "G12A",
+   "kind": "Notes",
+   "subject": "Physics",
+   "title": "Smoke Test: SHM Practice Sheet",
+   "date": "2026-12-03",
+   "teacher": "Mrs. Kavita Iyer",
+   "teacher_id": "G12A-T02",
+   "tags": [],
+   "filename": "smoke_shm.pdf",
+   "path": "store/files/G12A/9877f03ed6_smoke_shm.pdf",
+   "size": 5029,
+   "mime": "application/pdf",
+   "created": "2026-12-03T22:57:26.050747+05:30"
+  }
+ ],
  "sessions": []
 }
