@@ -17,5 +17,51 @@
    "created": "2026-12-03T22:57:26.050747+05:30"
   }
  ],
- "sessions": []
+ "sessions": [
+  {
+   "id": "9d48d89222",
+   "section": "G12A",
+   "subject": "Physics",
+   "title": "Smoke Test: Damped Oscillations",
+   "date": "2026-12-03",
+   "teacher": "Mrs. Kavita Iyer",
+   "teacher_id": "G12A-T02",
+   "video_url": "",
+   "summary": "Damping is a force that removes energy from an oscillating system, so the amplitude decreases. Light damping means the system still oscillates while the amplitude decays exponentially. Homework is questions 4 to 9 on damping, due Monday.",
+   "key_points": [
+    "Today we study damped oscillations in physics.",
+    "Damping is a force that removes energy from an oscillating system, so the amplitude decreases.",
+    "Light damping means the system still oscillates while the amplitude decays exponentially.",
+    "Critical damping returns the system to equilibrium in the shortest time without oscillating.",
+    "Car suspension uses critical damping so the ride is smooth."
+   ],
+   "transcript": [
+    [
+     "00:10",
+     "Today we study damped oscillations in physics."
+    ],
+    [
+     "02:00",
+     "Damping is a force that removes energy from an oscillating system, so the amplitude decreases."
+    ],
+    [
+     "05:30",
+     "Light damping means the system still oscillates while the amplitude decays exponentially."
+    ],
+    [
+     "09:00",
+     "Critical damping returns the system to equilibrium in the shortest time without oscillating."
+    ],
+    [
+     "12:00",
+     "Car suspension uses critical damping so the ride is smooth."
+    ],
+    [
+     "15:00",
+     "Homework is questions 4 to 9 on damping, due Monday."
+    ]
+   ],
+   "created": "2026-12-03T22:57:29.142612+05:30"
+  }
+ ]
 }
