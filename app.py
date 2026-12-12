@@ -20,6 +20,7 @@ from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
 from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
                            logo, subject_style)
 from edumeld.mascot import MASCOT
+from edumeld import ibcp
 from edumeld.palettes import THEMES, DEFAULT_THEME, theme_css, swatch_html, resolve as resolve_theme
 from edumeld.player import player_html
 
@@ -27,8 +28,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 IST = ZoneInfo("Asia/Kolkata")
 MAX_MB = 10
 FILE_TYPES = ["pdf", "docx", "png", "jpg", "jpeg", "webp"]
-SUBJECTS = ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Computer Science",
-            "Personal and Professional Skills", "Business Management", "Social Science", "Hindi", "Other"]
+SUBJECTS = ibcp.CRS + ibcp.DP + ibcp.CORE + ["Other"]
 KINDS = ["Notes", "Worksheet", "Slides", "Other"]
 MAX_FAILS, LOCK_SECONDS = 5, 30
 ROLE_NAME = {"student": "Student", "teacher": "Teacher", "parent": "Parent", "admin": "Admin"}
@@ -339,7 +339,31 @@ def login_screen(wide):
 
 
 # ---------------------------------------------------------------- shared data views
+def ibcp_choice(user):
+    """The student's CRS and DP subjects (a parent sees their child's)."""
+    c = profile(learner_id(user)).get("ibcp") or {}
+    if c.get("crs") and c.get("dp") and not ibcp.check(c["crs"], c["dp"]):
+        return c["crs"], c["dp"]
+    return ibcp.default_choice(learner_id(user))
+
+
+def my_subjects(user):
+    crs, dp = ibcp_choice(user)
+    return set([crs] + dp + ibcp.CORE)
+
+
+def for_me(items, user):
+    """Keep what belongs to the student's own subjects, plus anything outside the IBCP list."""
+    mine = my_subjects(user)
+    return [x for x in items if ibcp.norm(x.get("subject", "")) in mine or ibcp.norm(x.get("subject", "")) not in ibcp.ALL]
+
+
 def timetable_for(user, day):
+    if user["role"] in ("student", "parent"):
+        crs, dp = ibcp_choice(user)
+        return ibcp.student_day(crs, dp, day)
+    if user["role"] == "teacher" and ibcp.norm(user.get("subject") or "") in ibcp.ALL:
+        return ibcp.teacher_day(user["subject"], day)
     tt = demo()["timetable"]
     if user["role"] == "teacher":
         out = []
@@ -1020,6 +1044,35 @@ def page_search(user, ctx):
                     go(target[1])
 
 
+def subject_settings(user):
+    """Lets a student set their IBCP choice; the timetable and class feed follow it."""
+    crs, dp = ibcp_choice(user)
+    H('<div class="card-h" style="margin-top:8px"><h3>My IBCP subjects</h3></div>')
+    st.caption("Your timetable, sessions, notes and homework follow these. PPS, RP, LCS, community engagement, "
+               "SAC and library are for everyone.")
+    with st.form("ibcp_form"):
+        c = st.selectbox("Career-related study", ibcp.CRS, index=ibcp.CRS.index(crs))
+        picks = st.multiselect("DP subjects (two or three)", ibcp.DP, default=dp,
+                               format_func=lambda x: f"{x}  ·  block {ibcp.block_of(x)}")
+        st.caption("Subjects in the same block are taught at the same time, so pick one per block. "
+                   "Block A: " + ", ".join(ibcp.BLOCKS["A"]) + ". Block B: " + ", ".join(ibcp.BLOCKS["B"]) +
+                   ". Block C: " + ", ".join(ibcp.BLOCKS["C"]) + ".")
+        ok = st.form_submit_button("Save my subjects", type="primary", use_container_width=True)
+    if ok:
+        problem = ibcp.check(c, picks)
+        if problem:
+            st.error(problem)
+        else:
+            def fn(m):
+                m.setdefault("profiles", {}).setdefault(user["id"], {})["ibcp"] = {"crs": c, "dp": picks}
+            try:
+                save_meta(fn, f"Subjects for {user['id']}")
+                ss["flash"] = "Saved. Your timetable now follows your subjects."
+                st.rerun()
+            except StoreError as e:
+                st.error(f"Couldn't save just now: {e}")
+
+
 def colour_settings(user):
     """Settings section where the user picks the app's colour scheme. Applies straight away."""
     cur = user_theme(user["id"])
@@ -1048,6 +1101,8 @@ def page_profile(user, ctx):
       f'<small>{ROLE_NAME[user["role"]]} · {esc(user["section_name"])}</small></div></div></div>')
     if ss.get("flash"):
         st.success(ss.pop("flash"))
+    if user["role"] == "student":
+        subject_settings(user)
     colour_settings(user)
     H('<h3 style="margin:22px 0 6px">Profile</h3>')
     with st.form("profile_form"):
@@ -1371,6 +1426,8 @@ def main():
         ss["page"] = "Dashboard"
     ss["nav"] = ss["page"]
     sessions, uploads, assigns = class_data(user["section"])
+    if user["role"] in ("student", "parent"):
+        sessions, uploads, assigns = for_me(sessions, user), for_me(uploads, user), for_me(assigns, user)
     ctx = {"sessions": sessions, "uploads": uploads, "assigns": assigns, "wide": wide}
     if wide:
         with st.sidebar:

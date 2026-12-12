@@ -26,13 +26,26 @@ SUBJECT_STYLE = {  # subject -> (emoji, colour, soft tint)
     "Computer Science": ("💻", "#1C6E7E", "#E2F2F4"),
     "Personal and Professional Skills": ("🤝", "#7E5A1E", "#F7EEDD"),
     "Business Management": ("💼", "#5A4A8C", "#EEEBF7"),
+    "English Language & Literature": ("📖", "#A9502F", "#FBEDE5"),
+    "Psychology": ("🧠", "#8C3B6E", "#F7E8F1"),
+    "Economics": ("📈", "#2C5AA0", "#E7EEF8"),
+    "Artificial Intelligence": ("🤖", "#1C6E7E", "#E2F2F4"),
+    "Business Administration": ("🗂️", "#5A4A8C", "#EEEBF7"),
+    "Design": ("🎨", "#B0452F", "#FBEAE4"),
+    "Reflective Project": ("🪞", "#7E5A1E", "#F7EEDD"),
+    "Language & Cultural Studies": ("🗣️", "#A23B4B", "#FBEAED"),
+    "Community Engagement": ("🌱", "#2F7A3A", "#E6F4E8"),
+    "Student Activity Club": ("🎯", "#C2410C", "#FDEBDD"),
+    "Library": ("📚", "#6B4E2E", "#F4ECE2"),
+    "Study period": ("☕", "#5A5341", "var(--track)"),
     "Other": ("📄", "#5A5341", "var(--track)"),
 }
 KIND_ICON = {"Notes": "📝", "Worksheet": "✏️", "Slides": "🖥️", "Other": "📄"}
 
 
 def subject_style(subject):
-    return SUBJECT_STYLE.get(subject, SUBJECT_STYLE["Other"])
+    from edumeld.ibcp import norm
+    return SUBJECT_STYLE.get(subject) or SUBJECT_STYLE.get(norm(subject), SUBJECT_STYLE["Other"])
 
 
 CREST = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" '
