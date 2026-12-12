@@ -12,7 +12,7 @@ Each scheme sets the CSS variables the app's stylesheet (theme.py) is built on:
 from edumeld.handdrawn import tomato as _hd_tomato, inner as _hd_inner
 _KT = '<defs><g id="kt">' + _hd_inner(_hd_tomato("baby")) + '</g></defs>'
 
-DEFAULT_THEME = "Sky blue and tangerine"
+DEFAULT_THEME = "Midnight with sky blue"
 
 THEMES = {
     "Sky blue and tangerine": dict(bg="#CFE6FF", surf="#F3F9FF", ink="#0A2547", muted="#3D5A80", pri="#1652D6", onpri="#FFFFFF",
@@ -56,7 +56,7 @@ ALIASES = {
     "sunset": "Sunset orange", "orange": "Sunset orange",
     "midnight": "Midnight with sky blue", "dark": "Midnight with sky blue", "night": "Midnight with sky blue",
     "ocean": "Ocean night", "forest": "Forest night", "gold": "Classic gold", "classic": "Classic gold",
-    "light": "Sky blue and tangerine", "default": "Sky blue and tangerine", "bright": "Sunset orange", "warm": "Sunset orange",
+    "light": "Sky blue and tangerine", "default": "Midnight with sky blue", "bright": "Sunset orange", "warm": "Sunset orange",
     "calm": "Mint and berry", "red": "Rose and teal", "navy": "Midnight with sky blue", "black": "Midnight with sky blue",
 }
 
