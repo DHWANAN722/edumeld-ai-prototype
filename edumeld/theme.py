@@ -1,4 +1,4 @@
-"""EduMeld AI 'Gold Edition' design for the Streamlit pilot.
+"""Ketchup design for the Streamlit pilot.
 
 Gold and white, a serif display face (Playfair Display) over a clean sans (Manrope), an onyx phone mock-up with a
 gold rim, and small-caps annotation labels in the corners. Two views:
@@ -41,7 +41,7 @@ CREST = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="cu
 
 
 def logo(sub="Pilot"):
-    return (f'<div class="em-logo"><span class="em-mark">{CREST}</span><span><b>EduMeld</b><i> AI</i>'
+    return (f'<div class="em-logo"><span class="em-mark">{CREST}</span><span><b>Ketchup</b>'
             f'<small>{sub}</small></span></div>')
 
 
@@ -327,3 +327,88 @@ BASE_CSS = BASE_CSS.replace("</style>", """
   .st-key-navbox { width: calc(100% + 36px) !important; max-width: none !important; }
 }
 </style>""")
+
+
+# Motion and touch feedback: buttons with depth that press in, cards that lift, content that eases in.
+FX_CSS = """<style>
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes k-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes k-pop{0%{opacity:0;transform:translateY(8px) scale(.94)}70%{transform:scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes k-float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-10px,8px) rotate(8deg)}}
+@keyframes k-shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes k-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.stApp{-webkit-tap-highlight-color:transparent}
+.stApp :is(h1,h2,h3){font-weight:800;letter-spacing:-.025em}
+
+/* entrance */
+.card,.kpi,.hero,.ai-head,.splash,.how,.callout{animation:k-rise .45s var(--ease) both}
+.kpis .kpi:nth-child(2){animation-delay:.05s}.kpis .kpi:nth-child(3){animation-delay:.1s}.kpis .kpi:nth-child(4){animation-delay:.15s}
+.bubble,.st-key-chips .stButton{animation:k-pop .4s var(--spring) both}
+
+/* cards respond to touch and hover */
+.card,.kpi{transition:transform .25s var(--spring),box-shadow .25s var(--ease),border-color .2s}
+.card:hover,.kpi:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pri) 45%,var(--line));
+  box-shadow:0 14px 34px color-mix(in srgb,var(--pri) 18%,transparent),0 2px 0 color-mix(in srgb,var(--pri) 25%,transparent)}
+.card:active,.kpi:active{transform:translateY(0) scale(.99)}
+.row{transition:background .2s,padding .2s;border-radius:12px}
+.row:hover{background:color-mix(in srgb,var(--psoft) 70%,transparent);padding-left:8px;padding-right:8px}
+.kpi b{display:inline-block;transition:transform .3s var(--spring)} .kpi:hover b{transform:scale(1.08)}
+
+/* buttons with depth that press in */
+.stButton > button,.stDownloadButton > button,[data-testid="stFormSubmitButton"] > button,[data-testid="stPopover"] button,[data-testid="stLinkButton"] a{
+  min-height:46px;border-radius:14px!important;font-weight:700;border:2px solid var(--line)!important;background:var(--surf)!important;
+  box-shadow:0 4px 0 color-mix(in srgb,var(--line) 80%,var(--ink) 20%)!important;transform:translateY(0);
+  transition:transform .12s var(--ease),box-shadow .12s var(--ease),border-color .15s,background .15s!important}
+.stButton > button:hover,.stDownloadButton > button:hover,[data-testid="stFormSubmitButton"] > button:hover,[data-testid="stLinkButton"] a:hover{
+  transform:translateY(-2px);border-color:var(--pri)!important;box-shadow:0 6px 0 color-mix(in srgb,var(--pri) 55%,var(--ink) 10%)!important}
+.stButton > button:active,.stDownloadButton > button:active,[data-testid="stFormSubmitButton"] > button:active,[data-testid="stLinkButton"] a:active{
+  transform:translateY(4px);box-shadow:0 0 0 transparent!important;transition-duration:.05s!important}
+.stApp button[data-testid="stBaseButton-primary"],.stApp button[data-testid="stBaseButton-primaryFormSubmit"]{
+  background:var(--acc)!important;border-color:var(--acc)!important;color:var(--onacc)!important;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 62%,#000)!important;position:relative;overflow:hidden}
+.stApp button[data-testid="stBaseButton-primary"]::after,.stApp button[data-testid="stBaseButton-primaryFormSubmit"]::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  background-size:200% 100%;opacity:0;transition:opacity .2s}
+.stApp button[data-testid="stBaseButton-primary"]:hover::after,.stApp button[data-testid="stBaseButton-primaryFormSubmit"]:hover::after{opacity:1;animation:k-shine 1s var(--ease)}
+.stApp button[data-testid="stBaseButton-primary"]:hover,.stApp button[data-testid="stBaseButton-primaryFormSubmit"]:hover{
+  box-shadow:0 7px 0 color-mix(in srgb,var(--acc) 62%,#000)!important;filter:none}
+.stApp button[data-testid="stBaseButton-primary"]:active,.stApp button[data-testid="stBaseButton-primaryFormSubmit"]:active{
+  transform:translateY(5px);box-shadow:0 0 0 transparent!important}
+.stButton > button:disabled{opacity:.75;transform:none!important;box-shadow:none!important;border-style:dashed!important}
+.stApp button:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 60%,transparent)!important;outline-offset:2px}
+.st-key-chips .stButton > button{min-height:38px;box-shadow:0 3px 0 color-mix(in srgb,var(--pri) 35%,transparent)!important}
+
+/* navigation pills */
+.st-key-navbox [data-testid="stRadioOption"],section[data-testid="stSidebar"] [data-testid="stRadioOption"]{transition:transform .2s var(--spring),background .2s,box-shadow .2s;cursor:pointer}
+.st-key-navbox [data-testid="stRadioOption"]:hover,section[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover{transform:translateY(-2px);background:var(--psoft)}
+.st-key-navbox [data-testid="stRadioOption"]:active,section[data-testid="stSidebar"] [data-testid="stRadioOption"]:active{transform:scale(.95)}
+.st-key-navbox [data-testid="stRadioOption"][data-selected="true"]{box-shadow:0 4px 14px color-mix(in srgb,var(--pri) 40%,transparent)}
+.st-key-navbox [data-testid="stRadioOption"][data-selected="true"] p{color:var(--onpri)!important}
+
+/* hero with personality */
+.hero{box-shadow:0 18px 40px color-mix(in srgb,var(--pri) 30%,transparent),inset 0 -4px 0 color-mix(in srgb,#000 18%,transparent)}
+.hero:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;
+  background:var(--acc);opacity:.9;animation:k-float 9s ease-in-out infinite}
+.hero .eyebrow,.hero-stats b{color:var(--onpri)!important}
+.hero h2 em{color:var(--onpri);font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 85%,transparent) 62%)}
+.hero-stats div{transition:transform .25s var(--spring),background .2s}
+.hero-stats div:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--onpri) 16%,transparent)}
+.ai-head .live{animation:k-pulse 1.8s infinite}
+
+/* sign-in screen */
+.splash h1 em{font-style:normal;background:none;color:var(--ink);position:relative;display:inline-block}
+.splash h1 em:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--acc);opacity:.85;z-index:-1;border-radius:6px;
+  transform-origin:left;animation:k-rise .6s .2s var(--ease) both}
+.pill{transition:transform .2s var(--spring),background .2s,border-color .2s;cursor:default}
+.pill:hover{transform:translateY(-2px) rotate(-1deg);background:var(--psoft);border-color:var(--pri)}
+.em-mark{transition:transform .35s var(--spring)} .em-logo:hover .em-mark{transform:rotate(-12deg) scale(1.08)}
+
+/* chat */
+.bubble{transition:transform .2s var(--spring)} .bubble:hover{transform:scale(1.01)}
+.bubble.me{border-radius:20px 20px 6px 20px!important;box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 30%,transparent)}
+
+/* inputs */
+[data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div{border-width:2px!important;transition:border-color .2s,box-shadow .2s}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>"""

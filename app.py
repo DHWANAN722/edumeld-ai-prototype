@@ -1,4 +1,4 @@
-"""EduMeld AI pilot: Gold Edition. Streamlit app for students, teachers, parents and school admin (class-code login)."""
+"""Ketchup school app pilot. Streamlit app for students, teachers, parents and school admin (class-code login)."""
 import datetime as dt
 import hashlib
 import hmac
@@ -16,7 +16,7 @@ from edumeld import llm
 from edumeld.assistant import answer, short_summary, fmt_date
 from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
-from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
+from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
                            logo, subject_style)
 from edumeld.palettes import THEMES, DEFAULT_THEME, theme_css, swatch_html, resolve as resolve_theme
 from edumeld.player import player_html
@@ -34,7 +34,7 @@ CODE_ROLES = {"STU": "student", "TCH": "teacher", "PAR": "parent", "ADM": "admin
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 DEFAULT_AVATAR = {"student": "🎓", "teacher": "📚", "parent": "🌿", "admin": "🦉"}
 
-st.set_page_config(page_title="EduMeld AI · Gold Edition", page_icon="🎓", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Ketchup", page_icon="🍅", layout="wide", initial_sidebar_state="expanded")
 ss = st.session_state
 
 
@@ -218,7 +218,7 @@ def go(page):
 
 def footer():
     where = "GitHub data branch" if get_store().kind == "github" else "local disk (development mode)"
-    H(f'<div class="em-footer">EduMeld AI · Gold Edition · Pilot for {esc(config().get("school", ""))}<br>'
+    H(f'<div class="em-footer">Ketchup · Pilot for {esc(config().get("school", ""))}<br>'
       f'Timetable, attendance and some assignments are demo data · AI features are scripted · Storage: {where}</div>')
 
 
@@ -268,7 +268,7 @@ def roster(section, role):
 
 def login_screen(wide):
     cfg = config()
-    splash = (logo("Gold Edition · Pilot") +
+    splash = (logo("School pilot") +
               '<div class="splash"><h1>One connected school.<em>No lesson left behind.</em></h1>'
               '<p class="lead">Recorded lessons, notes, homework, timetable and catch-up in one place, with an AI assistant '
               f'that finds anything in seconds. Pilot for {esc(cfg.get("school", ""))}, Ahmedabad.</p>'
@@ -320,7 +320,7 @@ def login_screen(wide):
             with st.form("name_form"):
                 idx = st.selectbox("Who are you?", range(len(people)), format_func=lambda i: people[i]["label"], index=None,
                                    placeholder="Choose your name")
-                go_ = st.form_submit_button("Enter EduMeld", type="primary", use_container_width=True)
+                go_ = st.form_submit_button("Enter Ketchup", type="primary", use_container_width=True)
             if go_:
                 if idx is None:
                     st.warning("Please choose your name first.")
@@ -473,8 +473,8 @@ def page_dashboard(user, ctx):
     acts = {"teacher": [("⬆️ Upload notes", "Upload materials"), ("🎙️ Add a session", "Add session"), ("📝 Set homework", "Assignments")],
             "student": [("🕑 What did I miss?", "What did I miss?"), ("📚 Notes library", "Notes & worksheets"), ("🗓️ Timetable", "Timetable")],
             "parent": [("🕑 Catch-up", "What did I miss?"), ("📝 Homework status", "Assignments"), ("🗓️ Timetable", "Timetable")]}[role]
-    for i, (label, target) in enumerate(acts + [("✨ Ask EduMeld AI", "Ask EduMeld AI")]):
-        if q[i % len(q)].button(label, use_container_width=True, key=f"qa_{i}", type="primary" if target == "Ask EduMeld AI" else "secondary"):
+    for i, (label, target) in enumerate(acts + [("✨ Ask Ketchup AI", "Ask Ketchup AI")]):
+        if q[i % len(q)].button(label, use_container_width=True, key=f"qa_{i}", type="primary" if target == "Ask Ketchup AI" else "secondary"):
             go(target)
 
 
@@ -866,12 +866,12 @@ def ai_reply(prompt, user, ctx, chat):
 def page_assistant(user, ctx):
     sessions, uploads, assigns = ctx["sessions"], ctx["uploads"], ctx["assigns"]
     live = bool(gemini_key())
-    page_head("Ask EduMeld AI", "Ask anything: your lessons, homework, timetable, or any topic you want explained or quizzed on."
+    page_head("Ask Ketchup AI", "Ask anything: your lessons, homework, timetable, or any topic you want explained or quizzed on."
               if live else "Scripted pilot assistant over your class's real sessions, notes, homework and timetable.", "Assistant")
-    H('<div class="ai-head"><div class="ico">✨</div><div><b>EduMeld AI</b><small><span class="live"></span>Your school assistant · '
+    H('<div class="ai-head"><div class="ico">✨</div><div><b>Ketchup AI</b><small><span class="live"></span>Your school assistant · '
       + ("powered by Gemini" if live else "scripted") + '</small></div></div>')
     if not live:
-        st.warning("EduMeld AI isn't connected to Gemini yet, so it can only answer simple questions about lessons. "
+        st.warning("Ketchup AI isn't connected to Gemini yet, so it can only answer simple questions about lessons. "
                    "Add GEMINI_API_KEY in the app's Secrets on Streamlit, then reboot the app.")
     chat = ss.setdefault("chat", [])
     if not chat:
@@ -885,7 +885,7 @@ def page_assistant(user, ctx):
                 picked = s
     with st.form("ask_form", clear_on_submit=True):
         c1, c2 = st.columns([4, 1.4], vertical_alignment="bottom")
-        typed = c1.text_input("Message", placeholder="Ask EduMeld AI…", key="ask_text", label_visibility="collapsed")
+        typed = c1.text_input("Message", placeholder="Ask Ketchup AI…", key="ask_text", label_visibility="collapsed")
         sent = c2.form_submit_button("Send", type="primary", use_container_width=True)
     prompt = (typed.strip() if sent and typed.strip() else None) or picked
     if prompt:
@@ -923,7 +923,7 @@ def page_assistant(user, ctx):
             H(f'<div class="bubble me">{esc(m["content"])}</div>')
         else:
             with st.container(key=f"card_bot_{i}"):
-                H('<span class="bubble-who">✨ EduMeld AI</span>')
+                H('<span class="bubble-who">✨ Ketchup AI</span>')
                 st.markdown(m["content"])
     if len(chat) > 1 and st.button("Clear chat"):
         ss["chat"] = []
@@ -965,7 +965,7 @@ def page_search(user, ctx):
     res.sort(key=lambda r: -r[0])
     st.caption(f"{len(res)} result(s)")
     if not res:
-        st.info("No matches. Try a subject, topic or teacher name, or ask EduMeld AI.")
+        st.info("No matches. Try a subject, topic or teacher name, or ask Ketchup AI.")
     for i, (_, kind, icon, title, sub, target) in enumerate(res[:25]):
         with st.container(key=f"card_sr_{i}"):
             H(row(icon_box(icon), title, esc(sub), f'<span class="badge">{esc(kind)}</span>'))
@@ -982,7 +982,7 @@ def colour_settings(user):
     """Settings section where the user picks the app's colour scheme. Applies straight away."""
     cur = user_theme(user["id"])
     H('<h3 style="margin:18px 0 2px">Colours</h3><p style="color:var(--muted);margin:0 0 10px">'
-      'Pick a colour scheme for the whole app. You can also ask EduMeld AI, for example <i>“make it dark”</i>.</p>')
+      'Pick a colour scheme for the whole app. You can also ask Ketchup AI, for example <i>“make it dark”</i>.</p>')
     names = list(THEMES)
     for i in range(0, len(names), 2):
         cols = st.columns(2)
@@ -1000,7 +1000,7 @@ def colour_settings(user):
 
 
 def page_profile(user, ctx):
-    page_head("Profile", "Make EduMeld yours: name, avatar, colours and notifications.", "Settings")
+    page_head("Profile", "Make Ketchup yours: name, avatar, colours and notifications.", "Settings")
     p = profile(user["id"])
     H(f'<div class="card"><div class="row" style="border:0">{avatar(user, 52)}<div class="t"><b>{esc(display_name(user))}</b>'
       f'<small>{ROLE_NAME[user["role"]]} · {esc(user["section_name"])}</small></div></div></div>')
@@ -1097,7 +1097,7 @@ def read_transcript_file(f):
 
 
 def page_add_session(user, ctx):
-    page_head("Add a session", "Paste the transcript or upload a .txt/.srt/.vtt file. EduMeld writes the AI summary and key points.", "Teacher tools")
+    page_head("Add a session", "Paste the transcript or upload a .txt/.srt/.vtt file. Ketchup writes the AI summary and key points.", "Teacher tools")
     with st.form("session_form", clear_on_submit=True):
         title = st.text_input("Session title", placeholder="e.g. Simple Harmonic Motion")
         c1, c2 = st.columns(2)
@@ -1146,13 +1146,13 @@ def delete_item(kind, item):
 
 # ---------------------------------------------------------------- shell
 PAGES = {
-    "student": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Notes & worksheets", "Sessions", "Ask EduMeld AI", "Profile"],
-    "teacher": ["Dashboard", "Upload materials", "Add session", "Assignments", "Timetable", "Notes & worksheets", "Sessions", "Ask EduMeld AI", "Profile"],
-    "parent": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Sessions", "Ask EduMeld AI", "Profile"],
+    "student": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Notes & worksheets", "Sessions", "Ask Ketchup AI", "Profile"],
+    "teacher": ["Dashboard", "Upload materials", "Add session", "Assignments", "Timetable", "Notes & worksheets", "Sessions", "Ask Ketchup AI", "Profile"],
+    "parent": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Sessions", "Ask Ketchup AI", "Profile"],
     "admin": ["Dashboard", "Sections & codes", "Consent log", "Notes & worksheets", "Sessions", "Profile"],
 }
 PAGE_FN = {"Dashboard": page_dashboard, "Timetable": page_timetable, "Assignments": page_assignments, "What did I miss?": page_missed,
-           "Notes & worksheets": page_library, "Sessions": page_sessions, "Ask EduMeld AI": page_assistant, "Profile": page_profile,
+           "Notes & worksheets": page_library, "Sessions": page_sessions, "Ask Ketchup AI": page_assistant, "Profile": page_profile,
            "Upload materials": page_upload, "Add session": page_add_session, "Sections & codes": page_sections, "Consent log": page_consent}
 PAGE_NOTES = {  # corner annotations: what each screen shows
     "Dashboard": ("Home", ["Greeting, date and live counts", "Today's classes with the live period", "Catch-up alert after an absence", "Latest sessions, notes and notices"]),
@@ -1161,7 +1161,7 @@ PAGE_NOTES = {  # corner annotations: what each screen shows
     "What did I miss?": ("Smart Absence Recovery", ["Pick the days away", "AI summary per lesson", "Notes and homework in one plan", "Progress ticks"]),
     "Notes & worksheets": ("Library", ["Search by title, topic or tag", "Subject and type filters", "Open and download files"]),
     "Sessions": ("Recorded sessions", ["Video player mock-up with captions", "Scripted AI summary", "Ask-this-lesson Q&A", "Full transcript"]),
-    "Ask EduMeld AI": ("AI assistant", ["Finds notes and lessons", "Answers from transcripts", "Homework and timetable answers", "Navigates the app"]),
+    "Ask Ketchup AI": ("AI assistant", ["Finds notes and lessons", "Answers from transcripts", "Homework and timetable answers", "Navigates the app"]),
     "Profile": ("Profile", ["Display name and avatar", "Accent colour", "Notification choices"]),
     "Upload materials": ("Teacher upload", ["PDF, DOCX and images", "Consent tick-box required", "Visible to the class at once"]),
     "Add session": ("Add a session", ["Paste or upload a transcript", "Auto AI summary and key points", "Optional session link"]),
@@ -1228,7 +1228,7 @@ PARENT_JS = r"""
   // Ctrl+K / Cmd+K focuses the global search bar.
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
-      var i = document.querySelector('input[aria-label="Search EduMeld"]');
+      var i = document.querySelector('input[aria-label="Search Ketchup"]');
       if (i) { e.preventDefault(); i.focus(); i.select(); }
     }
   });
@@ -1251,7 +1251,7 @@ def top_bar(user, ctx):
         c0, c1, c2, c3 = st.columns([0.95, 4.6, 1.25, 1.15], vertical_alignment="center", gap="small")
         c0.markdown(f'<span class="em-mark">{CREST}</span>', unsafe_allow_html=True)
         with c1.container(key="gsearch_box"):
-            st.text_input("Search EduMeld", placeholder="Search or jump to…   Ctrl K", key="gsearch", label_visibility="collapsed", on_change=open_search)
+            st.text_input("Search Ketchup", placeholder="Search or jump to…   Ctrl K", key="gsearch", label_visibility="collapsed", on_change=open_search)
         notes = notifications(user, ctx["sessions"], ctx["uploads"], ctx["assigns"])
         read = ss.setdefault("read_notifs", set())
         unread = [n for n in notes if n["id"] not in read]
@@ -1287,6 +1287,7 @@ def main():
       '.st-key-viewbar{right:' + ('120px' if wide else '22px') + '!important}</style>')
     user = ss.get("user")
     H(theme_css(user_theme(user["id"]) if user else DEFAULT_THEME))
+    H(FX_CSS)
     if not wide:
         status_bar()
     view_bar()
@@ -1304,7 +1305,7 @@ def main():
     ctx = {"sessions": sessions, "uploads": uploads, "assigns": assigns, "wide": wide}
     if wide:
         with st.sidebar:
-            H(logo("Gold Edition · Pilot"))
+            H(logo("School pilot"))
             H(f'<div class="sb-card"><div class="row" style="border:0;padding:0">{avatar(user)}<div class="t"><b>{esc(display_name(user))}</b>'
               f'<small>{ROLE_NAME[user["role"]]} · {esc(user["section_name"])}</small></div></div></div><div class="sb-label">{ROLE_NAME[user["role"]]} portal</div>')
             with st.container(key="navbox"):

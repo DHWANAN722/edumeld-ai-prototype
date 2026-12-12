@@ -1,4 +1,4 @@
-"""EduMeld's AI assistant, backed by Google's Gemini API.
+"""Ketchup's AI assistant, backed by Google's Gemini API.
 
 The assistant answers anything the user types. It is given the user's own class
 data (timetable, homework, lessons with transcripts, notes, announcements and
@@ -102,7 +102,7 @@ def build_context(user, today, now_hm, week, sessions, uploads, assigns, announc
     return "\n\n".join(parts)
 
 
-SYSTEM = """You are EduMeld, the friendly AI assistant inside the EduMeld school app used by {school}.
+SYSTEM = """You are Ketchup AI, the friendly AI assistant inside the Ketchup school app used by {school}.
 You talk with {name}, {who}. Reply in the language they write in.
 
 What you do:

@@ -1,4 +1,4 @@
-"""Ask EduMeld AI: a scripted assistant that matches intents and keywords over the REAL stored data.
+"""Ask Ketchup AI: a scripted assistant that matches intents and keywords over the REAL stored data.
 
 No paid API is used. See `gemini_hook` below for the optional, off-by-default LLM plug-in point.
 """
@@ -79,7 +79,7 @@ def on_date(items, d):
 def gemini_hook(question, context_text, secrets):
     """=== OPTIONAL GEMINI HOOK (off by default) ===
     To switch on: add GEMINI_API_KEY and ENABLE_GEMINI = true to the app's Streamlit secrets.
-    It only rephrases an answer from the context found in EduMeld's own data. Returns None when off or on error,
+    It only rephrases an answer from the context found in Ketchup's own data. Returns None when off or on error,
     and the scripted answer is used instead."""
     try:
         key = secrets.get("GEMINI_API_KEY") if secrets else None
@@ -87,7 +87,7 @@ def gemini_hook(question, context_text, secrets):
             return None
         import requests
         model = secrets.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
-        prompt = ("You are EduMeld AI, a school catch-up assistant. Answer the student's question in under 120 words "
+        prompt = ("You are Ketchup AI, a school catch-up assistant. Answer the student's question in under 120 words "
                   "using ONLY this class data. If the data does not answer it, say so.\n\nCLASS DATA:\n"
                   f"{context_text[:6000]}\n\nQUESTION: {question}")
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
