@@ -133,7 +133,7 @@ hr{border-color:var(--line)!important}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block;font-weight:700;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .t small{display:block;color:var(--ink-3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row.now{background:linear-gradient(90deg,var(--gold-soft),transparent);border-radius:12px;padding-left:8px;margin-left:-8px}
+.card .row.now{background:linear-gradient(90deg,var(--gold-soft),transparent);border-radius:12px;padding-left:8px;margin-left:-8px}
 .sic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:17px}
 .time{font-size:11.5px;font-weight:800;color:var(--ink-2);width:44px;flex:none;line-height:1.25}
 .empty{color:var(--ink-3);font-size:13px;padding:8px 0}
@@ -481,11 +481,11 @@ COMIC_CSS = """<style>
 .card-h h3{font-family:var(--comic)!important;font-weight:400!important;font-size:19px!important;letter-spacing:.04em;color:#14110B!important;
   background:#FFE66B;border:2px solid var(--pen);padding:1px 9px 0;rotate:-1.2deg;box-shadow:2px 2px 0 var(--pen)}
 .card-h .sub{font-family:var(--hand);font-size:17px;font-weight:700;color:#4A5370}
-.row{border-bottom:1.5px dashed #B9C4DC}
-.row .t b{font-family:var(--hand);font-size:20px;font-weight:700;line-height:1.05;color:#1B2440}
-.row .t small{color:#5E6683}
+.card .row{border-bottom:1.5px dashed #B9C4DC}
+.card .row .t b{font-family:var(--hand);font-size:20px;font-weight:700;line-height:1.05;color:#1B2440}
+.card .row .t small{color:#5E6683}
 .row.now{background:linear-gradient(transparent 52%,#FFE66B 52%)!important;border-radius:0}
-.row .sic{border:2px solid var(--pen);border-radius:10px 6px 11px 7px;box-shadow:2px 2px 0 var(--pen)}
+.card .row .sic{border:2px solid var(--pen);border-radius:10px 6px 11px 7px;box-shadow:2px 2px 0 var(--pen)}
 .badge{border:1.5px solid var(--pen)!important;rotate:-2deg;font-weight:800}
 .empty{font-family:var(--hand);font-size:20px;color:#4A5370}
 .kpi small{font-family:var(--comic);font-weight:400;letter-spacing:.06em;font-size:13px;color:#1B2440}
