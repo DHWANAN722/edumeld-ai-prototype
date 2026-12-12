@@ -9,6 +9,8 @@ Each scheme sets the CSS variables the app's stylesheet (theme.py) is built on:
   onacc  text on acc              line   borders
   dark   True for dark schemes
 """
+from edumeld.handdrawn import tomato as _hd_tomato, inner as _hd_inner
+_KT = '<defs><g id="kt">' + _hd_inner(_hd_tomato("baby")) + '</g></defs>'
 
 DEFAULT_THEME = "Sky blue and tangerine"
 
@@ -157,10 +159,7 @@ def doodles(name, opacity=0.62):
             f'font-size="15" font-weight="700" fill="{fg}">{_esc(text)}</text></g>')
     star = lambda x, y, s, c: (f'<path transform="translate({x} {y}) scale({s})" d="M12 0l3.5 8 8.5 1-6.4 5.8 1.8 8.4L12 18.9 4.6 23.2l1.8-8.4L0 9l8.5-1z" '
                                f'fill="{c}" stroke="{ink}" stroke-width="1.6" stroke-linejoin="round"/>')
-    tom = lambda x, y, r: (f'<g transform="translate({x} {y})"><circle r="{r}" fill="#E8352B" stroke="{ink}" stroke-width="2"/>'
-                           f'<path d="M-{r*.5} -{r*.85} q{r*.5} {r*.45} {r} 0 q-{r*.2} -{r*.5} -{r*.5} -{r*.45}z" fill="#3BA34A" stroke="{ink}" stroke-width="1.5"/>'
-                           f'<circle cx="-{r*.35}" cy="-{r*.1}" r="{r*.12}" fill="{ink}"/><circle cx="{r*.35}" cy="-{r*.1}" r="{r*.12}" fill="{ink}"/>'
-                           f'<path d="M-{r*.3} {r*.25} q{r*.3} {r*.3} {r*.6} 0" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/></g>')
+    tom = lambda x, y, r: (f'<use href="#kt" transform="translate({x} {y}) scale({r * 1.05 / 37:.3f}) translate(-50 -59)"/>')
     extras = [
         star(330, 96, 1, t["acc"]), star(40, 230, .8, t["pri"]), star(360, 520, .9, t["pri"]), star(200, 610, .7, t["acc"]),
         tom(360, 30, 16), tom(70, 150, 12), tom(330, 300, 14), tom(160, 500, 11),
@@ -171,6 +170,6 @@ def doodles(name, opacity=0.62):
         f'<path d="M-6 8 q-14 6 -26 -2" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="4 5"/></g>',
         f'<text x="300" y="262" font-family="Trebuchet MS,sans-serif" font-size="30" font-weight="900" fill="{t["acc"]}" stroke="{ink}" stroke-width="1.5" transform="rotate(12 300 262)">A+</text>',
     ]
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="640" viewBox="0 0 420 640">'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="640" viewBox="0 0 420 640">{_KT}'
            f'<g opacity="{opacity}">{"".join(extras)}{"".join(parts)}</g></svg>')
-    return "data:image/svg+xml," + quote(svg)
+    return "data:image/svg+xml," + quote(svg, safe=" ,.-/=:")

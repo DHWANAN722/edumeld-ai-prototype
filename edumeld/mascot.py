@@ -34,8 +34,8 @@ def data_uri(svg):
 
 def tile(opacity=0.09):
     """A loose pattern of little tomatoes for backgrounds."""
-    t = tomato("baby").replace('<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">', "").replace("</svg>", "")
-    t = t.replace('id="gbaby"', 'id="gt"').replace("url(#gbaby)", "url(#gt)")
+    from edumeld.handdrawn import tomato as _hd, inner
+    t = inner(_hd("baby"))
     return data_uri(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" opacity="{opacity}">'
         f'<g transform="translate(14 18) scale(.3) rotate(-12 50 50)">{t}</g>'
