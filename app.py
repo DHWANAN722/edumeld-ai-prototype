@@ -1084,13 +1084,14 @@ def page_assistant(user, ctx):
 
 
 def page_search(user, ctx):
+    if ss.pop("clear_search", False):
+        ss["gsearch"] = ""
+    page_head("Find anything", "Sessions, transcripts, notes, homework, your timetable and pages.", "Search · Ctrl K")
+    with st.container(key="gsearch_box"):
+        st.text_input("Search Ketchup", placeholder="Try a subject, topic or teacher", key="gsearch", label_visibility="collapsed")
     q = (ss.get("gsearch") or "").strip()
-    page_head(f"Search: “{q}”" if q else "Search", "Results across sessions, transcripts, notes, homework, timetable and pages.", "Global search · Ctrl K")
-    if st.button("✕ Close search", key="close_search"):
-        ss["search_open"] = False
-        ss["clear_search"] = True
-        st.rerun()
     if not q:
+        H('<div class="empty" style="margin-top:8px">Type something above. Ctrl K brings you here from anywhere.</div>')
         return
     res = []
     for p in pages_for(user):
@@ -1129,6 +1130,19 @@ def page_search(user, ctx):
                     go("Sessions")
                 elif target[1] in pages_for(user):
                     go(target[1])
+
+
+def page_news(user, ctx):
+    notes = notifications(user, ctx["sessions"], ctx["uploads"], ctx["assigns"])
+    read = ss.setdefault("read_notifs", set())
+    unread = [n for n in notes if n["id"] not in read]
+    page_head("News", f"{len(unread)} new" if unread else "You're all caught up.", "Notifications")
+    rows_ = "".join(f'<div class="row{" read" if n["id"] in read else ""}">{icon_box(n["icon"])}<div class="t"><b>{esc(n["title"])}</b>'
+                    f'<small>{esc(n["meta"])}</small></div>{"" if n["id"] in read else "<span class=badge>New</span>"}</div>' for n in notes)
+    card("What's new", rows_ or '<div class="empty">Nothing new yet.</div>', f"{len(notes)} total", fx="POW!" if unread else "")
+    if unread and st.button("Mark all as read", key="notif_read"):
+        ss["read_notifs"] = {n["id"] for n in notes}
+        st.rerun()
 
 
 def subject_settings(user):
@@ -1328,13 +1342,14 @@ def delete_item(kind, item):
 
 # ---------------------------------------------------------------- shell
 PAGES = {
-    "student": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Notes & worksheets", "Sessions", "Ask Ketchup AI", "Profile"],
-    "teacher": ["Dashboard", "Upload materials", "Add session", "Assignments", "Timetable", "Notes & worksheets", "Sessions", "Ask Ketchup AI", "Profile"],
-    "parent": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Sessions", "Ask Ketchup AI", "Profile"],
-    "admin": ["Dashboard", "Sections & codes", "Consent log", "Notes & worksheets", "Sessions", "Profile"],
+    "student": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Notes & worksheets", "Sessions", "Search", "Notifications", "Ask Ketchup AI", "Profile"],
+    "teacher": ["Dashboard", "Upload materials", "Add session", "Assignments", "Timetable", "Notes & worksheets", "Sessions", "Search", "Notifications", "Ask Ketchup AI", "Profile"],
+    "parent": ["Dashboard", "Timetable", "Assignments", "What did I miss?", "Sessions", "Search", "Notifications", "Ask Ketchup AI", "Profile"],
+    "admin": ["Dashboard", "Sections & codes", "Consent log", "Notes & worksheets", "Sessions", "Search", "Profile"],
 }
 PAGE_FN = {"Dashboard": page_dashboard, "Timetable": page_timetable, "Assignments": page_assignments, "What did I miss?": page_missed,
            "Notes & worksheets": page_library, "Sessions": page_sessions, "Ask Ketchup AI": page_assistant, "Profile": page_profile,
+           "Search": lambda u, c: page_search(u, c), "Notifications": lambda u, c: page_news(u, c),
            "Upload materials": page_upload, "Add session": page_add_session, "Sections & codes": page_sections, "Consent log": page_consent}
 PAGE_NOTES = {  # corner annotations: what each screen shows
     "Dashboard": ("Home", ["Greeting, date and live counts", "Today's classes with the live period", "Catch-up alert after an absence", "Latest sessions, notes and notices"]),
@@ -1350,12 +1365,21 @@ PAGE_NOTES = {  # corner annotations: what each screen shows
     "Sections & codes": ("Admin", ["Rosters per section", "Code status per role", "Codes stored as salted hashes"]),
     "Consent log": ("Admin", ["Who consented to each upload", "When it was confirmed"]),
     "Search": ("Global search", ["Ctrl K from anywhere", "Sessions, transcripts, notes, homework, timetable"]),
+    "Notifications": ("Notifications", ["New sessions, notes and homework", "Mark all as read"]),
 }
 
 
-TAB_NAME = {"Dashboard": "TODAY", "Timetable": "WEEK", "Assignments": "HOMEWORK", "What did I miss?": "MISSED",
+TAB_NAME = {"Search": "FIND", "Notifications": "NEWS", "Dashboard": "TODAY", "Timetable": "WEEK", "Assignments": "HOMEWORK", "What did I miss?": "MISSED",
             "Notes & worksheets": "NOTES", "Sessions": "VIDEOS", "Profile": "ME", "Upload materials": "UPLOAD",
             "Add session": "NEW VIDEO", "Sections & codes": "CODES", "Consent log": "CONSENT"}
+
+
+def tab_label(page, user, ctx):
+    if page == "Notifications":
+        read = ss.get("read_notifs", set())
+        n = len([x for x in notifications(user, ctx["sessions"], ctx["uploads"], ctx["assigns"]) if x["id"] not in read])
+        return f"NEWS {n}" if n else "NEWS"
+    return TAB_NAME.get(page, page)
 
 
 def tabs_for(user):
@@ -1419,10 +1443,16 @@ PARENT_JS = r"""
   }, 250);
   // Ctrl+K / Cmd+K focuses the global search bar.
   document.addEventListener('keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
-      var i = document.querySelector('input[aria-label="Search Ketchup"]');
-      if (i) { e.preventDefault(); i.focus(); i.select(); }
-    }
+    if (!((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) return;
+    e.preventDefault();
+    var box = function () { return document.querySelector('input[aria-label="Search Ketchup"]'); };
+    var i = box();
+    if (i) { i.focus(); i.select(); return; }
+    var tab = Array.prototype.find.call(document.querySelectorAll('.st-key-tabs [data-testid="stRadioOption"]'),
+      function (t) { return (t.textContent || '').trim() === 'FIND'; });
+    if (!tab) return;
+    tab.click();
+    var tries = 0, t = setInterval(function () { var j = box(); if (j || ++tries > 40) { clearInterval(t); if (j) j.focus(); } }, 100);
   });
 })();
 """
@@ -1533,7 +1563,7 @@ def main():
         pg, tb = st.columns([20, 1], gap="small")
         with tb:
             with st.container(key="tabs"):
-                st.radio("Go to", tabs, key="nav", on_change=set_page, format_func=lambda p: TAB_NAME.get(p, p))
+                st.radio("Go to", tabs, key="nav", on_change=set_page, format_func=lambda p: tab_label(p, user, ctx))
         with pg:
             with st.container(key="page"):
                 PAGE_FN[page](user, ctx)

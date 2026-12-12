@@ -530,10 +530,20 @@ COMIC_CSS = """<style>
 def book_css(mascot_uri, wide=False):
     return """<style>
 section[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stExpandSidebarButton"]{display:none!important}
-.st-key-book [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:0!important;align-items:stretch!important}
-.st-key-book [data-testid="stColumn"]{min-width:0!important}
-.st-key-book [data-testid="stColumn"]:nth-child(1){flex:1 1 auto!important;width:auto!important}
-.st-key-book [data-testid="stColumn"]:nth-child(2){flex:0 0 40px!important;width:40px!important;overflow:visible}
+/* only the row that holds the page and its tabs; rows of columns inside a page keep Streamlit's own sizing */
+[data-testid="stHorizontalBlock"]:has(.st-key-tabs){flex-wrap:nowrap!important;gap:0!important;align-items:stretch!important}
+[data-testid="stColumn"]:has(.st-key-page){flex:1 1 auto!important;width:auto!important;min-width:0!important}
+[data-testid="stColumn"]:has(.st-key-tabs){flex:0 0 40px!important;width:40px!important;min-width:40px!important;overflow:visible}
+/* readable fields, dropdowns and day buttons on every colour scheme */
+.stApp [data-baseweb="select"] > div,.stApp [data-baseweb="select"] > div *,.stApp [data-baseweb="input"],.stApp [data-baseweb="input"] > div,
+.stApp [data-baseweb="textarea"],.stApp [data-baseweb="base-input"]{background-color:var(--surf)!important}
+.stApp [data-baseweb="select"] *,.stApp input,.stApp textarea{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)}
+.stApp input::placeholder,.stApp textarea::placeholder{color:var(--muted)!important;-webkit-text-fill-color:var(--muted);opacity:1}
+.stApp [data-baseweb="select"] svg{fill:var(--ink)!important}
+.st-key-book [data-testid="stButtonGroup"] button{background:var(--surf)!important;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)!important}
+.st-key-book [data-testid="stButtonGroup"] button p{color:var(--ink)!important}
+.st-key-book [data-testid="stButtonGroup"] button:is([aria-checked="true"],[kind*="Active"]){background:var(--pri)!important;border-color:var(--pri)!important}
+.st-key-book [data-testid="stButtonGroup"] button:is([aria-checked="true"],[kind*="Active"]) p{color:var(--onpri)!important}
 /* the page */
 .st-key-page{position:relative;padding:16px 14px 10px 24px!important;border:3px solid color-mix(in srgb,var(--ink) 85%,transparent);
   border-radius:4px 12px 12px 4px;background-color:var(--surf);
@@ -550,15 +560,15 @@ section[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data
 .st-key-page [data-testid="stElementContainer"]:nth-child(3n+1) .card{rotate:-.7deg}
 .st-key-page [data-testid="stElementContainer"]:nth-child(3n+2) .card{rotate:.2deg}
 /* divider tabs */
-.st-key-tabs{position:sticky;top:48px;padding-top:30px;z-index:5}
+.st-key-tabs{position:sticky;top:40px;padding-top:14px;z-index:5}
 .st-key-tabs [data-testid="stWidgetLabel"]{display:none}
-.st-key-tabs [data-testid="stRadioGroup"]{flex-direction:column!important;gap:6px!important;flex-wrap:nowrap!important}
+.st-key-tabs [data-testid="stRadioGroup"]{flex-direction:column!important;gap:5px!important;flex-wrap:nowrap!important}
 .st-key-tabs [data-testid="stRadioOption"] > div > div:first-child,.st-key-tabs [data-testid="stRadioOption"] > div:first-child:not(:last-child){display:none}
-.st-key-tabs [data-testid="stRadioOption"]{margin:0 0 0 -3px!important;padding:12px 3px!important;width:33px;justify-content:center;cursor:pointer;
+.st-key-tabs [data-testid="stRadioOption"]{margin:0 0 0 -3px!important;padding:9px 3px!important;width:33px;justify-content:center;cursor:pointer;
   border:2.5px solid #1B2440;border-left:0;border-radius:0 10px 10px 0;background:#FFE66B;box-shadow:2px 2px 0 rgba(0,0,0,.45);
   transition:width .2s cubic-bezier(.3,1.6,.5,1),transform .2s}
 .st-key-tabs [data-testid="stRadioOption"]:hover{width:38px}
-.st-key-tabs [data-testid="stRadioOption"] p{writing-mode:vertical-rl;font-family:var(--comic)!important;font-size:14px!important;font-weight:400!important;
+.st-key-tabs [data-testid="stRadioOption"] p{writing-mode:vertical-rl;font-family:var(--comic)!important;font-size:13px!important;font-weight:400!important;
   letter-spacing:.07em;color:#14110B!important;white-space:nowrap;line-height:1;text-shadow:none!important}
 .st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+1){background:#FFE66B}
 .st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+2){background:#5CB8FF}
