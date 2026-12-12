@@ -72,7 +72,15 @@
    "intro_seen": true
   },
   "G12A-S04": {
-   "intro_seen": true
+   "intro_seen": true,
+   "ibcp": {
+    "crs": "Business Administration",
+    "dp": [
+     "Physics",
+     "Mathematics",
+     "Psychology"
+    ]
+   }
   }
  }
 }
