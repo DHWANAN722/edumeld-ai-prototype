@@ -7,19 +7,22 @@ slots are a working layout for the pilot, not the school's official timetable.
 import hashlib
 from itertools import combinations, product
 
-CRS = ["Artificial Intelligence", "Business Administration", "Design"]
+CRS = ["Artificial Intelligence", "Business Administration"]
+# Option blocks as on the school's G12 timetable: one subject per block, taught at the same time.
 BLOCKS = {
-    "A": ["Mathematics", "English Language & Literature", "Psychology"],
-    "B": ["Business Management", "Physics", "Biology"],
-    "C": ["Economics", "Chemistry"],
+    "Phy/ELL": ["Physics", "English Language & Literature"],
+    "Math": ["Mathematics"],
+    "Eco/Bio": ["Economics", "Biology"],
+    "CH/BM/PSY": ["Chemistry", "Business Management", "Psychology"],
 }
 DP = [s for b in BLOCKS.values() for s in b]
+SCIENCES = {"Physics", "Chemistry", "Biology"}
 CORE = ["Personal and Professional Skills", "Reflective Project", "Language & Cultural Studies", "Community Engagement",
-        "Student Activity Club", "Library"]
+        "Student Activity Club", "Physical Education", "Library", "Science practical", "Independent learning", "Test"]
 CORE_SHORT = {"Personal and Professional Skills": "PPS", "Reflective Project": "RP", "Language & Cultural Studies": "LCS",
-              "Student Activity Club": "SAC"}
+              "Student Activity Club": "SAC", "Community Engagement": "CE", "Physical Education": "PE"}
 STUDY = "Study period"
-ALL = CRS + DP + CORE
+ALL = CRS + DP + CORE + ["Design"]
 
 # Older subject names in saved data and demo rosters.
 ALIASES = {"English": "English Language & Literature", "Computer Science": "Artificial Intelligence",
@@ -31,21 +34,30 @@ TEACHERS = {
     "Physics": ("Mrs. Kavita Iyer", "Physics Lab"), "Biology": ("Ms. Riya Patel", "Biology Lab"),
     "Economics": ("Mr. Imran Qureshi", "Room 206"), "Chemistry": ("Dr. Priya Menon", "Chemistry Lab"),
     "Artificial Intelligence": ("Mr. Arjun Nair", "Computer Lab"), "Business Administration": ("Ms. Farah Sheikh", "Room 209"),
-    "Design": ("Mr. Dev Trivedi", "Design Studio"), "Personal and Professional Skills": ("Mr. Rohan Shah", "Room 204"),
-    "Reflective Project": ("Ms. Meera Pillai", "Library"), "Language & Cultural Studies": ("Mrs. Sunita Joshi", "Room 205"),
-    "Community Engagement": ("Ms. Meera Pillai", "Activity Hall"), "Student Activity Club": ("Activity coordinators", "Activity Hall"),
-    "Library": ("Ms. Meera Pillai", "Library"), STUDY: ("Self study", "Library"),
+    "Personal and Professional Skills": ("Mr. Rohan Shah", "Room 204"), "Reflective Project": ("Ms. Meera Pillai", "Library"),
+    "Language & Cultural Studies": ("Mrs. Sunita Joshi", "Room 205"), "Community Engagement": ("Ms. Meera Pillai", "Activity Hall"),
+    "Student Activity Club": ("Activity coordinators", "Activity Hall"), "Physical Education": ("PE coach", "Sports ground"),
+    "Science practical": ("Science teachers", "Science labs"), "Independent learning": ("Self study", "Library"),
+    "Test": ("Exam hall", "Exam hall"), STUDY: ("Self study", "Library"),
 }
 
-TIMES = [("08:30", "09:10"), ("09:10", "09:50"), ("10:10", "10:50"), ("10:50", "11:30"), ("12:00", "12:40"), ("12:40", "13:20")]
-# Each slot is an option block (A, B, C), the student's CRS, or a core period everyone shares.
+# The school's G12 timetable (shared 12 Dec 2026). Breaks 09:40-10:05 and 12:05-12:30.
+TIMES = [("07:00", "07:40"), ("07:40", "08:20"), ("08:20", "09:00"), ("09:00", "09:40"), ("10:05", "10:45"),
+         ("10:45", "11:25"), ("11:25", "12:05"), ("12:30", "13:10"), ("13:10", "13:50")]
+BREAKS = "Break 9:40 to 10:05 · Break 12:05 to 12:30"
 WEEK = {
-    "Mon": ["A", "B", "CRS", "Personal and Professional Skills", "C", "Library"],
-    "Tue": ["B", "C", "A", "CRS", "Language & Cultural Studies", "Reflective Project"],
-    "Wed": ["C", "A", "CRS", "B", "Personal and Professional Skills", "Student Activity Club"],
-    "Thu": ["A", "CRS", "B", "C", "Reflective Project", "Community Engagement"],
-    "Fri": ["CRS", "A", "B", "C", "Language & Cultural Studies", "Study period"],
+    "Mon": ["Phy/ELL", "Phy/ELL", "CRS", "CRS", "CH/BM/PSY", "Math", "Physical Education", "Eco/Bio", "Eco/Bio"],
+    "Tue": ["CRS", "Math", "Math", "Eco/Bio", "Personal and Professional Skills", "CH/BM/PSY", "CH/BM/PSY", "Phy/ELL",
+            "Community Engagement"],
+    "Wed": ["Phy/ELL", "SCI/IL", "CH/BM/PSY", "CRS", "Reflective Project", "Eco/Bio", "Eco/Bio", "Test", "Test"],
+    "Thu": ["Math", "CRS", "CRS", "Eco/Bio", "Phy/ELL", "CH/BM/PSY", "CH/BM/PSY", "Language & Cultural Studies",
+            "Language & Cultural Studies"],
+    "Fri": ["CRS", "Phy/ELL", "Test", "Test", "CRS", "Student Activity Club", "Student Activity Club", "Math", "Math"],
 }
+# December tests (Wednesday and Friday test slots) and IA check-ins, from the same sheet.
+TESTS = {"2026-12-09": "Phy/ELL", "2026-12-11": "Eco/Bio", "2026-12-16": "Math", "2026-12-18": "CH/BM/PSY"}
+IA_CHECKINS = [("2026-12-12", "07:00", "09:00", "Math"), ("2026-12-12", "10:00", "12:00", "Phy/ELL"),
+               ("2026-12-19", "07:00", "09:00", "Eco/Bio"), ("2026-12-19", "10:00", "12:00", "CH/BM/PSY")]
 
 
 def norm(subject):
@@ -74,9 +86,8 @@ def check(crs, dp):
 def all_combinations():
     """Every valid choice: one CRS and two or three DP subjects from different blocks."""
     out = []
-    keys = list(BLOCKS)
     for n in (2, 3):
-        for bs in combinations(keys, n):
+        for bs in combinations(list(BLOCKS), n):
             for dp in product(*(BLOCKS[b] for b in bs)):
                 for crs in CRS:
                     out.append((crs, list(dp)))
@@ -94,31 +105,50 @@ def _period(i, subject, extra=None):
     start, end = TIMES[i]
     teacher, room = TEACHERS.get(subject, ("", ""))
     p = {"start": start, "end": end, "subject": subject, "teacher": teacher, "room": room}
-    if subject in CORE_SHORT:
-        p["short"] = CORE_SHORT[subject]
     if extra:
         p.update(extra)
     return p
 
 
-def student_day(crs, dp, day):
+def student_day(crs, dp, day, date=None):
     by_block = {block_of(s): s for s in dp}
+    test_block = TESTS.get(date.isoformat()) if date else None
     out = []
     for i, slot in enumerate(WEEK.get(day, [])):
         if slot in BLOCKS:
             out.append(_period(i, by_block.get(slot, STUDY)))
         elif slot == "CRS":
             out.append(_period(i, crs))
+        elif slot == "SCI/IL":
+            out.append(_period(i, "Science practical" if SCIENCES & set(dp) else "Independent learning"))
+        elif slot == "Test":
+            if test_block and test_block in by_block:
+                out.append(_period(i, "Test", {"teacher": f"{by_block[test_block]} test"}))
+            elif test_block:
+                out.append(_period(i, STUDY, {"teacher": f"No test for you ({test_block} test day)"}))
+            else:
+                out.append(_period(i, "Test"))
         else:
             out.append(_period(i, slot))
     return out
 
 
-def teacher_day(subject, day):
+def teacher_day(subject, day, date=None):
     subject = norm(subject)
     b = block_of(subject)
+    test_block = TESTS.get(date.isoformat()) if date else None
     out = []
     for i, slot in enumerate(WEEK.get(day, [])):
-        if slot == b or slot == subject or (slot == "CRS" and subject in CRS):
-            out.append(_period(i, subject, {"section": "IBCP"}))
+        hit = (slot == b or slot == subject or (slot == "CRS" and subject in CRS)
+               or (slot == "SCI/IL" and subject in SCIENCES) or (slot == "Test" and b and test_block == b))
+        if hit:
+            label = "Test" if slot == "Test" else ("Science practical" if slot == "SCI/IL" else subject)
+            out.append(_period(i, label, {"section": "G12"}))
     return out
+
+
+def dates_for(blocks):
+    """December tests and IA check-ins, marked by whether they touch the given blocks."""
+    rows = [(d, "", "", "Test", b, b in blocks) for d, b in TESTS.items()]
+    rows += [(d, s, e, "IA check-in", b, b in blocks) for d, s, e, b in IA_CHECKINS]
+    return sorted(rows)

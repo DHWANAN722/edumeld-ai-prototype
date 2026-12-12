@@ -358,12 +358,12 @@ def for_me(items, user):
     return [x for x in items if ibcp.norm(x.get("subject", "")) in mine or ibcp.norm(x.get("subject", "")) not in ibcp.ALL]
 
 
-def timetable_for(user, day):
+def timetable_for(user, day, date=None):
     if user["role"] in ("student", "parent"):
         crs, dp = ibcp_choice(user)
-        return ibcp.student_day(crs, dp, day)
+        return ibcp.student_day(crs, dp, day, date)
     if user["role"] == "teacher" and ibcp.norm(user.get("subject") or "") in ibcp.ALL:
-        return ibcp.teacher_day(user["subject"], day)
+        return ibcp.teacher_day(user["subject"], day, date)
     tt = demo()["timetable"]
     if user["role"] == "teacher":
         out = []
@@ -390,7 +390,7 @@ def sidebar_extras(user, ctx):
     """Fills the side menu: the next class, a few counts and a joke of the day."""
     try:
         day = school_day()
-        periods = timetable_for(user, DAYS[day.weekday()])
+        periods = timetable_for(user, DAYS[day.weekday()], day)
     except Exception:
         periods, day = [], today()
     t = now().strftime("%H:%M")
@@ -520,7 +520,7 @@ def page_dashboard(user, ctx):
     day = school_day()
     with a:
         card("Today's classes" if day == today() else f"Classes on {short_date(day)}",
-             period_rows(timetable_for(user, DAYS[day.weekday()]), day), "Demo timetable")
+             period_rows(timetable_for(user, DAYS[day.weekday()], day), day), "G12 timetable")
         if role != "teacher":
             rows_ = "".join(row(sic(x["subject"]), x["title"], f'{esc(x["subject"])} · {esc(x["teacher"])}',
                                 '<span class="badge {1}">{0}</span>'.format(*assignment_status(x, done))) for x in pending[:4])
@@ -613,7 +613,7 @@ def page_consent(user, ctx):
 # ---------------------------------------------------------------- timetable, homework, library, sessions, catch-up
 def page_timetable(user, ctx):
     who = {"student": "your", "teacher": "your", "parent": "your child's"}.get(user["role"], "the")
-    page_head("Timetable", f"This week's periods for {who} classes. The live period is highlighted.", "Schedule · demo data")
+    page_head("Timetable", f"This week's periods for {who} classes. The live period is highlighted.", "Schedule · G12")
     day0 = school_day()
     monday = day0 - dt.timedelta(days=day0.weekday())
     if ss.get("tt_day") not in DAYS:
@@ -621,7 +621,28 @@ def page_timetable(user, ctx):
     st.segmented_control("Day", DAYS, key="tt_day", label_visibility="collapsed")
     day = ss.get("tt_day") or DAYS[day0.weekday()]
     dd = monday + dt.timedelta(days=DAYS.index(day))
-    card(fmt_date(dd), period_rows(timetable_for(user, day), dd), "Break 09:50 · Lunch 11:30")
+    card(fmt_date(dd), period_rows(timetable_for(user, day, dd), dd), ibcp.BREAKS)
+    key_dates_card(user)
+
+
+def key_dates_card(user):
+    """December tests and IA check-ins from the school's sheet, marked for this person's subjects."""
+    if user["role"] in ("student", "parent"):
+        crs, dp = ibcp_choice(user)
+        blocks = {ibcp.block_of(s) for s in dp}
+    elif user["role"] == "teacher":
+        blocks = {ibcp.block_of(ibcp.norm(user.get("subject") or ""))}
+    else:
+        blocks = set(ibcp.BLOCKS)
+    rows = []
+    for day, start, end, kind, block, mine in ibcp.dates_for(blocks):
+        if d(day) < today():
+            continue
+        when = short_date(d(day)) + (f" · {start} to {end}" if start else " · test slot")
+        badge = '<span class="badge">Yours</span>' if mine else '<span class="badge grey">Not yours</span>'
+        rows.append(row(sic("Test" if kind == "Test" else "Reflective Project"), f"{kind}: {block}", esc(when), badge))
+    if rows:
+        card("Tests and IA check-ins", "".join(rows), "From the G12 sheet")
 
 
 def page_assignments(user, ctx):
@@ -848,9 +869,9 @@ def extra_answer(msg, user, assigns):
     nav_words = re.search(r"\b(go to|open|take me to)\b", t)
     if re.search(r"\b(timetable|schedule|classes today|today'?s classes|next class|periods?)\b", t) and not nav_words:
         day = school_day()
-        ps = timetable_for(user, DAYS[day.weekday()])
+        ps = timetable_for(user, DAYS[day.weekday()], day)
         lines = "\n".join(f"- **{p['start']} to {p['end']}** {p['subject']} · {p['room']} · {p['teacher']}" for p in ps)
-        return f"Classes for **{fmt_date(day)}** (demo timetable):\n{lines}", None
+        return f"Classes for **{fmt_date(day)}** :\n{lines}", None
     if re.search(r"\b(homework|assignments?|due)\b", t) and not nav_words and "miss" not in t:
         done = done_ids(learner_id(user))
         pend = [a for a in assigns if a["id"] not in done]
@@ -921,7 +942,7 @@ def ai_reply(prompt, user, ctx, chat):
     assigns = [dict(a, status=assignment_status(a, done)[0]) for a in ctx["assigns"]]
     sday = school_day()
     monday = sday - dt.timedelta(days=sday.weekday())
-    week = [{"day": day, "date": (monday + dt.timedelta(days=i)).isoformat(), "periods": timetable_for(user, day)}
+    week = [{"day": day, "date": (monday + dt.timedelta(days=i)).isoformat(), "periods": timetable_for(user, day, monday + dt.timedelta(days=i))}
             for i, day in enumerate(DAYS)]
     history = llm.clean_history([{"role": m["role"], "text": m["content"]} for m in chat[:-1]])
     context = llm.build_context(user, today(), now().strftime("%H:%M"), week, ctx["sessions"], ctx["uploads"], assigns,
@@ -1048,15 +1069,13 @@ def subject_settings(user):
     """Lets a student set their IBCP choice; the timetable and class feed follow it."""
     crs, dp = ibcp_choice(user)
     H('<div class="card-h" style="margin-top:8px"><h3>My IBCP subjects</h3></div>')
-    st.caption("Your timetable, sessions, notes and homework follow these. PPS, RP, LCS, community engagement, "
-               "SAC and library are for everyone.")
+    st.caption("Your timetable, sessions, notes and homework follow these. PPS, RP, LCS, CE, SAC and PE are for everyone.")
     with st.form("ibcp_form"):
         c = st.selectbox("Career-related study", ibcp.CRS, index=ibcp.CRS.index(crs))
         picks = st.multiselect("DP subjects (two or three)", ibcp.DP, default=dp,
                                format_func=lambda x: f"{x}  ·  block {ibcp.block_of(x)}")
-        st.caption("Subjects in the same block are taught at the same time, so pick one per block. "
-                   "Block A: " + ", ".join(ibcp.BLOCKS["A"]) + ". Block B: " + ", ".join(ibcp.BLOCKS["B"]) +
-                   ". Block C: " + ", ".join(ibcp.BLOCKS["C"]) + ".")
+        st.caption("Subjects in the same block are taught at the same time, so pick one per block. Blocks: " +
+                   "; ".join(f"{b} ({', '.join(v)})" for b, v in ibcp.BLOCKS.items()) + ".")
         ok = st.form_submit_button("Save my subjects", type="primary", use_container_width=True)
     if ok:
         problem = ibcp.check(c, picks)

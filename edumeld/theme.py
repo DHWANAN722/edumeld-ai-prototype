@@ -38,6 +38,10 @@ SUBJECT_STYLE = {  # subject -> (emoji, colour, soft tint)
     "Student Activity Club": ("🎯", "#C2410C", "#FDEBDD"),
     "Library": ("📚", "#6B4E2E", "#F4ECE2"),
     "Study period": ("☕", "#5A5341", "var(--track)"),
+    "Physical Education": ("🏃", "#2F7A3A", "#E6F4E8"),
+    "Science practical": ("🔬", "#1F7A5A", "#E5F4EC"),
+    "Independent learning": ("🧭", "#5A4A8C", "#EEEBF7"),
+    "Test": ("📝", "#B42318", "#FDECEA"),
     "Other": ("📄", "#5A5341", "var(--track)"),
 }
 KIND_ICON = {"Notes": "📝", "Worksheet": "✏️", "Slides": "🖥️", "Other": "📄"}
