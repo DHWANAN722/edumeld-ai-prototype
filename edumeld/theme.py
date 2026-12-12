@@ -41,7 +41,7 @@ CREST = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="cu
 
 
 def logo(sub="Pilot"):
-    return (f'<div class="em-logo"><span class="em-mark">{CREST}</span><span><b>Ketchup</b>'
+    return (f'<div class="em-logo"><span class="em-mark tomato">{MASCOT}</span><span><b>Ketchup</b>'
             f'<small>{sub}</small></span></div>')
 
 
@@ -329,8 +329,16 @@ BASE_CSS = BASE_CSS.replace("</style>", """
 </style>""")
 
 
+from edumeld.mascot import MASCOT, MASCOT_URI, tile  # noqa: E402
+
 # Motion and touch feedback: buttons with depth that press in, cards that lift, content that eases in.
-FX_CSS = """<style>
+FX_CSS = ("""<style>
+.em-mark.tomato{background:none!important;box-shadow:none!important;width:42px;height:42px}
+.em-mark.tomato svg{width:42px;height:42px;overflow:visible}
+.ai-head .ico svg{width:34px;height:34px}
+.mascot{width:110px;float:right;margin:-6px -4px 0 10px;animation:k-float 6s ease-in-out infinite}
+.mascot svg{width:100%;height:auto}
+
 :root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 @keyframes k-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes k-pop{0%{opacity:0;transform:translateY(8px) scale(.94)}70%{transform:scale(1.01)}100%{opacity:1;transform:none}}
@@ -387,8 +395,9 @@ FX_CSS = """<style>
 
 /* hero with personality */
 .hero{box-shadow:0 18px 40px color-mix(in srgb,var(--pri) 30%,transparent),inset 0 -4px 0 color-mix(in srgb,#000 18%,transparent)}
-.hero:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;
-  background:var(--acc);opacity:.9;animation:k-float 9s ease-in-out infinite}
+.hero:before{content:"";position:absolute;right:-18px;top:-14px;width:120px;height:120px;
+  background:url(""" + '"' + MASCOT_URI + '"' + """) no-repeat center/contain;animation:k-float 7s ease-in-out infinite;z-index:1}
+.hero h2,.hero p{padding-right:70px}
 .hero .eyebrow,.hero-stats b{color:var(--onpri)!important}
 .hero h2 em{color:var(--onpri);font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 85%,transparent) 62%)}
 .hero-stats div{transition:transform .25s var(--spring),background .2s}
@@ -410,5 +419,10 @@ FX_CSS = """<style>
 /* inputs */
 [data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div{border-width:2px!important;transition:border-color .2s,box-shadow .2s}
 
+/* livelier backgrounds: a loose tomato pattern over the scheme colour */
+.stApp{background-image:url(""" + '"' + tile() + '"' + """),radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 34%),
+  radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--pri) 18%,transparent),transparent 38%)!important;background-color:var(--bg)!important;
+  background-attachment:fixed!important}
+[data-testid="stMainBlockContainer"]{background-image:url(""" + '"' + tile() + '"' + """)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>"""
+</style>""")

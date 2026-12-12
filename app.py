@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 import streamlit.components.v1 as components
+from pathlib import Path
 
 from edumeld import llm
 from edumeld.assistant import answer, short_summary, fmt_date
@@ -18,6 +19,7 @@ from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
 from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
                            logo, subject_style)
+from edumeld.mascot import MASCOT
 from edumeld.palettes import THEMES, DEFAULT_THEME, theme_css, swatch_html, resolve as resolve_theme
 from edumeld.player import player_html
 
@@ -269,7 +271,7 @@ def roster(section, role):
 def login_screen(wide):
     cfg = config()
     splash = (logo("School pilot") +
-              '<div class="splash"><h1>One connected school.<em>No lesson left behind.</em></h1>'
+              f'<div class="splash"><div class="mascot">{MASCOT}</div><h1>One connected school.<em>No lesson left behind.</em></h1>'
               '<p class="lead">Recorded lessons, notes, homework, timetable and catch-up in one place, with an AI assistant '
               f'that finds anything in seconds. Pilot for {esc(cfg.get("school", ""))}, Ahmedabad.</p>'
               '<div class="pills"><span class="pill">🎥 Recorded sessions</span><span class="pill">✨ AI summaries</span>'
@@ -473,7 +475,7 @@ def page_dashboard(user, ctx):
     acts = {"teacher": [("⬆️ Upload notes", "Upload materials"), ("🎙️ Add a session", "Add session"), ("📝 Set homework", "Assignments")],
             "student": [("🕑 What did I miss?", "What did I miss?"), ("📚 Notes library", "Notes & worksheets"), ("🗓️ Timetable", "Timetable")],
             "parent": [("🕑 Catch-up", "What did I miss?"), ("📝 Homework status", "Assignments"), ("🗓️ Timetable", "Timetable")]}[role]
-    for i, (label, target) in enumerate(acts + [("✨ Ask Ketchup AI", "Ask Ketchup AI")]):
+    for i, (label, target) in enumerate(acts + [("🍅 Ask Ketchup AI", "Ask Ketchup AI")]):
         if q[i % len(q)].button(label, use_container_width=True, key=f"qa_{i}", type="primary" if target == "Ask Ketchup AI" else "secondary"):
             go(target)
 
@@ -868,7 +870,7 @@ def page_assistant(user, ctx):
     live = bool(gemini_key())
     page_head("Ask Ketchup AI", "Ask anything: your lessons, homework, timetable, or any topic you want explained or quizzed on."
               if live else "Scripted pilot assistant over your class's real sessions, notes, homework and timetable.", "Assistant")
-    H('<div class="ai-head"><div class="ico">✨</div><div><b>Ketchup AI</b><small><span class="live"></span>Your school assistant · '
+    H(f'<div class="ai-head"><div class="ico">{MASCOT}</div><div><b>Ketchup AI</b><small><span class="live"></span>Your school assistant · '
       + ("powered by Gemini" if live else "scripted") + '</small></div></div>')
     if not live:
         st.warning("Ketchup AI isn't connected to Gemini yet, so it can only answer simple questions about lessons. "
@@ -923,7 +925,7 @@ def page_assistant(user, ctx):
             H(f'<div class="bubble me">{esc(m["content"])}</div>')
         else:
             with st.container(key=f"card_bot_{i}"):
-                H('<span class="bubble-who">✨ Ketchup AI</span>')
+                H('<span class="bubble-who">🍅 Ketchup AI</span>')
                 st.markdown(m["content"])
     if len(chat) > 1 and st.button("Clear chat"):
         ss["chat"] = []
@@ -1275,6 +1277,30 @@ def top_bar(user, ctx):
                     st.rerun()
 
 
+INTRO_HTML = (Path(__file__).parent / "edumeld" / "static" / "intro.html").read_text(encoding="utf-8")
+
+
+def intro_screen(user, wide):
+    """The tomato story, shown once per person: the first time they sign in, on any device."""
+    H('<style>.st-key-intro_done{display:flex;justify-content:center}</style>')
+    components.html(INTRO_HTML, height=760 if wide else 640)
+    if st.button("Skip intro", key="intro_done", on_click=finish_intro, args=(user["id"],)):
+        st.rerun()
+
+
+def finish_intro(uid):
+    ss["intro_done"] = True
+
+    def upd(m):
+        rec = dict(m.setdefault("profiles", {}).get(uid) or {})
+        rec.update(intro_seen=True)
+        m["profiles"][uid] = rec
+    try:
+        save_meta(upd, f"Intro seen {uid}")
+    except StoreError:
+        pass  # they still skip it for this visit; it shows once more next time
+
+
 def main():
     if "view" not in ss:
         ss["view"] = "full" if st.query_params.get("view") == "full" else "phone"
@@ -1296,6 +1322,9 @@ def main():
         login_screen(wide)
         footer()
         ctrl_k()
+        return
+    if not ss.get("intro_done") and not profile(user["id"]).get("intro_seen"):
+        intro_screen(user, wide)
         return
     pages = pages_for(user)
     if ss.get("page") not in pages:
