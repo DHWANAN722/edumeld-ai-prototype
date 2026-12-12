@@ -1,10 +1,10 @@
-# EduMeld AI Gold Edition theme. Extra styling lives in edumeld/theme.py.
+# EduMeld base theme. Each user picks a colour scheme under Profile > Colours (edumeld/palettes.py).
 [theme]
 base = "light"
-primaryColor = "#B08D1E"
-backgroundColor = "#FBF8F0"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1E1B13"
+primaryColor = "#1652D6"
+backgroundColor = "#CFE6FF"
+secondaryBackgroundColor = "#F3F9FF"
+textColor = "#0A2547"
 font = "sans serif"
 
 [server]

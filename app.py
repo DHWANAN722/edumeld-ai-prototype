@@ -16,8 +16,9 @@ from edumeld import llm
 from edumeld.assistant import answer, short_summary, fmt_date
 from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
-from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, ACCENTS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
-                           accent_css, logo, subject_style)
+from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
+                           logo, subject_style)
+from edumeld.palettes import THEMES, DEFAULT_THEME, theme_css, swatch_html, resolve as resolve_theme
 from edumeld.player import player_html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -782,6 +783,49 @@ def extra_answer(msg, user, assigns):
     return None
 
 
+def user_theme(uid):
+    t = profile(uid).get("theme")
+    return t if t in THEMES else DEFAULT_THEME
+
+
+def set_theme(uid, name):
+    """Save a colour scheme on the user's profile, keeping the rest of the profile as it is."""
+    def upd(m):
+        rec = dict(m.setdefault("profiles", {}).get(uid) or {})
+        rec.update(theme=name, updated=now().isoformat())
+        m["profiles"][uid] = rec
+    save_meta(upd, f"Theme {uid}")
+
+
+THEME_STRONG = re.compile(r"\b(themes?|colou?r ?schemes?|dark mode|light mode)\b|\bcolou?rs?\b.*\b(app|screen|edumeld)\b|"
+                          r"\b(app|screen|edumeld)\b.*\bcolou?rs?\b", re.I)
+THEME_DO = re.compile(r"\b(change|switch|set|make|use|turn|apply|try|give|put)\b", re.I)
+THEME_SKIP = {"colour", "color", "colours", "colors", "theme", "themes", "scheme", "schemes", "mode", "change", "make", "the",
+              "app", "to", "it", "switch", "set", "use", "turn", "apply", "try", "give", "put", "me", "please", "a", "my"}
+
+
+def theme_answer(prompt, user):
+    """Scripted reply for colour requests when the AI is off. Returns (reply, scheme or None), or None if not about colours."""
+    words = re.sub(r"[^a-z ]", " ", prompt.lower())
+    pick = next((t for t in THEMES if t.lower() in words), None)
+    if not pick:
+        for w in words.split():
+            if w not in THEME_SKIP and (pick := resolve_theme(w)):
+                break
+    strong = bool(THEME_STRONG.search(prompt))
+    weak = bool(re.search(r"\bcolou?rs?\b", prompt, re.I) and THEME_DO.search(prompt) and pick)
+    if not (strong or weak):
+        return None
+    names = ", ".join(THEMES)
+    if not THEME_DO.search(prompt) and not pick:
+        return f"You can pick any of these colour schemes: {names}. Tell me which one, or choose it under **Profile → Colours**.", None
+    if not pick and "light" in words:
+        pick = DEFAULT_THEME
+    if not pick:
+        return f"Which colours would you like? The schemes are: {names}.", None
+    return f"Done, I've switched the app to **{pick}**. You can change it any time under **Profile → Colours**.", pick
+
+
 def ai_reply(prompt, user, ctx, chat):
     """Answer with Gemini when GEMINI_API_KEY is set in the app's secrets; None means use the scripted assistant."""
     key = secret("GEMINI_API_KEY")
@@ -800,7 +844,7 @@ def ai_reply(prompt, user, ctx, chat):
     history = llm.clean_history([{"role": m["role"], "text": m["content"]} for m in chat[:-1]])
     context = llm.build_context(user, today(), now().strftime("%H:%M"), week, ctx["sessions"], ctx["uploads"], assigns,
                                 demo()["announcements"], absent_day(user), prompt, history)
-    return llm.ask(prompt, history, user, config().get("school", ""), context)
+    return llm.ask(prompt, history, user, config().get("school", ""), context, theme=user_theme(user["id"]))
 
 
 def page_assistant(user, ctx):
@@ -829,10 +873,23 @@ def page_assistant(user, ctx):
         chat.append({"role": "user", "content": prompt})
         with st.spinner("Thinking…"):
             reply, nav = ai_reply(prompt, user, ctx, chat), None
-        if not reply:
-            ex = extra_answer(prompt, user, assigns)
-            reply, nav = ex if ex else answer(prompt, sessions, uploads, user, today(), {})
-        chat.append({"role": "assistant", "content": reply})
+        new_theme = None
+        if reply:
+            reply, new_theme = llm.extract_theme(reply)
+        else:
+            th = theme_answer(prompt, user)
+            if th:
+                reply, new_theme = th
+            else:
+                ex = extra_answer(prompt, user, assigns)
+                reply, nav = ex if ex else answer(prompt, sessions, uploads, user, today(), {})
+        chat.append({"role": "assistant", "content": reply or "Sorry, I didn't catch that. Could you ask again?"})
+        if new_theme and new_theme != user_theme(user["id"]):
+            try:
+                set_theme(user["id"], new_theme)
+                st.rerun()
+            except StoreError as e:
+                chat.append({"role": "assistant", "content": f"I couldn't save the new colours just now ({e})."})
         target = {"dashboard": "Dashboard", "library": "Notes & worksheets", "sessions": "Sessions", "missed": "What did I miss?",
                   "upload": "Upload materials", "add_session": "Add session", "timetable": "Timetable", "assignments": "Assignments",
                   "profile": "Profile"}.get(nav)
@@ -898,6 +955,27 @@ def page_search(user, ctx):
                     go(target[1])
 
 
+def colour_settings(user):
+    """Settings section where the user picks the app's colour scheme. Applies straight away."""
+    cur = user_theme(user["id"])
+    H('<h3 style="margin:18px 0 2px">Colours</h3><p style="color:var(--muted);margin:0 0 10px">'
+      'Pick a colour scheme for the whole app. You can also ask EduMeld AI, for example <i>“make it dark”</i>.</p>')
+    names = list(THEMES)
+    for i in range(0, len(names), 2):
+        cols = st.columns(2)
+        for col, name in zip(cols, names[i:i + 2]):
+            with col:
+                H(swatch_html(name, current=(name == cur)))
+                if st.button("In use" if name == cur else "Use these colours", key=f"theme_pick_{i}_{name}",
+                             disabled=(name == cur), use_container_width=True):
+                    try:
+                        set_theme(user["id"], name)
+                        ss["flash"] = f"Colours changed to {name}."
+                        st.rerun()
+                    except StoreError as e:
+                        st.error(f"Couldn't save: {e}")
+
+
 def page_profile(user, ctx):
     page_head("Profile", "Make EduMeld yours: name, avatar, colours and notifications.", "Settings")
     p = profile(user["id"])
@@ -905,19 +983,20 @@ def page_profile(user, ctx):
       f'<small>{ROLE_NAME[user["role"]]} · {esc(user["section_name"])}</small></div></div></div>')
     if ss.get("flash"):
         st.success(ss.pop("flash"))
+    colour_settings(user)
+    H('<h3 style="margin:22px 0 6px">Profile</h3>')
     with st.form("profile_form"):
         nick = st.text_input("Display name", value=p.get("nickname", ""), placeholder=user["name"], max_chars=40)
         av = st.selectbox("Avatar", AVATARS, index=AVATARS.index(cur_av) if (cur_av := p.get("avatar") or DEFAULT_AVATAR[user["role"]]) in AVATARS else 0)
         c1, c2 = st.columns(2)
-        cols, accs = list(AVATAR_COLOURS), list(ACCENTS)
+        cols = list(AVATAR_COLOURS)
         col = c1.selectbox("Avatar colour", cols, index=cols.index(p["colour"]) if p.get("colour") in cols else 0)
-        acc = c2.selectbox("Accent", accs, index=accs.index(p["accent"]) if p.get("accent") in accs else 0)
         n1 = st.checkbox("Homework reminders", value=p.get("notify_homework", True))
         n2 = st.checkbox("New notes and sessions", value=p.get("notify_materials", True))
         n3 = st.checkbox("School announcements", value=p.get("notify_announcements", True))
         ok = st.form_submit_button("Save profile", type="primary")
     if ok:
-        rec = {"nickname": re.sub(r"[<>]", "", nick.strip())[:40], "avatar": av, "colour": col, "accent": acc,
+        rec = {**p, "nickname": re.sub(r"[<>]", "", nick.strip())[:40], "avatar": av, "colour": col,
                "notify_homework": n1, "notify_materials": n2, "notify_announcements": n3, "updated": now().isoformat()}
         try:
             save_meta(lambda m: m.setdefault("profiles", {}).__setitem__(user["id"], rec), f"Profile {user['id']}")
@@ -1184,8 +1263,7 @@ def main():
     H('<style>@media (min-width:700px){.corner.br{bottom:64px!important}} '
       '.st-key-viewbar{right:' + ('120px' if wide else '22px') + '!important}</style>')
     user = ss.get("user")
-    if user:
-        H(accent_css(profile(user["id"]).get("accent", "Classic gold")))
+    H(theme_css(user_theme(user["id"]) if user else DEFAULT_THEME))
     if not wide:
         status_bar()
     view_bar()
