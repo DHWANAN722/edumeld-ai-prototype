@@ -457,3 +457,69 @@ FX_CSS = ("""<style>
 .sb-joke p{margin:2px 0 0;font-size:13px;line-height:1.35;color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>""")
+
+
+# Comic notebook look: cards are torn notebook paper drawn as comic panels, titles are
+# yellow comic captions, headings are comic lettering, and big moments get sound effects.
+COMIC_CSS = """<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Bangers&display=swap');
+:root{--hand:'Caveat','Comic Sans MS',cursive;--comic:'Bangers',Impact,'Arial Black',sans-serif;--pen:#1B2440}
+/* paper panels */
+.card,.kpi,.callout{
+  --ink:#1B2440;--ink-2:#454E6B;--ink-3:#5E6683;--muted:#5E6683;--line:#C3CDE2;--surf:#F7F3E8;--paper:#F7F3E8;--cream:#F7F3E8;
+  --psoft:#E2ECFB;--gold-soft:#E2ECFB;--track:#E6E1D3;--link:#1652D6;--gold-deep:#1652D6;--onyx:#1B2440;--gold-2:#FFE66B;
+  --ok:#1D6B4C;--ok-soft:#D7EFE2;--warn:#8A5A0B;--warn-soft:#FBEBC7;--bad:#9B2335;--bad-soft:#F9DDE2;
+  color:#1B2440;background:#F7F3E8 repeating-linear-gradient(transparent 0 25px,#C9D8EE 25px 26px)!important;
+  border:2.5px solid var(--pen)!important;border-radius:5px 12px 4px 10px/10px 4px 12px 5px!important;
+  box-shadow:4px 5px 0 rgba(0,0,0,.45)!important;position:relative}
+.card{padding:14px 16px 14px 30px!important;margin-bottom:16px}
+.card:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:#F1A5B5;opacity:.9}
+[data-testid="stElementContainer"]:nth-child(odd) .card{rotate:-.5deg}
+[data-testid="stElementContainer"]:nth-child(even) .card{rotate:.45deg}
+.card:hover,.kpi:hover{box-shadow:6px 8px 0 rgba(0,0,0,.5)!important}
+.card-h{align-items:center;margin:-2px 0 8px -6px}
+.card-h h3{font-family:var(--comic)!important;font-weight:400!important;font-size:19px!important;letter-spacing:.04em;color:#14110B!important;
+  background:#FFE66B;border:2px solid var(--pen);padding:1px 9px 0;rotate:-1.2deg;box-shadow:2px 2px 0 var(--pen)}
+.card-h .sub{font-family:var(--hand);font-size:17px;font-weight:700;color:#4A5370}
+.row{border-bottom:1.5px dashed #B9C4DC}
+.row .t b{font-family:var(--hand);font-size:20px;font-weight:700;line-height:1.05;color:#1B2440}
+.row .t small{color:#5E6683}
+.row.now{background:linear-gradient(transparent 52%,#FFE66B 52%)!important;border-radius:0}
+.row .sic{border:2px solid var(--pen);border-radius:10px 6px 11px 7px;box-shadow:2px 2px 0 var(--pen)}
+.badge{border:1.5px solid var(--pen)!important;rotate:-2deg;font-weight:800}
+.empty{font-family:var(--hand);font-size:20px;color:#4A5370}
+.kpi small{font-family:var(--comic);font-weight:400;letter-spacing:.06em;font-size:13px;color:#1B2440}
+.kpi b{font-family:var(--hand);font-size:34px;color:#1B2440}
+/* comic sound effects */
+.fx{position:absolute;right:12px;top:-14px;font-family:var(--comic);font-size:26px;letter-spacing:.04em;color:#E8352B;
+  -webkit-text-stroke:1.2px var(--pen);paint-order:stroke fill;rotate:8deg;text-shadow:2px 2px 0 var(--pen);z-index:2;pointer-events:none;
+  animation:k-pop .5s var(--spring) .25s both}
+@keyframes k-pop{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+.callout{padding:14px 16px 14px 18px!important}
+.callout b{font-family:var(--hand)!important;font-size:24px!important;line-height:1.05}
+.callout:after{content:"GASP!";position:absolute;right:10px;top:-16px;font-family:var(--comic);font-size:24px;color:#E8352B;
+  -webkit-text-stroke:1.2px var(--pen);paint-order:stroke fill;text-shadow:2px 2px 0 var(--pen);rotate:-8deg}
+/* hero: the comic's title panel */
+.hero{border:3px solid var(--pen)!important;border-radius:6px 14px 5px 12px/12px 5px 14px 6px!important;
+  background-image:radial-gradient(color-mix(in srgb,#000 22%,transparent) 1.2px,transparent 1.5px)!important;background-size:8px 8px!important;
+  background-color:var(--pri)!important;box-shadow:5px 6px 0 rgba(0,0,0,.5)!important;rotate:-.6deg}
+.hero:after{display:none}
+.hero .eyebrow{display:inline-block;font-family:var(--comic)!important;font-weight:400!important;font-size:17px!important;letter-spacing:.06em!important;
+  text-transform:none!important;color:#14110B!important;background:#FFE66B;border:2px solid var(--pen);padding:1px 8px 0;box-shadow:2px 2px 0 var(--pen);rotate:-2deg}
+.hero h2{font-family:var(--hand)!important;font-size:42px!important;font-weight:700!important;line-height:1!important;margin-top:10px!important}
+.hero p{font-family:var(--hand);font-size:19px!important}
+.hero-stats div{border:2px solid var(--pen)!important;background:#F7F3E8!important;border-radius:4px 10px 5px 9px!important;box-shadow:2px 3px 0 var(--pen)}
+.hero-stats div:nth-child(2){rotate:1.5deg}.hero-stats div:nth-child(1){rotate:-1.5deg}
+.hero-stats b{font-family:var(--hand)!important;font-size:32px!important;color:#1B2440!important}
+.hero-stats small{font-family:var(--comic);letter-spacing:.05em;font-size:12.5px!important;color:#1B2440!important}
+.hero .bub{position:absolute;right:86px;top:14px;background:#fff;color:#14110B;border:2.5px solid var(--pen);border-radius:50% 46% 52% 48%;
+  padding:6px 12px;font-family:var(--hand);font-weight:700;font-size:18px;line-height:1;rotate:4deg;z-index:2;max-width:130px;text-align:center}
+.hero .bub:after{content:"";position:absolute;right:-9px;top:14px;border:7px solid transparent;border-left:11px solid var(--pen)}
+/* page headings: comic lettering */
+.ph h1{font-family:var(--comic)!important;font-weight:400!important;font-size:38px!important;letter-spacing:.03em;line-height:1!important;
+  color:var(--ink)!important;text-shadow:3px 3px 0 color-mix(in srgb,var(--pri) 70%,transparent);rotate:-1deg}
+.ph .eyebrow{display:inline-block;font-family:var(--comic);font-weight:400;font-size:15px;letter-spacing:.06em;text-transform:none;color:#14110B!important;
+  background:#FFE66B;border:2px solid var(--pen);padding:0 7px;box-shadow:2px 2px 0 var(--pen);rotate:-2deg}
+.ph p{font-family:var(--hand);font-size:20px!important;line-height:1.15}
+@media (prefers-reduced-motion:reduce){.fx{animation:none}}
+</style>"""

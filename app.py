@@ -17,7 +17,7 @@ from edumeld import llm
 from edumeld.assistant import answer, short_summary, fmt_date
 from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
-from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST,
+from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST, COMIC_CSS,
                            logo, subject_style)
 from edumeld.mascot import MASCOT
 from edumeld import ibcp
@@ -205,8 +205,9 @@ def row(icon_html, title, small, right=""):
     return f'<div class="row">{icon_html}<div class="t"><b>{esc(title)}</b><small>{small}</small></div>{right}</div>'
 
 
-def card(title, body, sub=""):
-    H(f'<div class="card"><div class="card-h"><h3>{esc(title)}</h3><span class="sub">{esc(sub)}</span></div>{body}</div>')
+def card(title, body, sub="", fx=""):
+    f = f'<span class="fx">{esc(fx)}</span>' if fx else ""
+    H(f'<div class="card">{f}<div class="card-h"><h3>{esc(title)}</h3><span class="sub">{esc(sub)}</span></div>{body}</div>')
 
 
 def grid(n, wide):
@@ -496,7 +497,7 @@ def page_dashboard(user, ctx):
     sessions, uploads, assigns, wide = ctx["sessions"], ctx["uploads"], ctx["assigns"], ctx["wide"]
     role = user["role"]
     name = display_name(user)
-    hello = f"Hi {name.split()[0]} 👋" if role == "student" else f"Welcome, {name}"
+    hello = f"yo {name.split()[0]}" if role == "student" else (f"hey {name.split()[0]}" if role == "parent" else f"Welcome, {name}")
     done = done_ids(learner_id(user))
     pending = [a for a in assigns if a["id"] not in done]
     if role == "teacher":
@@ -506,8 +507,19 @@ def page_dashboard(user, ctx):
     else:
         stats = [(len(sessions), "Sessions"), (len(uploads), "Notes & sheets"), (len(pending), "To do")]
     st_html = "".join(f"<div><b>{v}</b><small>{esc(k)}</small></div>" for v, k in stats)
-    H(f'<div class="hero"><div class="eyebrow">{ROLE_NAME[role]} · {esc(user["section_name"])}</div>'
-      f'<h2>{esc(hello)}</h2><p>{fmt_date(today())} · {esc(config().get("school", ""))}</p><div class="hero-stats">{st_html}</div></div>')
+    day = school_day()
+    periods = timetable_for(user, DAYS[day.weekday()], day)
+    test = next((p for p in periods if p["subject"] == "Test"), None)
+    classes = len([p for p in periods if p["subject"] not in ("Study period", "Test")])
+    if test and day == today():
+        bubble = "test today!!"
+    elif day == today():
+        bubble = f"{classes} classes today" if classes else "free day?!"
+    else:
+        bubble = "rest up. school's out"
+    H(f'<div class="hero"><div class="eyebrow">{today().strftime("%a. %d %b.").upper()}</div><span class="bub">{esc(bubble)}</span>'
+      f'<h2>{esc(hello)}</h2><p>{ROLE_NAME[role]} · {esc(user["section_name"])} · {esc(config().get("school", ""))}</p>'
+      f'<div class="hero-stats">{st_html}</div></div>')
     ab = absent_day(user)
     if ab and ab >= (today() - dt.timedelta(days=7)).isoformat():
         missed = [s for s in sessions if s["date"] == ab]
@@ -518,14 +530,14 @@ def page_dashboard(user, ctx):
             ss["miss_from"], ss["miss_to"] = d(ab), d(ab)
             go("What did I miss?")
     a, b = grid(2, wide)
-    day = school_day()
     with a:
         card("Today's classes" if day == today() else f"Classes on {short_date(day)}",
-             period_rows(timetable_for(user, DAYS[day.weekday()], day), day), "G12 timetable")
+             period_rows(periods, day), "G12 timetable", fx="DUN DUN DUN" if test else "")
         if role != "teacher":
             rows_ = "".join(row(sic(x["subject"]), x["title"], f'{esc(x["subject"])} · {esc(x["teacher"])}',
                                 '<span class="badge {1}">{0}</span>'.format(*assignment_status(x, done))) for x in pending[:4])
-            card("Due soon", rows_ or '<div class="empty">All done. 🎉</div>', f"{len(pending)} open")
+            card("Due soon", rows_ or '<div class="empty">All done. Go touch grass.</div>', f"{len(pending)} open",
+                 fx="UH OH" if len(pending) >= 3 else "")
     with b:
         rows_ = "".join(row(sic(s["subject"]), s["title"], f'{esc(s["subject"])} · {short_date(s["date"])}', '<span class="badge dark">AI summary</span>')
                         for s in sessions[:3])
@@ -1429,6 +1441,7 @@ def main():
     user = ss.get("user")
     H(theme_css(user_theme(user["id"]) if user else DEFAULT_THEME))
     H(FX_CSS)
+    H(COMIC_CSS)
     if not wide:
         status_bar()
     view_bar()
