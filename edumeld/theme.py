@@ -540,10 +540,6 @@ section[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data
 .stApp [data-baseweb="select"] *,.stApp input,.stApp textarea{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)}
 .stApp input::placeholder,.stApp textarea::placeholder{color:var(--muted)!important;-webkit-text-fill-color:var(--muted);opacity:1}
 .stApp [data-baseweb="select"] svg{fill:var(--ink)!important}
-.st-key-book [data-testid="stButtonGroup"] button{background:var(--surf)!important;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)!important}
-.st-key-book [data-testid="stButtonGroup"] button p{color:var(--ink)!important}
-.st-key-book [data-testid="stButtonGroup"] button:is([aria-checked="true"],[kind*="Active"]){background:var(--pri)!important;border-color:var(--pri)!important}
-.st-key-book [data-testid="stButtonGroup"] button:is([aria-checked="true"],[kind*="Active"]) p{color:var(--onpri)!important}
 /* the page */
 .st-key-page{position:relative;padding:16px 14px 10px 24px!important;border:3px solid color-mix(in srgb,var(--ink) 85%,transparent);
   border-radius:4px 12px 12px 4px;background-color:var(--surf);

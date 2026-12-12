@@ -112,6 +112,38 @@ WIDGET_CSS = (
     ".stApp [data-testid='stBaseButton-secondary']:hover{border-color:var(--pri);color:var(--link)}"
     ".stApp [data-testid='stCheckbox'] p{color:var(--ink)}"
     ".stApp svg[data-testid='stIconMaterial']{color:var(--muted)}"
+    # Streamlit 1.6x widgets no longer use the old toolkit, so style them by their own test ids.
+    ":is([data-testid='stTextInputRootElement'],[data-testid='stTextAreaRootElement'],[data-testid='stNumberInputContainer'],"
+    "[data-testid='stDateInputField'],[data-testid='stTimeInputTimeDisplay'],[data-testid='stChatInput'],[data-testid='stFileUploaderDropzone'],"
+    "[data-testid='stMultiSelectTagsContainer'],[data-testid='stSelectbox'] div:has(> input),[data-testid='stMultiSelect'] div:has(> div > input),"
+    "[data-testid='stMultiSelect'] div:has(> [data-testid='stMultiSelectTagsContainer'])){background-color:var(--surf)!important;border-color:var(--line)!important}"
+    ":is([data-testid='stTextInput'],[data-testid='stTextArea'],[data-testid='stNumberInput'],[data-testid='stDateInput'],[data-testid='stTimeInput'],"
+    "[data-testid='stChatInput'],[data-testid='stSelectbox'],[data-testid='stMultiSelect'],[data-testid='stFileUploaderDropzone']) :is(input,textarea)"
+    "{background-color:transparent!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}"
+    ":is([data-testid='stTextInputRootElement'],[data-testid='stTextAreaRootElement'],[data-testid='stNumberInputContainer'],[data-testid='stDateInputField'],"
+    "[data-testid='stTimeInputTimeDisplay'],[data-testid='stChatInput'],[data-testid='stFileUploaderDropzone'],[data-testid='stSelectbox'] div:has(> input),"
+    "[data-testid='stMultiSelect'] div:has(> [data-testid='stMultiSelectTagsContainer'])) :is(*,svg){color:var(--ink)!important;fill:currentColor}"
+    "[data-testid='stNumberInputStepDown'],[data-testid='stNumberInputStepUp']{background:var(--surf)!important;color:var(--ink)!important}"
+    "[data-testid='stMultiSelectTagsContainer'] [data-tag]{background:var(--psoft)!important;color:var(--ink)!important}"
+    "[data-testid='stMultiSelectTagsContainer'] [data-tag] *{color:var(--ink)!important}"
+    # Open lists and calendars float above the page, outside the app container.
+    ":is([data-testid='stSelectboxVirtualDropdown'],[data-testid='stMultiSelectDropdown'],[data-testid='stDateInputCalendar'],"
+    "[data-testid='stDateInputQuickSelectPopover'],[role='listbox']){background:var(--surf)!important;color:var(--ink)!important;border-color:var(--line)!important}"
+    ":is([data-testid='stSelectboxVirtualDropdown'],[data-testid='stMultiSelectDropdown'],[data-testid='stDateInputCalendar'],"
+    "[data-testid='stDateInputQuickSelectPopover'],[role='listbox']) :is(*){color:var(--ink)!important}"
+    "[role='option']{background:transparent!important}"
+    ":is([role='option'],[data-testid='stDateInputCalendar'] [role='gridcell'] *):is([data-focused],[data-hovered]),[role='option'][aria-selected='true']"
+    "{background:var(--psoft)!important}"
+    "[data-testid='stDateInputCalendar'] [data-selected]{background:var(--pri)!important;color:var(--onpri)!important}"
+    # Day picker and other button rows (segmented controls and pills).
+    "[data-testid='stButtonGroup'] button{background:var(--surf)!important;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)!important}"
+    "[data-testid='stButtonGroup'] button,[data-testid='stButtonGroup'] button *{color:var(--ink)!important}"
+    "[data-testid='stButtonGroup'] button:is([data-selected],[aria-checked='true'],[aria-pressed='true']){background:var(--pri)!important;border-color:var(--pri)!important}"
+    "[data-testid='stButtonGroup'] button:is([data-selected],[aria-checked='true'],[aria-pressed='true']),"
+    "[data-testid='stButtonGroup'] button:is([data-selected],[aria-checked='true'],[aria-pressed='true']) *{color:var(--onpri)!important}"
+    ".st-key-viewbar [data-testid='stButtonGroup'] button{background:transparent!important;border:0!important}"
+    ".st-key-viewbar [data-testid='stButtonGroup'] button:is([data-selected],[aria-checked='true']){background:var(--onyx)!important}"
+    ".st-key-viewbar [data-testid='stButtonGroup'] button:is([data-selected],[aria-checked='true']) *{color:var(--onpri)!important}"
 )
 
 
