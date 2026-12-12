@@ -48,10 +48,22 @@ def esc(s):
 
 
 def secret(name, default=None):
+    """Read a Streamlit secret. Also finds it inside a [section] or under a lower-case name, so a key pasted
+    slightly differently in the Secrets box still works."""
     try:
-        return st.secrets.get(name, default)
+        val = st.secrets.get(name)
+        if val:
+            return val
+        for k, v in st.secrets.items():
+            if k.lower() == name.lower() and v:
+                return v
+            if hasattr(v, "items"):
+                for k2, v2 in v.items():
+                    if k2.lower() == name.lower() and v2:
+                        return v2
     except Exception:
-        return default
+        pass
+    return default
 
 
 def secrets_dict():
@@ -783,6 +795,10 @@ def extra_answer(msg, user, assigns):
     return None
 
 
+def gemini_key():
+    return secret("GEMINI_API_KEY") or secret("GOOGLE_API_KEY") or secret("GEMINI_KEY")
+
+
 def user_theme(uid):
     t = profile(uid).get("theme")
     return t if t in THEMES else DEFAULT_THEME
@@ -828,10 +844,10 @@ def theme_answer(prompt, user):
 
 def ai_reply(prompt, user, ctx, chat):
     """Answer with Gemini when GEMINI_API_KEY is set in the app's secrets; None means use the scripted assistant."""
-    key = secret("GEMINI_API_KEY")
+    key = gemini_key()
     if not key:
         return None
-    os.environ["GEMINI_API_KEY"] = str(key)
+    os.environ["GEMINI_API_KEY"] = str(key).strip().strip('"').strip("'")
     for name in ("GEMINI_MODEL", "GEMINI_FALLBACK"):
         if secret(name):
             os.environ[name] = str(secret(name))
@@ -849,11 +865,14 @@ def ai_reply(prompt, user, ctx, chat):
 
 def page_assistant(user, ctx):
     sessions, uploads, assigns = ctx["sessions"], ctx["uploads"], ctx["assigns"]
-    live = bool(secret("GEMINI_API_KEY"))
+    live = bool(gemini_key())
     page_head("Ask EduMeld AI", "Ask anything: your lessons, homework, timetable, or any topic you want explained or quizzed on."
               if live else "Scripted pilot assistant over your class's real sessions, notes, homework and timetable.", "Assistant")
     H('<div class="ai-head"><div class="ico">✨</div><div><b>EduMeld AI</b><small><span class="live"></span>Your school assistant · '
       + ("powered by Gemini" if live else "scripted") + '</small></div></div>')
+    if not live:
+        st.warning("EduMeld AI isn't connected to Gemini yet, so it can only answer simple questions about lessons. "
+                   "Add GEMINI_API_KEY in the app's Secrets on Streamlit, then reboot the app.")
     chat = ss.setdefault("chat", [])
     if not chat:
         chat.append({"role": "assistant", "content": f"Hi {display_name(user).split()[0]}! Ask me *What did I miss on Monday?*, "
@@ -876,6 +895,10 @@ def page_assistant(user, ctx):
         new_theme = None
         if reply:
             reply, new_theme = llm.extract_theme(reply)
+        elif live:
+            # The AI is set up but didn't answer: say so plainly rather than give a canned keyword reply.
+            reply = ("Sorry, I couldn't reach my AI brain just now, so I can't answer properly. Please try again in a moment."
+                     + (f"\n\n`Details for the school: {llm.last_error.replace('`', '')}`" if llm.last_error else ""))
         else:
             th = theme_answer(prompt, user)
             if th:

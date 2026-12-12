@@ -192,7 +192,8 @@ def answer(msg, sessions, uploads, user, today, secrets=None):
         top = hits[0][2]
         hits = [h for h in hits if h[2] >= top * 0.6]
     if not hits:
-        return ("I couldn't find that in any recorded lesson. Try other keywords, or ask *What did I miss on Monday?*"), None
+        return ("I'm not connected to my AI yet, so I can only help with your lessons, homework and timetable for now. "
+                "Try *What did I miss on Monday?* or *What homework is due?*"), None
     best = {}
     for ts, text, score in hits:
         s = owner[rows.index((ts, text))]

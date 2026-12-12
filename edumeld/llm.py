@@ -109,7 +109,9 @@ What you do:
 - Answer whatever they ask, properly and specifically. Never dodge a question or give a canned reply.
 - For questions about their classes, lessons, homework, timetable, notes, absences or announcements, use the SCHOOL DATA below. Quote the real titles, dates, times and teachers. If the data does not hold the answer, say so plainly, then help as well as you can.
 - For study help (explaining a topic, solving a problem step by step, quizzing them, making a revision plan, summarising a lesson), teach well: clear steps, worked examples, and check understanding when it helps. Ground it in what their teacher said in the transcripts when that fits.
-- For general questions unrelated to school, still answer helpfully and briefly.
+- For anything unrelated to school, answer it properly too. If they just want to talk ("hey", "can I tell you something?", sharing their day, sports, music, games, feelings), talk with them warmly and naturally, like a kind, upbeat friend: match their tone and slang, reply to exactly what they said, and ask a follow-up question. Never say you can only help with school.
+- Every reply must respond specifically to their last message. Never answer with a generic "I couldn't find that" or a list of example questions.
+- If they seem upset, unsafe or in crisis, be gentle and supportive, and encourage them to talk to a trusted adult such as a parent, teacher or school counsellor.
 - When they are stressed or behind, be calm and practical: give a short plan.
 - Keep replies easy to read on a phone: short paragraphs, small lists, bold only for key terms. Use LaTeX-free plain maths like x^2 and sqrt(x).
 - When it helps, link to a page in the app with markdown links. Allowed links only: [lesson title](/sessions/<lesson id>), [Homework](/assignments), [Timetable](/timetable), [Library](/library), [What did I miss](/catch-up). Use ids exactly as given in the data. Never invent other links.
@@ -133,11 +135,14 @@ def _call(model, key, system, contents):
     r = requests.post(API.format(model=model), headers={"x-goog-api-key": key, "Content-Type": "application/json"},
                       json={"systemInstruction": {"parts": [{"text": system}]},
                             "contents": contents,
-                            "generationConfig": {"temperature": 0.6, "maxOutputTokens": 1500}},
+                            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 8192}},
                       timeout=45)
     if r.status_code in (429, 500, 503):
         raise _Busy(r.status_code)
-    r.raise_for_status()
+    if r.status_code in (400, 404) and "model" in r.text.lower() and "not found" in r.text.lower():
+        raise _Busy(r.status_code)  # this model name isn't served: try the next one
+    if r.status_code >= 400:
+        raise _Failed(f"{r.status_code}: {_error_text(r)}")
     data = r.json()
     cands = data.get("candidates") or []
     if not cands:
@@ -151,6 +156,20 @@ def _call(model, key, system, contents):
 
 class _Busy(Exception):
     pass
+
+
+class _Failed(Exception):
+    pass
+
+
+def _error_text(r):
+    try:
+        return (r.json().get("error") or {}).get("message", "")[:200]
+    except Exception:
+        return r.text[:200]
+
+
+last_error = None  # why the last call gave no answer, shown to the user instead of a scripted reply
 
 
 def clean_history(history):
@@ -189,12 +208,29 @@ def ask(question, history, user, school, context, theme=None):
     # Gemini wants the conversation to start with a user turn.
     while contents and contents[0]["role"] != "user":
         contents.pop(0)
-    models = [os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"), os.environ.get("GEMINI_FALLBACK", "gemini-3.5-flash-lite")]
+    global last_error
+    last_error = None
+    models = [os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"), os.environ.get("GEMINI_FALLBACK", "gemini-3.5-flash-lite"),
+              "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
+    busy = False
     for model in dict.fromkeys(m for m in models if m):
         try:
-            return _call(model, key, system, contents)
-        except _Busy:
+            text = _call(model, key, system, contents)
+        except _Busy as e:
+            busy = busy or e.args[0] in (429, 500, 503)
+            last_error = f"{model} unavailable ({e.args[0]})"
             continue
-        except Exception:
-            return None
-    return "I'm getting a lot of questions right now. Please try again in a minute."
+        except _Failed as e:
+            last_error = str(e)
+            if e.args[0].startswith(("401", "403")) or "API key" in e.args[0]:
+                return None  # a bad key fails the same way on every model
+            continue
+        except Exception as e:
+            last_error = f"{type(e).__name__}: {e}"[:200]
+            continue
+        if text:
+            return text
+        last_error = f"{model} sent an empty answer"
+    if busy:
+        return "I'm getting a lot of questions right now. Please try again in a minute."
+    return None
