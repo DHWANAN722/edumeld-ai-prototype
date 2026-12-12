@@ -351,6 +351,46 @@ def timetable_for(user, day):
     return tt.get(user["section"] or "G12A", {}).get(day, [])
 
 
+SIDE_JOKES = [
+    "Why did the tomato blush? It saw the timetable for Monday.",
+    "Teacher: who was absent yesterday? The baby tomato: 👀",
+    "Homework? What's that?",
+    "Catch up today, or get squashed tomorrow.",
+    "Notes > excuses. Every single time.",
+    "Missed a class? Ketchup has the replay, bro.",
+    "Be the father tomato. Never the baby one.",
+]
+
+
+def sidebar_extras(user, ctx):
+    """Fills the side menu: the next class, a few counts and a joke of the day."""
+    try:
+        day = school_day()
+        periods = timetable_for(user, DAYS[day.weekday()])
+    except Exception:
+        periods, day = [], today()
+    t = now().strftime("%H:%M")
+    if day == today():
+        nxt = next((q for q in periods if q["start"] > t), None)
+        live = next((q for q in periods if q["start"] <= t < q["end"]), None)
+        head = "On now" if live else "Up next"
+        p = live or nxt
+    else:
+        p = periods[0] if periods else None
+        head = f"First class {short_date(day)}"
+    if p:
+        H(f'<div class="sb-next"><span class="k">{esc(head)}</span><b>{esc(p["subject"])}</b>'
+          f'<small>{esc(p["start"])}–{esc(p["end"])} · {esc(p.get("room", ""))}</small></div>')
+    elif day == today() and periods:
+        H('<div class="sb-next done"><span class="k">Today</span><b>Classes are over 🎉</b><small>Time to catch up on anything you missed.</small></div>')
+    done = done_ids(learner_id(user)) if user["role"] != "admin" else set()
+    todo = len([a for a in ctx["assigns"] if a["id"] not in done])
+    stats = [(todo, "To do"), (len(ctx["sessions"]), "Sessions"), (len(ctx["uploads"]), "Notes")]
+    H('<div class="sb-stats">' + "".join(f'<div><b>{v}</b><small>{k}</small></div>' for v, k in stats) + '</div>')
+    joke = SIDE_JOKES[today().toordinal() % len(SIDE_JOKES)]
+    H(f'<div class="sb-joke"><span class="m">{MASCOT}</span><div><span class="k">Joke of the day</span><p>{esc(joke)}</p></div></div>')
+
+
 def school_day(x=None):
     x = x or today()
     while x.weekday() > 4:
@@ -1339,6 +1379,7 @@ def main():
               f'<small>{ROLE_NAME[user["role"]]} · {esc(user["section_name"])}</small></div></div></div><div class="sb-label">{ROLE_NAME[user["role"]]} portal</div>')
             with st.container(key="navbox"):
                 st.radio("Go to", pages, key="nav", on_change=set_page)
+            sidebar_extras(user, ctx)
             H(f'<div class="sb-card"><b>🏫 {esc(config().get("school", ""))}</b>Ahmedabad · Pilot 2026–27</div>')
             if st.button("Log out", key="logout_sb", use_container_width=True):
                 logout()

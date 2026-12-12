@@ -423,6 +423,20 @@ FX_CSS = ("""<style>
 .stApp{background-image:var(--doodles-soft),radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 34%),
   radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--pri) 18%,transparent),transparent 38%)!important;background-color:var(--bg)!important;
   background-attachment:fixed!important}
-.stApp [data-testid="stMarkdownContainer"] :is(h1,h2,h3,p,div,span,small),.stApp [data-testid="stCaptionContainer"]{text-shadow:0 0 3px var(--bg),0 0 10px var(--bg)}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] :is(h1,h2,h3,p),[data-testid="stMain"] [data-testid="stCaptionContainer"]{text-shadow:0 0 3px var(--bg),0 0 10px var(--bg)}
+:is(.st-key-viewbar,.st-key-navbox,[data-testid="stSidebar"],.card,.hero,[data-testid="stRadioGroup"],button,[data-baseweb]) :is(*){text-shadow:none!important}
+/* side menu extras */
+.sb-next{margin-top:12px;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 70%,var(--acc)));color:var(--onpri);box-shadow:0 8px 20px color-mix(in srgb,var(--pri) 28%,transparent);animation:k-rise .5s var(--ease) both}
+.sb-next .k{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;opacity:.85}
+.sb-next b{display:block;font-size:17px;margin:3px 0 1px;color:var(--onpri)} .sb-next small{font-size:12px;opacity:.9}
+.sb-next.done{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,var(--pri)));color:var(--onacc)} .sb-next.done b{color:var(--onacc)}
+.sb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sb-stats div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center;transition:transform .2s var(--ease)}
+.sb-stats div:hover{transform:translateY(-2px)}
+.sb-stats b{display:block;font-size:20px;color:var(--pri);line-height:1.1} .sb-stats small{font-size:11px;color:var(--muted);font-weight:700}
+.sb-joke{display:flex;gap:10px;align-items:center;margin-top:10px;border-radius:16px;padding:10px 12px;background:var(--psoft);border:2px dashed color-mix(in srgb,var(--pri) 35%,transparent)}
+.sb-joke .m{flex:none;width:38px;height:38px;animation:k-float 3s ease-in-out infinite} .sb-joke .m svg{width:38px;height:38px}
+.sb-joke .k{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--link)}
+.sb-joke p{margin:2px 0 0;font-size:13px;line-height:1.35;color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>""")

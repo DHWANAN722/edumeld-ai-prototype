@@ -127,7 +127,7 @@ def swatch_html(name, current=False):
 # Sticker-style doodles with school jokes for the background, drawn in each scheme's own colours.
 JOKES = [
     ("why were you absent today, bro?", 18, 30, -6, "surf"),
-    ("homework? never heard of her", 120, 190, 5, "acc"),
+    ("Homework? What's that?", 150, 190, 5, "acc"),
     ("don't be the baby tomato", 24, 330, -4, "pri"),
     ("bro skipped Monday", 196, 440, 7, "surf"),
     ("notes > excuses", 30, 540, -7, "acc"),
