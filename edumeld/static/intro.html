@@ -128,6 +128,7 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#2A0E08;dis
 @keyframes spin{to{transform:rotate(360deg)}}
 .phone.film .dots i{background:rgba(255,255,255,.25)} .phone.film .dots i.on{background:#FFE27A}
 .phone.film .replay{color:#F3E9DC}
+.quote{display:block;font-size:30px;line-height:1.25;color:#F3E9DC;font-weight:700}
 /* bottom */
 .bottom{position:absolute;left:24px;right:24px;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .dots{display:flex;gap:7px}
@@ -243,7 +244,7 @@ const slides = [
   {t:"The father tomato looked at him, squashed him, and said.....", ms:4800},
   {t:"“Ketchup.”", ms:3600, cls:"big"},
   {t:"DON'T BE THE BABY TOMATO!!!", ms:4200, cls:"final"},
-  {html:'Joke credit<b>Mia Wallace</b>from <i>Pulp Fiction</i> (1994).<small>She told it first. We just added the tomatoes. 🍅</small>', ms:0, cls:"credit"}
+  {html:'<span class="quote">-Mia Wallace, <i>Pulp Fiction.</i></span>', ms:0, cls:"credit"}
 ];
 const phone = document.getElementById('phone'), stage = document.getElementById('stage'),
       line = document.getElementById('line'), dots = document.getElementById('dots');
