@@ -43,5 +43,11 @@ def tile(opacity=0.09):
         '<circle cx="118" cy="30" r="4" fill="#E8352B"/><circle cx="40" cy="128" r="3" fill="#3BA34A"/></svg>')
 
 
-MASCOT = tomato("baby")
-MASCOT_URI = data_uri(tomato("baby").replace('id="gbaby"', 'id="gm"').replace("url(#gbaby)", "url(#gm)"))
+# The official Ketchup logo: the hand-drawn tomato, cut out of its template.
+import base64 as _b64
+from pathlib import Path as _Path
+_LOGO = _Path(__file__).parent / "static" / "logo.png"
+LOGO_PATH = str(_LOGO)
+FAVICON_PATH = str(_LOGO.with_name("favicon.png"))
+MASCOT_URI = "data:image/png;base64," + _b64.b64encode(_LOGO.read_bytes()).decode()
+MASCOT = f'<img class="k-logo" src="{MASCOT_URI}" alt="Ketchup tomato">'

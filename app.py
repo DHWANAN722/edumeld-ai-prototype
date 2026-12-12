@@ -36,7 +36,8 @@ CODE_ROLES = {"STU": "student", "TCH": "teacher", "PAR": "parent", "ADM": "admin
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 DEFAULT_AVATAR = {"student": "🎓", "teacher": "📚", "parent": "🌿", "admin": "🦉"}
 
-st.set_page_config(page_title="Ketchup", page_icon="🍅", layout="wide", initial_sidebar_state="expanded")
+from edumeld.mascot import FAVICON_PATH as _FAV
+st.set_page_config(page_title="Ketchup", page_icon=_FAV, layout="wide", initial_sidebar_state="expanded")
 ss = st.session_state
 
 

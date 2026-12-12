@@ -351,10 +351,10 @@ from edumeld.mascot import MASCOT, MASCOT_URI, tile  # noqa: E402
 # Motion and touch feedback: buttons with depth that press in, cards that lift, content that eases in.
 FX_CSS = ("""<style>
 .em-mark.tomato{background:none!important;box-shadow:none!important;width:42px;height:42px}
-.em-mark.tomato svg{width:42px;height:42px;overflow:visible}
-.ai-head .ico svg{width:34px;height:34px}
+.em-mark.tomato svg,.em-mark.tomato img{width:42px;height:42px;overflow:visible}
+.ai-head .ico svg,.ai-head .ico img{width:34px;height:34px}
 .mascot{width:110px;float:right;margin:-6px -4px 0 10px;animation:k-float 6s ease-in-out infinite}
-.mascot svg{width:100%;height:auto}
+.mascot svg,.mascot img{width:100%;height:auto;display:block}
 
 :root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 @keyframes k-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -452,7 +452,7 @@ FX_CSS = ("""<style>
 .sb-stats div:hover{transform:translateY(-2px)}
 .sb-stats b{display:block;font-size:20px;color:var(--pri);line-height:1.1} .sb-stats small{font-size:11px;color:var(--muted);font-weight:700}
 .sb-joke{display:flex;gap:10px;align-items:center;margin-top:10px;border-radius:16px;padding:10px 12px;background:var(--psoft);border:2px dashed color-mix(in srgb,var(--pri) 35%,transparent)}
-.sb-joke .m{flex:none;width:38px;height:38px;animation:k-float 3s ease-in-out infinite} .sb-joke .m svg{width:38px;height:38px}
+.sb-joke .m{flex:none;width:38px;height:38px;animation:k-float 3s ease-in-out infinite} .sb-joke .m svg,.sb-joke .m img{width:38px;height:38px}
 .sb-joke .k{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--link)}
 .sb-joke p{margin:2px 0 0;font-size:13px;line-height:1.35;color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
