@@ -238,7 +238,7 @@ PHONE_CSS = """
   [data-testid="stMainBlockContainer"]{
     width:392px!important;max-width:392px!important;height:min(844px,calc(100vh - 44px));margin:22px auto 0!important;
     padding:0 18px 22px!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;
-    background:var(--cream);border-radius:52px;
+    background:var(--doodles-soft) 0 0/420px 640px,var(--cream);border-radius:52px;
     box-shadow:0 0 0 11px #111827,0 0 0 12.5px #2B3445,0 0 0 14px var(--pri),0 0 0 15px color-mix(in srgb,var(--pri) 60%,#000),0 40px 80px rgba(15,23,42,.35),0 12px 24px rgba(15,23,42,.18)}
   [data-testid="stMainBlockContainer"]::-webkit-scrollbar{display:none}
   .st-key-viewbar{position:fixed;top:18px;right:22px;z-index:1000;margin:0}
@@ -420,9 +420,9 @@ FX_CSS = ("""<style>
 [data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div{border-width:2px!important;transition:border-color .2s,box-shadow .2s}
 
 /* livelier backgrounds: a loose tomato pattern over the scheme colour */
-.stApp{background-image:var(--doodles),radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 34%),
+.stApp{background-image:var(--doodles-soft),radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 34%),
   radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--pri) 18%,transparent),transparent 38%)!important;background-color:var(--bg)!important;
   background-attachment:fixed!important}
-@media (min-width:700px){[data-testid="stMainBlockContainer"]{background-image:var(--doodles)!important;background-size:420px 640px}}
+.stApp [data-testid="stMarkdownContainer"] :is(h1,h2,h3,p,div,span,small),.stApp [data-testid="stCaptionContainer"]{text-shadow:0 0 3px var(--bg),0 0 10px var(--bg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>""")

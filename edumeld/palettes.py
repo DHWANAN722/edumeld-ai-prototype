@@ -89,6 +89,7 @@ def theme_css(name):
             f"--gold:{t['pri']};--gold-2:color-mix(in srgb,{t['pri']} 65%,{t['surf']});--gold-deep:{t['link']};--gold-soft:{t['psoft']};"
             f"--onyx:{t['pri']};--shadow:{shadow};color-scheme:{'dark' if dark else 'light'}"
             f";--doodles:url(\"{doodles(name)}\")"
+            f";--doodles-soft:url(\"{doodles(name, 0.3)}\")"
             "}" + WIDGET_CSS + "</style>")
 
 
