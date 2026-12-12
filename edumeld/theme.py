@@ -420,9 +420,9 @@ FX_CSS = ("""<style>
 [data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div{border-width:2px!important;transition:border-color .2s,box-shadow .2s}
 
 /* livelier backgrounds: a loose tomato pattern over the scheme colour */
-.stApp{background-image:url(""" + '"' + tile() + '"' + """),radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 34%),
+.stApp{background-image:var(--doodles),radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 34%),
   radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--pri) 18%,transparent),transparent 38%)!important;background-color:var(--bg)!important;
   background-attachment:fixed!important}
-[data-testid="stMainBlockContainer"]{background-image:url(""" + '"' + tile() + '"' + """)}
+@media (min-width:700px){[data-testid="stMainBlockContainer"]{background-image:var(--doodles)!important;background-size:420px 640px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>""")

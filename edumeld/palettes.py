@@ -88,6 +88,7 @@ def theme_css(name):
             f"--ink-3:color-mix(in srgb,{t['muted']} 70%,{t['bg']});--track:color-mix(in srgb,{t['line']} 70%,{t['surf']});"
             f"--gold:{t['pri']};--gold-2:color-mix(in srgb,{t['pri']} 65%,{t['surf']});--gold-deep:{t['link']};--gold-soft:{t['psoft']};"
             f"--onyx:{t['pri']};--shadow:{shadow};color-scheme:{'dark' if dark else 'light'}"
+            f";--doodles:url(\"{doodles(name)}\")"
             "}" + WIDGET_CSS + "</style>")
 
 
@@ -120,3 +121,55 @@ def swatch_html(name, current=False):
             f'<b style="color:{t["ink"]};font-size:14px;flex:1">{name}</b>'
             + (f'<span style="font-size:12px;font-weight:700;color:{t["onpri"]};background:{t["pri"]};padding:3px 9px;border-radius:99px">In use</span>' if current else "")
             + '</div>')
+
+
+# Sticker-style doodles with school jokes for the background, drawn in each scheme's own colours.
+JOKES = [
+    ("why were you absent today, bro?", 18, 30, -6, "surf"),
+    ("homework? never heard of her", 120, 190, 5, "acc"),
+    ("don't be the baby tomato", 24, 330, -4, "pri"),
+    ("bro skipped Monday", 196, 440, 7, "surf"),
+    ("notes > excuses", 30, 540, -7, "acc"),
+]
+
+
+def _esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def doodles(name, opacity=0.62):
+    from urllib.parse import quote
+    t = THEMES.get(name) or THEMES[DEFAULT_THEME]
+    ink, surf = t["ink"], t["surf"]
+    fills = {"surf": (surf, ink), "acc": (t["acc"], t["onacc"]), "pri": (t["pri"], t["onpri"])}
+    parts = []
+    for text, x, y, rot, kind in JOKES:
+        bg, fg = fills[kind]
+        w = int(len(text) * 8.6 + 30)
+        parts.append(
+            f'<g transform="translate({x} {y}) rotate({rot} {w/2} 22)">'
+            f'<rect x="4" y="5" width="{w}" height="44" rx="16" fill="{ink}" opacity=".9"/>'
+            f'<rect width="{w}" height="44" rx="16" fill="{bg}" stroke="{ink}" stroke-width="2.5"/>'
+            f'<path d="M22 43 l-6 13 l18 -13" fill="{bg}" stroke="{ink}" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<rect x="17" y="40" width="20" height="6" fill="{bg}"/>'
+            f'<text x="{w/2}" y="28" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" '
+            f'font-size="15" font-weight="700" fill="{fg}">{_esc(text)}</text></g>')
+    star = lambda x, y, s, c: (f'<path transform="translate({x} {y}) scale({s})" d="M12 0l3.5 8 8.5 1-6.4 5.8 1.8 8.4L12 18.9 4.6 23.2l1.8-8.4L0 9l8.5-1z" '
+                               f'fill="{c}" stroke="{ink}" stroke-width="1.6" stroke-linejoin="round"/>')
+    tom = lambda x, y, r: (f'<g transform="translate({x} {y})"><circle r="{r}" fill="#E8352B" stroke="{ink}" stroke-width="2"/>'
+                           f'<path d="M-{r*.5} -{r*.85} q{r*.5} {r*.45} {r} 0 q-{r*.2} -{r*.5} -{r*.5} -{r*.45}z" fill="#3BA34A" stroke="{ink}" stroke-width="1.5"/>'
+                           f'<circle cx="-{r*.35}" cy="-{r*.1}" r="{r*.12}" fill="{ink}"/><circle cx="{r*.35}" cy="-{r*.1}" r="{r*.12}" fill="{ink}"/>'
+                           f'<path d="M-{r*.3} {r*.25} q{r*.3} {r*.3} {r*.6} 0" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/></g>')
+    extras = [
+        star(330, 96, 1, t["acc"]), star(40, 230, .8, t["pri"]), star(360, 520, .9, t["pri"]), star(200, 610, .7, t["acc"]),
+        tom(360, 30, 16), tom(70, 150, 12), tom(330, 300, 14), tom(160, 500, 11),
+        f'<path d="M210 120 q15 -18 30 0 t30 0 t30 0" fill="none" stroke="{t["pri"]}" stroke-width="4" stroke-linecap="round"/>',
+        f'<path d="M40 470 q12 -14 24 0 t24 0 t24 0" fill="none" stroke="{t["acc"]}" stroke-width="4" stroke-linecap="round"/>',
+        f'<g transform="translate(250 360) rotate(-20)"><path d="M0 0 L46 -14 L22 10 Z" fill="{surf}" stroke="{ink}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<path d="M22 10 L46 -14 L30 18 Z" fill="{t["psoft"]}" stroke="{ink}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<path d="M-6 8 q-14 6 -26 -2" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="4 5"/></g>',
+        f'<text x="300" y="262" font-family="Trebuchet MS,sans-serif" font-size="30" font-weight="900" fill="{t["acc"]}" stroke="{ink}" stroke-width="1.5" transform="rotate(12 300 262)">A+</text>',
+    ]
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="640" viewBox="0 0 420 640">'
+           f'<g opacity="{opacity}">{"".join(extras)}{"".join(parts)}</g></svg>')
+    return "data:image/svg+xml," + quote(svg)
