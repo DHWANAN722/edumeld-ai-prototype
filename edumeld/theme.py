@@ -441,7 +441,7 @@ FX_CSS = ("""<style>
   radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--pri) 18%,transparent),transparent 38%)!important;background-color:var(--bg)!important;
   background-attachment:fixed!important}
 [data-testid="stMain"] [data-testid="stMarkdownContainer"] :is(h1,h2,h3,p),[data-testid="stMain"] [data-testid="stCaptionContainer"]{text-shadow:0 0 3px var(--bg),0 0 10px var(--bg)}
-:is(.st-key-viewbar,.st-key-navbox,[data-testid="stSidebar"],.card,.hero,[data-testid="stRadioGroup"],button,[data-baseweb]) :is(*){text-shadow:none!important}
+:is(.st-key-viewbar,.st-key-navbox,.dpanels,.st-key-tabs,.st-key-asktom,[data-testid="stSidebar"],.card,.hero,[data-testid="stRadioGroup"],button,[data-baseweb]) :is(*){text-shadow:none!important}
 /* side menu extras */
 .sb-next{margin-top:12px;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 70%,var(--acc)));color:var(--onpri);box-shadow:0 8px 20px color-mix(in srgb,var(--pri) 28%,transparent);animation:k-rise .5s var(--ease) both}
 .sb-next .k{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;opacity:.85}
@@ -523,3 +523,87 @@ COMIC_CSS = """<style>
 .ph p{font-family:var(--hand);font-size:20px!important;line-height:1.15}
 @media (prefers-reduced-motion:reduce){.fx{animation:none}}
 </style>"""
+
+
+# Comic book layout: the app is one comic page with notebook divider tabs on its right edge,
+# and the tomato in the bottom corner opens the assistant. No side menu, no search bar.
+def book_css(mascot_uri, wide=False):
+    return """<style>
+section[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stExpandSidebarButton"]{display:none!important}
+.st-key-book [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:0!important;align-items:stretch!important}
+.st-key-book [data-testid="stColumn"]{min-width:0!important}
+.st-key-book [data-testid="stColumn"]:nth-child(1){flex:1 1 auto!important;width:auto!important}
+.st-key-book [data-testid="stColumn"]:nth-child(2){flex:0 0 40px!important;width:40px!important;overflow:visible}
+/* the page */
+.st-key-page{position:relative;padding:16px 14px 10px 24px!important;border:3px solid color-mix(in srgb,var(--ink) 85%,transparent);
+  border-radius:4px 12px 12px 4px;background-color:var(--surf);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18px),radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.3px);
+  background-size:auto,9px 9px;box-shadow:3px 0 0 -1px #F7F3E8,6px 0 0 -2px #E4DDCB,9px 0 0 -3px #CFC7B2,-5px 7px 0 rgba(0,0,0,.4)}
+.st-key-page:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:0;border-left:2px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+/* page titles: big tilted comic lettering, no title card */
+.st-key-page .ph{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 12px!important}
+.st-key-page .ph h1{color:#E8352B!important;-webkit-text-stroke:1.4px #1B2440;paint-order:stroke fill;text-shadow:3px 3px 0 #1B2440!important;font-size:36px!important}
+/* panels on the page: drop the notebook margin, mix the tilts so no two sit the same */
+.st-key-page .card:before{display:none}
+.st-key-page .card{padding:14px 16px!important;background-image:radial-gradient(#DCD4C4 1.1px,transparent 1.3px)!important;background-size:8px 8px!important}
+.st-key-page [data-testid="stElementContainer"]:nth-child(3n) .card{rotate:.9deg}
+.st-key-page [data-testid="stElementContainer"]:nth-child(3n+1) .card{rotate:-.7deg}
+.st-key-page [data-testid="stElementContainer"]:nth-child(3n+2) .card{rotate:.2deg}
+/* divider tabs */
+.st-key-tabs{position:sticky;top:48px;padding-top:30px;z-index:5}
+.st-key-tabs [data-testid="stWidgetLabel"]{display:none}
+.st-key-tabs [data-testid="stRadioGroup"]{flex-direction:column!important;gap:6px!important;flex-wrap:nowrap!important}
+.st-key-tabs [data-testid="stRadioOption"] > div > div:first-child,.st-key-tabs [data-testid="stRadioOption"] > div:first-child:not(:last-child){display:none}
+.st-key-tabs [data-testid="stRadioOption"]{margin:0 0 0 -3px!important;padding:12px 3px!important;width:33px;justify-content:center;cursor:pointer;
+  border:2.5px solid #1B2440;border-left:0;border-radius:0 10px 10px 0;background:#FFE66B;box-shadow:2px 2px 0 rgba(0,0,0,.45);
+  transition:width .2s cubic-bezier(.3,1.6,.5,1),transform .2s}
+.st-key-tabs [data-testid="stRadioOption"]:hover{width:38px}
+.st-key-tabs [data-testid="stRadioOption"] p{writing-mode:vertical-rl;font-family:var(--comic)!important;font-size:14px!important;font-weight:400!important;
+  letter-spacing:.07em;color:#14110B!important;white-space:nowrap;line-height:1;text-shadow:none!important}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+1){background:#FFE66B}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+2){background:#5CB8FF}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+3){background:#FF9EC0}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+4){background:#9BE3B0}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+5){background:#FFB86B}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+6){background:#C7B5FF}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+7){background:#7FE0DA}
+.st-key-tabs [data-testid="stRadioOption"]:nth-child(8n+8){background:#FF8A7A}
+.st-key-tabs [data-testid="stRadioOption"][data-selected="true"],.st-key-tabs [data-testid="stRadioOption"]:has(input:checked){width:42px;margin-left:-7px!important;
+  box-shadow:3px 3px 0 #1B2440;z-index:2}
+/* the tomato in the corner */
+.st-key-asktom{position:sticky;bottom:12px;z-index:20;margin-top:6px;pointer-events:none}
+.st-key-asktom .stButton > button{pointer-events:auto;min-height:64px;padding:0 0 0 64px!important;border:0!important;box-shadow:none!important;
+  background:transparent url('""" + mascot_uri + """') no-repeat left center/60px auto!important;transform:none;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.5))}
+.st-key-asktom .stButton > button:hover{transform:rotate(-4deg) scale(1.05)!important;box-shadow:none!important;background-color:transparent!important}
+.st-key-asktom .stButton > button::after{display:none!important}
+.st-key-asktom .stButton > button p{background:#fff;color:#14110B!important;border:2.5px solid #1B2440;border-radius:50% 46% 52% 48%;padding:5px 11px;
+  font-family:var(--hand)!important;font-weight:700!important;font-size:18px!important;line-height:1;rotate:-3deg}
+/* the home page's comic panels */
+.dpanels{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 18px}
+.dpanels .pn{--pen:#1B2440;position:relative;border:2.5px solid var(--pen);background:#F7F3E8 radial-gradient(#DCD4C4 1.1px,transparent 1.3px) 0 0/8px 8px;
+  color:#1B2440;padding:7px 9px 9px;min-height:104px;overflow:hidden;box-shadow:3px 4px 0 rgba(0,0,0,.45);border-radius:3px 7px 4px 6px}
+.dpanels .pn.big{grid-column:1/3;min-height:150px;background-color:var(--pri);color:var(--onpri);
+  background-image:radial-gradient(rgba(0,0,0,.18) 1.1px,transparent 1.3px);rotate:-.6deg}
+.dpanels .pn.wide{grid-column:1/3}
+.dpanels .pn.tilt{rotate:1.4deg}
+.dpanels .cap{display:inline-block;font-family:var(--comic);font-size:14px;letter-spacing:.05em;background:#FFE66B;color:#14110B;border:2px solid var(--pen);
+  padding:0 6px;box-shadow:2px 2px 0 var(--pen);rotate:-1.5deg}
+.dpanels .pt{font-family:var(--hand);font-weight:700;font-size:23px;line-height:1;margin-top:7px}
+.dpanels .big .pt{font-size:30px;max-width:72%}
+.dpanels small{display:block;font-family:var(--hand);font-size:17px;line-height:1.1;margin-top:3px;opacity:.85}
+.dpanels .pl{font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.15;margin-top:5px}
+.dpanels .pm{position:absolute;right:8px;bottom:6px;width:78px;rotate:10deg;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35))}
+.dpanels .bub{position:absolute;right:84px;top:10px;background:#fff;color:#14110B;border:2.5px solid var(--pen);border-radius:50% 46% 52% 48%;padding:5px 10px;
+  font-family:var(--hand);font-weight:700;font-size:17px;line-height:1;rotate:4deg;max-width:120px;text-align:center}
+.dpanels .sfx{position:absolute;font-family:var(--comic);color:#E8352B;-webkit-text-stroke:1.2px var(--pen);paint-order:stroke fill;text-shadow:2px 2px 0 var(--pen);
+  letter-spacing:.04em;animation:k-pop .5s var(--spring) .3s both}
+.dpanels .stats{display:flex;gap:16px;margin-top:6px}
+.dpanels .stats b{display:block;font-family:var(--hand);font-size:32px;line-height:1}
+.dpanels .stats span{font-family:var(--comic);font-size:12.5px;letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){.dpanels .sfx{animation:none}}
+""" + ("""@media (min-width:760px){
+  .st-key-book{max-width:1180px;margin:0 auto}
+  .dpanels{grid-template-columns:1.7fr 1fr 1fr}
+  .dpanels .pn.big{grid-column:1/2;grid-row:1/3}
+  .dpanels .pn.wide{grid-column:2/4}
+}""" if wide else "") + "</style>"

@@ -17,9 +17,9 @@ from edumeld import llm
 from edumeld.assistant import answer, short_summary, fmt_date
 from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
-from edumeld.theme import (BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST, COMIC_CSS,
+from edumeld.theme import (book_css, BASE_CSS, PHONE_CSS, FULL_CSS, FX_CSS, AVATARS, AVATAR_COLOURS, KIND_ICON, CREST, COMIC_CSS,
                            logo, subject_style)
-from edumeld.mascot import MASCOT
+from edumeld.mascot import MASCOT, MASCOT_URI
 from edumeld import ibcp
 from edumeld.palettes import THEMES, DEFAULT_THEME, theme_css, swatch_html, resolve as resolve_theme
 from edumeld.player import player_html
@@ -491,6 +491,69 @@ def notifications(user, sessions, uploads, assigns):
 
 
 # ---------------------------------------------------------------- dashboards
+def next_test(user):
+    """The next test that touches this person's subjects, from the school's G12 sheet."""
+    if user["role"] in ("student", "parent"):
+        blocks = {ibcp.block_of(x) for x in ibcp_choice(user)[1]}
+    elif user["role"] == "teacher":
+        blocks = {ibcp.block_of(ibcp.norm(user.get("subject") or ""))}
+    else:
+        blocks = set(ibcp.BLOCKS)
+    for day, _s, _e, kind, block, mine in ibcp.dates_for(blocks):
+        if kind == "Test" and mine and d(day) >= today():
+            return d(day), block
+    return None
+
+
+def dash_panels(user, ctx, day, periods, pending, stats, bubble, hello):
+    """Home as a comic page: what's next, what's due, what follows, and the next test or the week's numbers."""
+    t = now().strftime("%H:%M")
+    real = [p for p in periods if p["subject"] not in ("Study period",)]
+    if day == today():
+        live = next((q for q in periods if q["start"] <= t < q["end"]), None)
+        nxt = live or next((q for q in periods if q["start"] > t), None)
+        cap = (f"ON NOW · {nxt['start']}" if live else f"UP NEXT · {nxt['start']}") if nxt else "DONE FOR TODAY"
+    else:
+        nxt = periods[0] if periods else None
+        cap = f"FIRST CLASS · {day.strftime('%a').upper()} {nxt['start']}" if nxt else "NO CLASSES"
+    if nxt:
+        big = (f'<div class="pt">{esc(nxt["subject"])}</div><small>{esc(nxt.get("room", ""))}'
+               f'{" · " + esc(nxt["teacher"]) if nxt.get("teacher") else ""}</small>')
+    else:
+        big = '<div class="pt">Classes are over</div><small>catch up on anything you missed</small>'
+    after = [q for q in periods if nxt and q["start"] > nxt["start"]][:4]
+    then = "<br>".join(f'{esc(q["start"])} {esc(q["subject"])}' for q in after) or "nothing after this. freedom."
+    if user["role"] == "teacher":
+        due = f'<span class="cap">THIS WEEK</span><div class="pt">{stats[2][0]} homework set</div><small>{stats[1][0]} uploads · {stats[0][0]} videos</small>'
+    elif pending:
+        a = sorted(pending, key=lambda x: x.get("due", ""))[0]
+        late = a.get("due", "") < today().isoformat()
+        due = (f'<span class="cap">{"LATE · WAS DUE" if late else "DUE"} {esc(short_date(a["due"])).upper()}</span><div class="pt">{esc(a["title"])}</div>'
+               f'<small>{esc(a["subject"])}{" + " + str(len(pending) - 1) + " more" if len(pending) > 1 else ""}</small>'
+               + ('<span class="sfx" style="right:6px;bottom:2px;font-size:22px;rotate:-6deg">UH OH</span>' if len(pending) >= 3 else ""))
+    else:
+        due = '<span class="cap">DUE</span><div class="pt">Nothing!</div><small>go touch grass</small>'
+    test = next_test(user)
+    if test:
+        when = "TODAY" if test[0] == today() else test[0].strftime("%a %d %b").upper()
+        wide = (f'<span class="cap">TEST · {when}</span><span class="sfx" style="left:12px;top:34px;font-size:32px;rotate:-5deg">DUN DUN DUN</span>'
+                f'<div class="pt" style="margin-top:46px">the {esc(test[1])} test.</div>'
+                f'<img class="pm" style="width:62px;rotate:-14deg" src="{MASCOT_URI}" alt="">')
+    else:
+        notes = notifications(user, ctx["sessions"], ctx["uploads"], ctx["assigns"])
+        wide = ('<span class="cap">YOUR WEEK</span><div class="stats">'
+                + "".join(f"<div><b>{v}</b><span>{esc(k).upper()}</span></div>" for v, k in stats) + "</div>"
+                + (f'<span class="sfx" style="right:10px;top:8px;font-size:24px;rotate:8deg">POW! {len(notes)} NEW</span>' if notes else ""))
+    head = f'{day.strftime("%a %d %b").upper()}' if day == today() else f'NEXT UP: {day.strftime("%a %d %b").upper()}'
+    sub = f"{hello}. {len(real)} class{'es' if len(real) != 1 else ''}" + (f", {len(pending)} thing{'s' if len(pending) != 1 else ''} due" if user["role"] != "teacher" else "")
+    page_head(head, sub, "TODAY")
+    return ('<div class="dpanels">'
+            f'<div class="pn big"><span class="cap">{esc(cap)}</span>{big}<img class="pm" src="{MASCOT_URI}" alt=""><div class="bub">{esc(bubble)}</div></div>'
+            f'<div class="pn tilt">{due}</div>'
+            f'<div class="pn"><span class="cap">THEN</span><div class="pl">{then}</div></div>'
+            f'<div class="pn wide">{wide}</div></div>')
+
+
 def page_dashboard(user, ctx):
     if user["role"] == "admin":
         return page_admin_home(user, ctx)
@@ -517,9 +580,7 @@ def page_dashboard(user, ctx):
         bubble = f"{classes} classes today" if classes else "free day?!"
     else:
         bubble = "rest up. school's out"
-    H(f'<div class="hero"><div class="eyebrow">{today().strftime("%a. %d %b.").upper()}</div><span class="bub">{esc(bubble)}</span>'
-      f'<h2>{esc(hello)}</h2><p>{ROLE_NAME[role]} · {esc(user["section_name"])} · {esc(config().get("school", ""))}</p>'
-      f'<div class="hero-stats">{st_html}</div></div>')
+    H(dash_panels(user, ctx, day, periods, pending, stats, bubble, hello))
     ab = absent_day(user)
     if ab and ab >= (today() - dt.timedelta(days=7)).isoformat():
         missed = [s for s in sessions if s["date"] == ab]
@@ -547,14 +608,6 @@ def page_dashboard(user, ctx):
         card("Latest notes & worksheets", rows_ or '<div class="empty">Nothing yet.</div>', f"{len(uploads)} total")
     ann = "".join(row(icon_box("📣"), x["title"], f'{esc(x["from"])} · {short_date(x["date"])}') for x in demo()["announcements"])
     card("Announcements", ann)
-    H('<div class="card-h"><h3>Quick actions</h3></div>')
-    q = st.columns(4 if wide else 2)
-    acts = {"teacher": [("⬆️ Upload notes", "Upload materials"), ("🎙️ Add a session", "Add session"), ("📝 Set homework", "Assignments")],
-            "student": [("🕑 What did I miss?", "What did I miss?"), ("📚 Notes library", "Notes & worksheets"), ("🗓️ Timetable", "Timetable")],
-            "parent": [("🕑 Catch-up", "What did I miss?"), ("📝 Homework status", "Assignments"), ("🗓️ Timetable", "Timetable")]}[role]
-    for i, (label, target) in enumerate(acts + [("🍅 Ask Ketchup AI", "Ask Ketchup AI")]):
-        if q[i % len(q)].button(label, use_container_width=True, key=f"qa_{i}", type="primary" if target == "Ask Ketchup AI" else "secondary"):
-            go(target)
 
 
 def page_admin_home(user, ctx):
@@ -1300,12 +1353,22 @@ PAGE_NOTES = {  # corner annotations: what each screen shows
 }
 
 
+TAB_NAME = {"Dashboard": "TODAY", "Timetable": "WEEK", "Assignments": "HOMEWORK", "What did I miss?": "MISSED",
+            "Notes & worksheets": "NOTES", "Sessions": "VIDEOS", "Profile": "ME", "Upload materials": "UPLOAD",
+            "Add session": "NEW VIDEO", "Sections & codes": "CODES", "Consent log": "CONSENT"}
+
+
+def tabs_for(user):
+    return [p for p in pages_for(user) if p in TAB_NAME]
+
+
 def pages_for(user):
     return PAGES[user["role"]]
 
 
 def set_page():
-    ss["page"] = ss["nav"]
+    if ss.get("nav"):
+        ss["page"] = ss["nav"]
     ss["search_open"] = False
 
 
@@ -1462,28 +1525,23 @@ def main():
     if user["role"] in ("student", "parent"):
         sessions, uploads, assigns = for_me(sessions, user), for_me(uploads, user), for_me(assigns, user)
     ctx = {"sessions": sessions, "uploads": uploads, "assigns": assigns, "wide": wide}
-    if wide:
-        with st.sidebar:
-            H(logo("School pilot"))
-            H(f'<div class="sb-card"><div class="row" style="border:0;padding:0">{avatar(user)}<div class="t"><b>{esc(display_name(user))}</b>'
-              f'<small>{ROLE_NAME[user["role"]]} · {esc(user["section_name"])}</small></div></div></div><div class="sb-label">{ROLE_NAME[user["role"]]} portal</div>')
-            with st.container(key="navbox"):
-                st.radio("Go to", pages, key="nav", on_change=set_page)
-            sidebar_extras(user, ctx)
-            H(f'<div class="sb-card"><b>🏫 {esc(config().get("school", ""))}</b>Ahmedabad · Pilot 2026–27</div>')
-            if st.button("Log out", key="logout_sb", use_container_width=True):
-                logout()
-                st.rerun()
-    top_bar(user, ctx)
-    if not wide:
-        with st.container(key="navbox"):
-            st.radio("Go to", pages, key="nav", on_change=set_page, horizontal=True)
-    page = "Search" if ss.get("search_open") else ss["page"]
+    H(book_css(MASCOT_URI, wide))
+    page = ss["page"]
+    tabs = tabs_for(user)
+    ss["nav"] = page if page in tabs else None
+    with st.container(key="book"):
+        pg, tb = st.columns([20, 1], gap="small")
+        with tb:
+            with st.container(key="tabs"):
+                st.radio("Go to", tabs, key="nav", on_change=set_page, format_func=lambda p: TAB_NAME.get(p, p))
+        with pg:
+            with st.container(key="page"):
+                PAGE_FN[page](user, ctx)
+                if page != "Ask Ketchup AI":
+                    with st.container(key="asktom"):
+                        if st.button("ask me", key="asktom_btn"):
+                            go("Ask Ketchup AI")
     corners(user, page)
-    if page == "Search":
-        page_search(user, ctx)
-    else:
-        PAGE_FN[page](user, ctx)
     footer()
     ctrl_k()
 
