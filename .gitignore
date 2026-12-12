@@ -4,3 +4,7 @@ local_store/
 __pycache__/
 *.pyc
 .venv/
+node_modules/
+.next/
+.vercel/
+.env*.local

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 import streamlit.components.v1 as components
 
+from edumeld import llm
 from edumeld.assistant import answer, short_summary, fmt_date
 from edumeld.storage import GitHubStore, LocalStore, StoreError
 from edumeld.textutil import parse_transcript, summarise, retrieve, match_score
@@ -781,14 +782,38 @@ def extra_answer(msg, user, assigns):
     return None
 
 
+def ai_reply(prompt, user, ctx, chat):
+    """Answer with Gemini when GEMINI_API_KEY is set in the app's secrets; None means use the scripted assistant."""
+    key = secret("GEMINI_API_KEY")
+    if not key:
+        return None
+    os.environ["GEMINI_API_KEY"] = str(key)
+    for name in ("GEMINI_MODEL", "GEMINI_FALLBACK"):
+        if secret(name):
+            os.environ[name] = str(secret(name))
+    done = done_ids(learner_id(user)) if user["role"] in ("student", "parent") else set()
+    assigns = [dict(a, status=assignment_status(a, done)[0]) for a in ctx["assigns"]]
+    sday = school_day()
+    monday = sday - dt.timedelta(days=sday.weekday())
+    week = [{"day": day, "date": (monday + dt.timedelta(days=i)).isoformat(), "periods": timetable_for(user, day)}
+            for i, day in enumerate(DAYS)]
+    history = llm.clean_history([{"role": m["role"], "text": m["content"]} for m in chat[:-1]])
+    context = llm.build_context(user, today(), now().strftime("%H:%M"), week, ctx["sessions"], ctx["uploads"], assigns,
+                                demo()["announcements"], absent_day(user), prompt, history)
+    return llm.ask(prompt, history, user, config().get("school", ""), context)
+
+
 def page_assistant(user, ctx):
     sessions, uploads, assigns = ctx["sessions"], ctx["uploads"], ctx["assigns"]
-    page_head("Ask EduMeld AI", "Scripted pilot assistant over your class's real sessions, notes, homework and timetable.", "Assistant")
-    H('<div class="ai-head"><div class="ico">✨</div><div><b>EduMeld AI</b><small><span class="live"></span>Your school assistant · scripted</small></div></div>')
+    live = bool(secret("GEMINI_API_KEY"))
+    page_head("Ask EduMeld AI", "Ask anything: your lessons, homework, timetable, or any topic you want explained or quizzed on."
+              if live else "Scripted pilot assistant over your class's real sessions, notes, homework and timetable.", "Assistant")
+    H('<div class="ai-head"><div class="ico">✨</div><div><b>EduMeld AI</b><small><span class="live"></span>Your school assistant · '
+      + ("powered by Gemini" if live else "scripted") + '</small></div></div>')
     chat = ss.setdefault("chat", [])
     if not chat:
         chat.append({"role": "assistant", "content": f"Hi {display_name(user).split()[0]}! Ask me *What did I miss on Monday?*, "
-                                                     "*Find notes on chain rule*, *What homework is due?* or a question about a lesson."})
+                                                     "*Explain the chain rule simply*, *Quiz me on redox* or anything else."})
     picked = None
     with st.container(key="chips"):
         cols = st.columns(2)
@@ -802,8 +827,11 @@ def page_assistant(user, ctx):
     prompt = (typed.strip() if sent and typed.strip() else None) or picked
     if prompt:
         chat.append({"role": "user", "content": prompt})
-        ex = extra_answer(prompt, user, assigns)
-        reply, nav = ex if ex else answer(prompt, sessions, uploads, user, today(), secrets_dict())
+        with st.spinner("Thinking…"):
+            reply, nav = ai_reply(prompt, user, ctx, chat), None
+        if not reply:
+            ex = extra_answer(prompt, user, assigns)
+            reply, nav = ex if ex else answer(prompt, sessions, uploads, user, today(), {})
         chat.append({"role": "assistant", "content": reply})
         target = {"dashboard": "Dashboard", "library": "Notes & worksheets", "sessions": "Sessions", "missed": "What did I miss?",
                   "upload": "Upload materials", "add_session": "Add session", "timetable": "Timetable", "assignments": "Assignments",
