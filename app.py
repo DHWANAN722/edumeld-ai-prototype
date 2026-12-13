@@ -66,7 +66,9 @@ def secret(name, default=None):
                         return v2
     except Exception:
         pass
-    return default
+    # Hosts other than Streamlit Cloud (Render) pass secrets as environment variables.
+    env = os.environ.get(name) or os.environ.get(name.upper())
+    return env if env else default
 
 
 def secrets_dict():

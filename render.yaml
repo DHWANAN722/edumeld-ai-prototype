@@ -1,0 +1,20 @@
+# Render Blueprint: runs the same Streamlit app as a free Render web service.
+# Secrets (GEMINI_API_KEY, GITHUB_TOKEN, DATA_REPO) are typed in on Render, never kept in this file.
+services:
+  - type: web
+    name: ketchup
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: DATA_REPO
+        sync: false
