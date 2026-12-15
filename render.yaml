@@ -7,7 +7,7 @@ services:
     plan: free
     region: singapore
     branch: main
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt && python scripts/brand_streamlit.py
     startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
     healthCheckPath: /_stcore/health
     autoDeployTrigger: commit
